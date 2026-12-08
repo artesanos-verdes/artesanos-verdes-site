@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">Caldera rota en invierno: reparar, cambiar o pasar a aerotermia</title>
-  <desc id="hero-desc">Árbol de decisión. Una caldera rota abre tres salidas. Reparar: diagnóstico y presupuesto por escrito, y la aerotermia sigue abierta dentro del plazo. Caldera nueva: según el RITE es una reforma, la ejecuta una empresa habilitada y no tiene coeficiente multiplicador CAE. Aerotermia con la ficha RES060_FM: bomba de calor aire-agua para la calefacción y el agua caliente sanitaria, en la vivienda habitual, con coeficiente 2 en una casa y 2,5 en un piso. Debajo, tres gestos antes de desmontar nada: fotos de la instalación, y de la placa de la caldera como consejo; las facturas del invierno, del 1 de noviembre al 31 de marzo, sin huecos y con más de 75 kWh al mes de media; y la factura de la obra con número de serie y fecha dentro del plazo. Una franja temporal marca el plazo de las actuaciones con factor multiplicador: iniciadas del 22 de marzo de 2026 al 30 de noviembre de 2027, con expedientes desde el 15 de enero de 2027.</desc>
+  <desc id="hero-desc">Árbol de decisión. Una caldera rota abre tres salidas. Reparar: diagnóstico y presupuesto por escrito, y la aerotermia sigue abierta dentro del plazo. Caldera nueva: según el RITE es una reforma, la ejecuta una empresa habilitada y no tiene coeficiente multiplicador CAE. Aerotermia con la ficha RES060_FM: bomba de calor aire-agua para la calefacción y/o el agua caliente sanitaria, en la vivienda habitual, con coeficiente 2 en una casa y 2,5 en un piso. Debajo, tres gestos antes de desmontar nada: fotos de la instalación, y de la placa de la caldera como consejo; las facturas del invierno, del 1 de noviembre al 31 de marzo, sin huecos y con más de 75 kWh al mes de media; y la factura de la obra con número de serie y fecha dentro del plazo. Una franja temporal marca el plazo de las actuaciones con factor multiplicador: iniciadas del 22 de marzo de 2026 al 30 de noviembre de 2027, con expedientes desde el 15 de enero de 2027.</desc>
 
   <!-- Fondo -->
   <rect width="1600" height="1000" fill="#f5efe1"/>
@@ -48,7 +48,7 @@
   <text x="1290" y="366" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="32" font-weight="700" fill="#ffffff">Aerotermia (RES060_FM)</text>
   <circle cx="1108" cy="432" r="7" fill="#22a044"/>
   <text x="1126" y="440" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="600" fill="#1a2e1f">Aire-agua: calefacción</text>
-  <text x="1126" y="472" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#1a2e1f">y agua caliente (ACS)</text>
+  <text x="1126" y="472" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#1a2e1f">y/o agua caliente (ACS)</text>
   <circle cx="1108" cy="522" r="7" fill="#22a044"/>
   <text x="1126" y="530" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="600" fill="#1a2e1f">En vivienda habitual:</text>
   <text x="1126" y="562" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#1a2e1f">2 en casa y 2,5 en piso</text>

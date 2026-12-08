@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">Factor multiplicador CAE para la aerotermia: coeficientes y calendario</title>
-  <desc id="hero-desc">Cuatro tarjetas con los coeficientes que la Resolución de 3 de noviembre de 2026 aplica a los kWh de ahorro certificados cuando una bomba de calor hidrónica sustituye a una caldera de gas o gasóleo: por 2 en una casa unifamiliar, por 2,5 en un piso con calefacción individual, por 3 en un edificio con calefacción central y por 4 en un edificio que pasa de calderas individuales a una bomba de calor central (ficha RES062_FM). Debajo, una banda indica que cada coeficiente se multiplica por 1,5 si residen consumidores vulnerables (Real Decreto 897/2017). Abajo, una línea de tiempo: 22-3-2026, la factura debe tener esta fecha o una posterior; 8-11-2026, entrada en vigor; 15-1-2027, se abren los expedientes; 30-11-2027, fin del plazo de las actuaciones, con facturas anteriores al 1-12-2027; 31-12-2027, cierre de los expedientes. Comunidades de propietarios: actuaciones hasta el 31-12-2027 y expedientes hasta el 28-2-2028.</desc>
+  <desc id="hero-desc">Cuatro tarjetas con los coeficientes que la Resolución de 3 de noviembre de 2026 aplica a los kWh de ahorro certificados cuando una bomba de calor hidrónica sustituye a una caldera de gas, gasóleo o carbón: por 2 en una casa unifamiliar, por 2,5 en un piso con calefacción individual, por 3 en un edificio con calefacción central y por 4 en un edificio que pasa de calderas individuales a una bomba de calor central (ficha RES062_FM). Debajo, una banda indica que cada coeficiente se multiplica por 1,5 si residen consumidores vulnerables (Real Decreto 897/2017). Abajo, una línea de tiempo: 22-3-2026, la factura debe tener esta fecha o una posterior; 8-11-2026, entrada en vigor; 15-1-2027, se abren los expedientes; 30-11-2027, fin del plazo de las actuaciones, con facturas anteriores al 1-12-2027; 31-12-2027, cierre de los expedientes. Comunidades de propietarios: actuaciones hasta el 31-12-2027 y expedientes hasta el 28-2-2028.</desc>
 
   <!-- Fondo -->
   <rect width="1600" height="1000" fill="#f5efe1"/>
 
   <!-- Título -->
   <text x="800" y="90" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="50" font-weight="700" fill="#1a2e1f">Factor multiplicador CAE para la aerotermia</text>
-  <text x="800" y="140" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="29" fill="#1a2e1f">Multiplica los kWh de ahorro al sustituir una caldera de gas o gasóleo por aerotermia</text>
+  <text x="800" y="140" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="29" fill="#1a2e1f">Multiplica los kWh de ahorro al sustituir una caldera de gas, gasóleo o carbón por aerotermia</text>
   <line x1="72" y1="172" x2="1528" y2="172" stroke="#c1d9cc" stroke-width="2"/>
 
   <!-- Tarjeta 1: casa unifamiliar -->
