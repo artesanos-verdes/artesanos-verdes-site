@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">Aerotermia y agua caliente: el acumulador de ACS y el depósito de inercia</title>
-  <desc id="hero-desc">Esquema simplificado de una instalación de aerotermia. A la izquierda, fuera de la casa, la unidad exterior de una bomba de calor aire-agua. Atraviesan el muro dos pares de tuberías: el de arriba lleva el calor al serpentín de un acumulador de agua caliente sanitaria, que guarda el agua de consumo; de su parte alta sale el agua caliente hacia duchas y grifos y por abajo entra el agua de red. El par de abajo va a un depósito de inercia, que guarda agua de la calefacción y la reparte a los radiadores o al suelo radiante. A la derecha, dos recuadros. El primero recoge la referencia del Código Técnico de la Edificación: 28 litros por persona y día a 60 °C; con tres dormitorios, cuatro personas y 112 litros al día. El segundo resume la ficha CAE RES060_FM: la bomba de calor cubre la calefacción y el agua caliente, y el certificado de inercia indica los litros totales y los litros por kW, según el fabricante. Al pie, la advertencia de que el volumen de cada depósito depende del equipo y de que no hay una regla única.</desc>
+  <desc id="hero-desc">Esquema simplificado de una instalación de aerotermia. A la izquierda, fuera de la casa, la unidad exterior de una bomba de calor aire-agua. Atraviesan el muro dos pares de tuberías: el de arriba lleva el calor al serpentín de un acumulador de agua caliente sanitaria, que guarda el agua de consumo; de su parte alta sale el agua caliente hacia duchas y grifos y por abajo entra el agua de red. El par de abajo va a un depósito de inercia, que guarda agua de la calefacción y la reparte a los radiadores o al suelo radiante. A la derecha, dos recuadros. El primero recoge la referencia del Código Técnico de la Edificación: 28 litros por persona y día a 60 °C; con tres dormitorios, cuatro personas y 112 litros al día. El segundo resume la ficha CAE RES060_FM: la bomba de calor cubre la calefacción y/o el agua caliente, y el certificado de inercia indica los litros totales y los litros por kW, según el fabricante. Al pie, la advertencia de que el volumen de cada depósito depende del equipo y de que no hay una regla única.</desc>
 
   <!-- Fondo -->
   <rect width="1600" height="1000" fill="#f5efe1"/>
@@ -118,7 +118,7 @@
   <rect x="1060" y="574" width="480" height="26" fill="#b8733a"/>
   <text x="1300" y="576" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#ffffff">Ficha CAE RES060_FM</text>
   <text x="1092" y="644" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">La bomba de calor cubre</text>
-  <text x="1092" y="678" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#1a2e1f">calefacción y agua caliente</text>
+  <text x="1092" y="678" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#1a2e1f">calefacción y/o agua caliente</text>
   <line x1="1092" y1="702" x2="1508" y2="702" stroke="#e6d9c0" stroke-width="2"/>
   <text x="1092" y="742" font-family="'Source Serif 4', Georgia, serif" font-size="27" font-weight="700" fill="#1a2e1f">Certificado de inercia:</text>
   <text x="1092" y="778" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">litros totales y l/kW,</text>
@@ -127,5 +127,5 @@
   <!-- Pie -->
   <line x1="60" y1="876" x2="1540" y2="876" stroke="#c1d9cc" stroke-width="2"/>
   <text x="60" y="922" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#1a2e1f">Esquema simplificado. El volumen de cada depósito depende del equipo: no hay una regla única.</text>
-  <text x="60" y="962" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#b8733a">Fuentes: CTE DB-HE, anejo F (RD 732/2019) · Resolución de 3 de noviembre de 2026 (BOE de 7 de noviembre)</text>
+  <text x="60" y="962" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#b8733a">Fuentes: CTE DB-HE, anejo F (RD 732/2019) · Resoluciones de 3 y 27 de noviembre de 2026 (BOE de 7 de noviembre y 3 de diciembre)</text>
 </svg>
