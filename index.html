@@ -6,7 +6,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Renovación energética financiada a través del sistema CAE: aislamiento de desván, cubierta inclinada, aerotermia y aire-aire. Estudio de elegibilidad gratuito.">
-<meta name="keywords" content="aislamiento financiado sistema CAE, CAE España, GreenFlex, Repsol, Iberdrola, renovación energética, aerotermia, cubierta inclinada, bomba de calor, Isolene, TETRIS, MITECO">
 <meta name="author" content="Los Artesanos Verdes">
 <meta name="theme-color" content="#22a044">
 
@@ -24,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Los Artesanos Verdes">
-<meta property="og:title" content="Los Artesanos Verdes — Renovación energética · Sistema CAE">
+<meta property="og:title" content="Los Artesanos Verdes — Aislamiento y aerotermia con el CAE">
 <meta property="og:description" content="Más de 11 años mejorando el confort térmico. Aislamiento de desván, de cubierta inclinada, aerotermia y aire-aire, con la financiación privada del sistema CAE y el ahorro verificado por un verificador acreditado por ENAC.">
 <meta property="og:image" content="https://artesanosverdes.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -34,60 +33,61 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Los Artesanos Verdes — Renovación energética · Sistema CAE">
+<meta name="twitter:title" content="Los Artesanos Verdes — Aislamiento y aerotermia con el CAE">
 <meta name="twitter:description" content="Renovación energética financiada a través del sistema CAE (financiación privada regulada por el RD 36/2023). Estudio de elegibilidad gratuito.">
 <meta name="twitter:image" content="https://artesanosverdes.com/og-image.jpg">
 
-<!-- Schema.org LocalBusiness -->
+<!-- Schema.org: la empresa (#empresa, a la que remiten las demás páginas) y el sitio web (#website) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "name": "Los Artesanos Verdes",
-  "image": "https://artesanosverdes.com/logo.png",
-  "description": "Empresa de renovación energética. Aislamiento de cubiertas financiado a través del sistema CAE (Certificados de Ahorro Energético), financiación privada que puede cubrir gran parte del coste en viviendas elegibles, sujeta a verificación del ahorro por organismo acreditado (ENAC).",
-  "@id": "https://artesanosverdes.com/",
-  "url": "https://artesanosverdes.com/",
-  "telephone": "+34632180509",
-  "email": "contacto@artesanosverdes.com",
-  "contactPoint": [
-    { "@type": "ContactPoint", "telephone": "+34632180509", "contactType": "customer service", "areaServed": "ES" },
-    { "@type": "ContactPoint", "telephone": "+34652463679", "contactType": "customer service", "areaServed": "ES" }
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Calle Castell D'Olimbroi Nº 30",
-    "addressLocality": "Denia",
-    "addressRegion": "Alicante",
-    "postalCode": "03700",
-    "addressCountry": "ES"
-  },
-  "location": [
+  "@graph": [
     {
-      "@type": "Place",
-      "name": "Los Artesanos Verdes · Oficina de Madrid",
-      "address": { "@type": "PostalAddress", "streetAddress": "Calle de Alcalá 20, 4.ª planta, oficina 405", "addressLocality": "Madrid", "addressRegion": "Madrid", "postalCode": "28014", "addressCountry": "ES" }
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://artesanosverdes.com/#empresa",
+      "name": "Los Artesanos Verdes",
+      "legalName": "Los Artesanos Verdes SL",
+      "taxID": "B75651240",
+      "url": "https://artesanosverdes.com/",
+      "logo": {"@type": "ImageObject", "@id": "https://artesanosverdes.com/#logo", "url": "https://artesanosverdes.com/icon-512.png", "width": 512, "height": 512},
+      "image": "https://artesanosverdes.com/og-image.jpg",
+      "telephone": "+34632180509",
+      "email": "contacto@artesanosverdes.com",
+      "address": {"@type": "PostalAddress", "streetAddress": "Calle Castell D'Olimbroi Nº 30", "addressLocality": "Denia", "addressRegion": "Alicante", "postalCode": "03700", "addressCountry": "ES"},
+      "areaServed": [
+        {"@type": "AdministrativeArea", "name": "Provincia de Valladolid"},
+        {"@type": "AdministrativeArea", "name": "Provincia de León"},
+        {"@type": "AdministrativeArea", "name": "Provincia de Burgos"},
+        {"@type": "AdministrativeArea", "name": "Provincia de Palencia"},
+        {"@type": "AdministrativeArea", "name": "Provincia de Zamora"},
+        {"@type": "AdministrativeArea", "name": "Provincia de Salamanca"},
+        {"@type": "AdministrativeArea", "name": "Provincia de Segovia"},
+        {"@type": "AdministrativeArea", "name": "Provincia de Ávila"},
+        {"@type": "AdministrativeArea", "name": "Comunidad de Madrid"},
+        {"@type": "AdministrativeArea", "name": "Provincia de Lugo"},
+        {"@type": "AdministrativeArea", "name": "Provincia de Ourense"},
+        {"@type": "AdministrativeArea", "name": "Principado de Asturias"},
+        {"@type": "AdministrativeArea", "name": "Cantabria"}
+      ],
+      "sameAs": [
+        "https://www.instagram.com/los_artesanos_verdes/",
+        "https://www.facebook.com/profile.php?id=61573011314620"
+      ]
     },
     {
-      "@type": "Place",
-      "name": "Los Artesanos Verdes · Oficina de Alicante",
-      "address": { "@type": "PostalAddress", "streetAddress": "Avenida de Maisonnave 28 bis, 1.ª planta", "addressLocality": "Alicante", "addressRegion": "Alicante", "postalCode": "03003", "addressCountry": "ES" }
-    },
-    {
-      "@type": "Place",
-      "name": "Los Artesanos Verdes · Denia",
-      "address": { "@type": "PostalAddress", "streetAddress": "Calle Castell D'Olimbroi Nº 30", "addressLocality": "Denia", "addressRegion": "Alicante", "postalCode": "03700", "addressCountry": "ES" }
+      "@type": "WebSite",
+      "@id": "https://artesanosverdes.com/#website",
+      "url": "https://artesanosverdes.com/",
+      "name": "Los Artesanos Verdes",
+      "alternateName": ["Artesanos Verdes", "artesanosverdes.com"],
+      "inLanguage": "es-ES",
+      "publisher": {"@id": "https://artesanosverdes.com/#empresa"}
     }
-  ],
-  "areaServed": ["Valladolid", "León", "Burgos", "Palencia", "Zamora", "Salamanca", "Segovia", "Ávila", "Madrid", "Lugo", "Ourense", "Asturias", "Cantabria"],
-  "sameAs": [
-    "https://www.instagram.com/los_artesanos_verdes/",
-    "https://www.facebook.com/profile.php?id=61573011314620"
   ]
 }
 </script>
 
-<title>Los Artesanos Verdes — Renovación energética · sistema CAE</title>
+<title>Los Artesanos Verdes — Aislamiento y aerotermia con el CAE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
@@ -123,11 +123,17 @@
 
 <!-- Cookie consent banner -->
 <link rel="stylesheet" href="/assets/cookie-banner.css">
-<script defer src="/assets/cookie-banner.js?v=20261209"></script>
+<script defer src="/assets/cookie-banner.js?v=2026120902"></script>
 
 <!-- Facebook Pixel — à réactiver quand on aura le vrai ID Meta Business Manager -->
 <link rel="preload" as="image" href="/blog/assets/artisan-hero.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=20261209">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
+<style>
+  /* «13 provincias» enlazado a la página de cobertura: mismo aspecto que las demás cifras */
+  .av-trust-link { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
+  .av-trust-link:hover .av-trust-label { text-decoration: underline; text-underline-offset: 4px; }
+  .av-trust-link:focus-visible { outline: 3px solid #8dd4a8; outline-offset: 6px; border-radius: 2px; }
+</style>
 
 <!-- SDK Firebase chargé en différé : voir assets/firebase-lazy.js -->
 <script src="/assets/firebase-lazy.js?v=20260914" defer></script>
@@ -214,6 +220,8 @@
     <span></span><span></span><span></span>
   </button>
 </nav>
+
+<main>
 
 <!-- HERO -->
 <section class="hero">
@@ -339,8 +347,10 @@
         <span class="av-trust-detail">Lana mineral Isolene 4 (Isover)</span>
       </div>
       <div class="av-trust-stat" role="group" aria-label="13 provincias cubiertas">
-        <span class="av-trust-number" data-count-to="13" data-count-suffix="">13</span>
-        <span class="av-trust-label">Provincias cubiertas</span>
+        <a class="av-trust-link" href="/blog/aislamiento-espana-provincias-cobertura/" aria-label="13 provincias cubiertas">
+          <span class="av-trust-number" data-count-to="13" data-count-suffix="">13</span>
+          <span class="av-trust-label">Provincias cubiertas</span>
+        </a>
         <span class="av-trust-detail">Castilla y León, Madrid, Galicia, Asturias, Cantabria</span>
       </div>
       <div class="av-trust-stat" role="group" aria-label="11 años de experiencia">
@@ -969,6 +979,7 @@
     </form>
   </div>
 </section>
+</main>
 
 <!-- Barra de acción móvil: Llamar · WhatsApp · Estudio gratuito (misma estructura en todas las páginas) -->
 <div class="cta-bar-movil" id="ctaBarMovil">
@@ -1061,7 +1072,7 @@
   <button class="toast-close" onclick="document.getElementById('toast').classList.remove('show')" aria-label="Cerrar">×</button>
 </div>
 
-<script src="/assets/site.js?v=20261209" defer></script>
+<script src="/assets/site.js?v=2026120902" defer></script>
 
 </body>
 </html>

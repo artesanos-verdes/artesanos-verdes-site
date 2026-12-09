@@ -29,13 +29,13 @@
 <meta property="og:image" content="https://artesanosverdes.com/assets/servicios/hero-desvan.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1023">
-<meta property="og:image:alt" content="Insuflado de lana mineral sobre el suelo de un desván (imagen ilustrativa)">
+<meta property="og:image:alt" content="Dos operarios insuflan lana mineral sobre el suelo de un desván con estructura de madera (imagen ilustrativa)">
 <meta property="og:url" content="https://artesanosverdes.com/servicios/comunidades-de-propietarios/">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aislamiento de cubierta para comunidades de propietarios · Sistema CAE">
-<meta name="twitter:description" content="La buhardilla de tu edificio, aislada en una jornada y sin obras en las viviendas. La financiación privada del sistema CAE puede cubrir gran parte de la inversión.">
+<meta name="twitter:description" content="Aislamos la buhardilla de tu edificio en una jornada y sin obras en las viviendas. La financiación privada del sistema CAE puede cubrir gran parte de la inversión.">
 <meta name="twitter:image" content="https://artesanosverdes.com/assets/servicios/hero-desvan.jpg">
 
 <!-- Schema.org Service -->
@@ -49,7 +49,8 @@
   "url": "https://artesanosverdes.com/servicios/comunidades-de-propietarios/",
   "provider": {
     "@type": "Organization",
-    "name": "Los Artesanos Verdes SL",
+    "@id": "https://artesanosverdes.com/#empresa",
+    "name": "Los Artesanos Verdes",
     "url": "https://artesanosverdes.com/"
   },
   "areaServed": ["Valladolid", "León", "Burgos", "Palencia", "Zamora", "Salamanca", "Segovia", "Ávila", "Madrid", "Lugo", "Ourense", "Asturias", "Cantabria"],
@@ -119,11 +120,11 @@
 
 <!-- Cookie consent banner -->
 <link rel="stylesheet" href="/assets/cookie-banner.css">
-<script defer src="/assets/cookie-banner.js?v=20261209"></script>
+<script defer src="/assets/cookie-banner.js?v=2026120902"></script>
 
 <!-- Facebook Pixel — à réactiver quand on aura le vrai ID Meta Business Manager -->
 <link rel="preload" as="image" href="/assets/servicios/hero-desvan.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=20261209">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
 
 <!-- SDK Firebase chargé en différé : voir assets/firebase-lazy.js -->
 <script src="/assets/firebase-lazy.js?v=20260914" defer></script>
@@ -488,6 +489,21 @@
   .guia-title { display: block; font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; }
   .guia-card svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--brand-green-deep); }
 
+  /* Guías por provincia (patrón de la página del desván) */
+  .av-guias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 2.5rem auto 0; text-align: left; }
+  .av-guias-grupo { background: var(--ivory); border: 1px solid var(--line); border-radius: 8px; padding: 1.6rem 1.8rem 1rem; }
+  .av-guias-grupo h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+  .av-guias-grupo ul { list-style: none; margin: 0; padding: 0; }
+  .av-guias-grupo li + li { border-top: 1px solid var(--line-soft); }
+  .av-guias-grupo a { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; padding: 0.7rem 0; font-size: 0.95rem; font-weight: 600; line-height: 1.4; color: var(--forest-deep); text-decoration: none; }
+  .av-guias-grupo a::after { content: '→'; flex-shrink: 0; color: var(--brand-green-deep); transition: transform 0.2s ease; }
+  .av-guias-grupo a:hover { color: var(--brand-green-deep); }
+  .av-guias-grupo a:hover::after { transform: translateX(3px); }
+  @media (max-width: 780px) {
+    .av-guias { grid-template-columns: minmax(0, 1fr); }
+    .av-guias-grupo { padding: 1.4rem 1.3rem 0.8rem; }
+  }
+
   .faq-list { border-top: 1px solid var(--line); }
   .faq-item { border-bottom: 1px solid var(--line); }
   .faq-item summary {
@@ -555,6 +571,8 @@
   }
 </style>
 
+<main>
+
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg hero-bg--desvan"></div>
@@ -595,7 +613,7 @@
     <div class="section-num reveal">Nuestra propuesta</div>
     <h2 id="nuestra-propuesta" class="reveal reveal-delay-1">Tu comunidad cede el ahorro.<br><em>Nosotros hacemos la obra.</em></h2>
     <p class="euro-desc reveal reveal-delay-2">
-      La obra se apoya en la financiación privada del sistema de <strong><a href="/blog/que-es-el-cae-sistema-ahorro-energetico/">Certificados de Ahorro Energético (CAE)</a></strong>, regulado por el Real Decreto 36/2023. Aislar el desván reduce la energía que pierde el edificio. Ese ahorro, calculado con la ficha RES022 del sistema CAE, es lo que la comunidad cede, para que se emitan los CAE; lo que el edificio deja de gastar en calefacción sigue siendo un ahorro para los vecinos. Los Artesanos Verdes realiza la obra completa, con el material, la mano de obra y la gestión del expediente, y descuenta de su factura el valor del ahorro cedido. La financiación privada del sistema CAE puede cubrir gran parte de la inversión; en determinados casos, la actuación puede quedar cubierta al 100 %. Tras el estudio, la comunidad recibe un presupuesto cerrado con la aportación del sistema CAE ya reflejada como descuento y la parte que quedaría a su cargo. Si el expediente CAE no saliera adelante, la comunidad conserva ese descuento y solo paga la parte que ya quedaba a su cargo: ese riesgo lo asume Los Artesanos Verdes.
+      La obra se apoya en la financiación privada del sistema de <strong><a href="/blog/que-es-el-cae-sistema-ahorro-energetico/">Certificados de Ahorro Energético (CAE)</a></strong>, regulado por el Real Decreto 36/2023. Aislar el desván reduce la energía que pierde el edificio. Ese ahorro, calculado con <a href="/blog/ficha-res022-requisitos-aislar-desvan/">la ficha RES022 del sistema CAE</a>, es lo que la comunidad cede, para que se emitan los CAE; lo que el edificio deja de gastar en calefacción sigue siendo un ahorro para los vecinos. Los Artesanos Verdes realiza la obra completa, con el material, la mano de obra y la gestión del expediente, y descuenta de su factura el valor del ahorro cedido. La financiación privada del sistema CAE puede cubrir gran parte de la inversión; en determinados casos, la actuación puede quedar cubierta al 100 %. Tras el estudio, la comunidad recibe un presupuesto cerrado con la aportación del sistema CAE ya reflejada como descuento y la parte que quedaría a su cargo. Si el expediente CAE no saliera adelante, la comunidad conserva ese descuento y solo paga la parte que ya quedaba a su cargo: ese riesgo lo asume Los Artesanos Verdes.
     </p>
 
     <div class="criteria-grid">
@@ -1246,6 +1264,12 @@
         </a>
       </li>
       <li>
+        <a class="guia-card" href="/blog/guia-administradores-fincas-aislamiento-cubierta/">
+          <span><span class="guia-kicker">Administradores</span><span class="guia-title">Guía del administrador de fincas para aislar la cubierta del edificio</span></span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M1 8H15M15 8L9 2M15 8L9 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </li>
+      <li>
         <a class="guia-card" href="/blog/mayoria-junta-propietarios-aislamiento/">
           <span><span class="guia-kicker">Junta</span><span class="guia-title">Mayoría en la junta y acta para aprobar el aislamiento</span></span>
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M1 8H15M15 8L9 2M15 8L9 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -1306,6 +1330,41 @@
         </a>
       </li>
     </ul>
+  </div>
+</section>
+
+<!-- POR PROVINCIA -->
+<section id="provincias">
+  <div class="seccion-wrap">
+    <div class="seccion-head reveal">
+      <div class="section-num">Por provincia</div>
+      <h2 id="por-provincia">El desván del edificio, <em>en tu provincia.</em></h2>
+      <p class="seccion-intro">Trabajamos en 13 provincias de Castilla y León, Madrid, Galicia, Asturias y Cantabria. Cada guía provincial da la zona climática según la altitud, los edificios más habituales y qué parte de la obra puede cubrir el sistema CAE. Las ayudas públicas a la rehabilitación son otra vía, con sus propias convocatorias: el CAE es financiación privada y no depende de ellas.</p>
+    </div>
+
+    <div class="av-guias reveal reveal-delay-1">
+      <div class="av-guias-grupo">
+        <h3>Castilla y León</h3>
+        <ul>
+          <li><a href="/blog/aislar-desvan-valladolid/">Bloques de los 60-80 en Valladolid: el desván en zona D2</a></li>
+          <li><a href="/blog/aislar-desvan-leon/">El desván en la provincia de León, zona E1 en todos los municipios</a></li>
+          <li><a href="/blog/aislar-desvan-burgos/">Aislar el desván en Burgos, Aranda de Duero y Miranda de Ebro</a></li>
+          <li><a href="/blog/aislar-desvan-salamanca/">Aislamiento del desván en Salamanca, Béjar y Ciudad Rodrigo</a></li>
+          <li><a href="/blog/ayudas-rehabilitacion-castilla-y-leon/">Ayudas para rehabilitar en Castilla y León: qué está abierto y qué no</a></li>
+        </ul>
+      </div>
+
+      <div class="av-guias-grupo">
+        <h3>Madrid, Asturias y las demás</h3>
+        <ul>
+          <li><a href="/blog/aislar-buhardilla-madrid/">Aislar la buhardilla en Madrid: bloques de 1950-80 y zona por municipio</a></li>
+          <li><a href="/blog/ayudas-rehabilitacion-madrid/">Ayudas para rehabilitar edificios en Madrid: qué preparar para 2027</a></li>
+          <li><a href="/blog/aislar-buhardilla-asturias/">Aislar la buhardilla en Asturias: Gijón, Oviedo y las cuencas</a></li>
+          <li><a href="/blog/aislamiento-espana-provincias-cobertura/">Comprueba si cubrimos tu provincia</a></li>
+          <li><a href="/blog/zona-climatica-buscador-cte/">Buscador de zona climática por provincia y altitud</a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1471,6 +1530,7 @@
     </form>
   </div>
 </section>
+</main>
 
 <!-- Barra de acción móvil: Llamar · WhatsApp · Estudio gratuito (misma estructura en todas las páginas) -->
 <div class="cta-bar-movil" id="ctaBarMovil">
@@ -1563,7 +1623,7 @@
   <button class="toast-close" onclick="document.getElementById('toast').classList.remove('show')" aria-label="Cerrar">×</button>
 </div>
 
-<script src="/assets/site.js?v=20261209" defer></script>
+<script src="/assets/site.js?v=2026120902" defer></script>
 
 </body>
 </html>

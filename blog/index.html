@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/blog/assets/blog.css?v=20261209">
+<link rel="stylesheet" href="/blog/assets/blog.css?v=2026120902">
 
 <!-- Google Consent Mode v2 defaults (must precede gtag.js) -->
 <script>
@@ -59,10 +59,10 @@ gtag('config', 'AW-3024885050');
 
 <!-- Cookie consent banner -->
 <link rel="stylesheet" href="/assets/cookie-banner.css">
-<script defer src="/assets/cookie-banner.js?v=20261209"></script>
+<script defer src="/assets/cookie-banner.js?v=2026120902"></script>
 
 <!-- Magazine enhancements: reading progress + TOC + reveal -->
-<script defer src="/blog/assets/blog.js?v=20261209"></script>
+<script defer src="/blog/assets/blog.js?v=2026120902"></script>
 
 <!-- Schema.org Blog -->
 <script type="application/ld+json">
@@ -74,13 +74,33 @@ gtag('config', 'AW-3024885050');
   "url": "https://artesanosverdes.com/blog/",
   "publisher": {
     "@type": "Organization",
-    "name": "Los Artesanos Verdes SL",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://artesanosverdes.com/logo.png"
-    }
+    "@id": "https://artesanosverdes.com/#empresa",
+    "name": "Los Artesanos Verdes",
+    "url": "https://artesanosverdes.com/"
   },
   "inLanguage": "es-ES"
+}
+</script>
+
+<!-- Schema.org BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://artesanosverdes.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://artesanosverdes.com/blog/"
+    }
+  ]
 }
 </script>
 </head>
@@ -103,10 +123,12 @@ gtag('config', 'AW-3024885050');
   </div>
 </nav>
 
+<main>
+
 <!-- ===== Hero ===== -->
 <section class="av-blog-hero">
   <span class="av-blog-hero-eyebrow">blog editorial</span>
-  <h1>El <em>Blog.</em></h1>
+  <h1>Guías sobre aislamiento, aerotermia y <em>el sistema CAE</em></h1>
 
   <div class="av-blog-hero-ornament" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none">
@@ -117,8 +139,8 @@ gtag('config', 'AW-3024885050');
   <p>Guías técnicas, casos reales y análisis sobre aislamiento de cubiertas, aerotermia y financiación privada a través del sistema CAE en viviendas españolas.</p>
 
   <div class="av-blog-hero-stats">
-    <div class="stat"><strong>75</strong>artículos</div>
-    <div class="stat"><strong>750+</strong>min de lectura</div>
+    <div class="stat"><strong>81</strong>artículos</div>
+    <div class="stat"><strong>850+</strong>min de lectura</div>
     <div class="stat"><strong>2026</strong>actualizado</div>
   </div>
 </section>
@@ -134,7 +156,7 @@ gtag('config', 'AW-3024885050');
     <div class="av-article-card-body">
       <span class="av-article-card-tag">Financiación y ayudas</span>
       <h2>Financiar el aislamiento de tu cubierta en 2026: la guía <em>completa.</em></h2>
-      <p>Descubre cómo se articulan los mecanismos disponibles en 2026 para financiar el aislamiento de tu cubierta: la financiación privada del sistema CAE puede cubrir gran parte de la inversión, con primas sujetas a la verificación del ahorro por una entidad acreditada por ENAC. Con ejemplos reales en Castilla y León y Galicia.</p>
+      <p>Ayudas públicas para aislar la cubierta en 2026: NextGeneration EU, ya cerrado; deducción del IRPF y planes autonómicos. El CAE es financiación privada: puede cubrir gran parte de la inversión, con primas sujetas a la verificación del ahorro por una entidad acreditada por ENAC. Con ejemplos reales en Castilla y León y Galicia.</p>
       <div class="av-article-card-meta">
         <span>Actualizado el 9 de diciembre de 2026 · 12 min</span>
         <span class="av-article-card-readmore">Leer guía completa →</span>
@@ -143,8 +165,98 @@ gtag('config', 'AW-3024885050');
     <div class="av-article-card-visual">
       <div class="av-visual-label">
         Guía pilar 2026<br>
-        CAE · NextGen · IRPF
+        CAE · IRPF · ayudas públicas
       </div>
+    </div>
+  </a>
+
+  <a href="/blog/ficha-res022-requisitos-aislar-desvan/" class="av-article-card">
+    <div class="av-article-card-body">
+      <span class="av-article-card-tag">Elegibilidad</span>
+      <h2>Ficha RES022: requisitos para aislar el desván con el CAE</h2>
+      <p>Qué exige la ficha RES022 del BOE para aislar un desván o una buhardilla no habitable con el CAE, y qué condiciones son solo de cada empresa.</p>
+      <div class="av-article-card-meta">
+        <span>Actualizado el 9 de diciembre de 2026 · 12 min</span>
+        <span class="av-article-card-readmore">Leer el artículo →</span>
+      </div>
+    </div>
+    <div class="av-article-card-visual">
+      <img src="/blog/assets/ficha-res022-requisitos-aislar-desvan-hero.svg" alt="Infografía de la ficha RES022: a la izquierda, sección de una casa con el aislante sobre el suelo del desván no habitable y la superficie en planta aislada (S); a la derecha, qué cubre la ficha (desván, buhardilla o bajo cubierta no habitable de un edificio de viviendas existente en zona C, D o E), la resistencia térmica mínima por zona (3,8, 4,0 y 4,7 m²·K/W) y la fórmula del ahorro, el menor entre S × VAUZ y la mitad del consumo de calefacción del certificado previo; debajo, lo que la ficha no pide (superficie mínima, año máximo de construcción, vivienda habitual) y los pasos: certificado previo, obra, verificador acreditado por ENAC y sujeto delegado" loading="lazy" />
+    </div>
+  </a>
+
+  <a href="/blog/aerotermia-o-caldera-de-condensacion/" class="av-article-card">
+    <div class="av-article-card-body">
+      <span class="av-article-card-tag">Bomba de calor</span>
+      <h2>Aerotermia o caldera de condensación: cuál elegir al cambiar</h2>
+      <p>¿Aerotermia o caldera de condensación? Inversión, consumo, radiadores y frío, qué dicen la directiva, el IRPF y el CAE, y cuándo sigue encajando la caldera.</p>
+      <div class="av-article-card-meta">
+        <span>Actualizado el 9 de diciembre de 2026 · 12 min</span>
+        <span class="av-article-card-readmore">Leer el artículo →</span>
+      </div>
+    </div>
+    <div class="av-article-card-visual">
+      <img src="/blog/assets/aerotermia-o-caldera-de-condensacion-hero.svg" alt="Infografía: tabla con cinco diferencias entre una caldera de condensación nueva y una aerotermia que sustituye a la caldera de gas o gasóleo. Al instalar, un aparato por otro frente a más equipos y más obra; por cada kWh de calor, unos 1,18 kWh de gas con el rendimiento del 85 % de la tabla oficial frente a unos 0,25 kWh de electricidad con un SCOP de 3,94 a 55 °C; con radiadores, las dos rinden más con agua templada y la bomba que instalamos impulsa hasta 80 °C; en dinero público, la caldera no tiene incentivos desde 2025, salvo excepciones, según la Directiva (UE) 2024/1275, que sí permite incentivar el cambio a bomba de calor; en el sistema CAE, la caldera no tiene ficha y la aerotermia tiene la RES060_FM, con ×2 en una casa y ×2,5 en un piso con calefacción individual, en la vivienda habitual y si sustituye una caldera de combustible fósil. Abajo, la Thaleos Mont-blanc R290: R290, impulsión hasta 80 °C, clase A+++ a 35 y 55 °C y SCOP de hasta 5,24, según su ficha técnica" loading="lazy" />
+    </div>
+  </a>
+
+  <a href="/blog/vivienda-letra-f-g-obligacion-reformar/" class="av-article-card">
+    <div class="av-article-card-body">
+      <span class="av-article-card-tag">Certificado energético</span>
+      <h2>Vivienda con letra F o G: ¿te obligarán a reformarla?</h2>
+      <p>La directiva europea no fija ninguna letra mínima para tu casa: qué exige de verdad, qué falta por transponer en España y qué es ya obligatorio para vender o alquilar.</p>
+      <div class="av-article-card-meta">
+        <span>Actualizado el 9 de diciembre de 2026 · 12 min</span>
+        <span class="av-article-card-readmore">Leer el artículo →</span>
+      </div>
+    </div>
+    <div class="av-article-card-visual">
+      <img src="/blog/assets/vivienda-letra-f-g-obligacion-reformar-hero.svg" alt="Infografía: a la izquierda, la escala del certificado energético de la A a la G, con la F y la G resaltadas y la nota de que ninguna fecha obliga a subir de letra una vivienda; a la derecha, lo que sí fija la Directiva (UE) 2024/1275 (bajar el consumo medio de energía primaria de todas las viviendas del país al menos un 16 % en 2030 y entre un 20 % y un 22 % en 2035 respecto a 2020, con al menos el 55 % de esa bajada en el 43 % de viviendas menos eficientes; normas mínimas obligatorias solo para edificios no residenciales; pasaporte de renovación voluntario salvo que el Estado lo haga obligatorio) y lo que no dice (ninguna letra mínima para vender o alquilar en 2030 ni ninguna obligación con fecha de reformar tu vivienda); abajo, lo obligatorio hoy según el Real Decreto 390/2021: certificado energético al vender o alquilar a un nuevo inquilino, con la letra en el anuncio y una validez de diez años, cinco si la calificación es G" loading="lazy" />
+    </div>
+  </a>
+
+  <a href="/blog/poliuretano-proyectado-o-lana-insuflada-desvan/" class="av-article-card">
+    <div class="av-article-card-body">
+      <span class="av-article-card-tag">Comparativa técnica</span>
+      <h2>Poliuretano proyectado o lana insuflada en el desván</h2>
+      <p>Dónde va cada técnica en el desván, euroclase según la DdP, vapor y ventilación, espesor para la ficha RES022 y por qué insuflamos lana mineral Isolene 4.</p>
+      <div class="av-article-card-meta">
+        <span>Actualizado el 9 de diciembre de 2026 · 12 min</span>
+        <span class="av-article-card-readmore">Leer el artículo →</span>
+      </div>
+    </div>
+    <div class="av-article-card-visual">
+      <img src="/blog/assets/poliuretano-proyectado-o-lana-insuflada-desvan-hero.svg" alt="Infografía comparativa: a la izquierda, el poliuretano proyectado, con la espuma bajo la cubierta o sobre el suelo del desván, adherida al soporte, con la euroclase de su declaración de prestaciones, la resistencia al vapor de su documentación técnica y 13,2 cm en zona E con una conductividad de ejemplo de 0,028 W/m·K; a la derecha, la lana mineral insuflada Isolene 4 que insuflamos, suelta sobre el suelo de un desván frío y ventilado, A1 y μ = 1 según la ficha de ISOVER, con 21,6 cm como mínimo en zona E; abajo, un recordatorio: la ficha RES022 del CAE no impone material y pide una resistencia mínima por zona, cumplir el CTE, el marcado CE y la declaración de prestaciones" loading="lazy" />
+    </div>
+  </a>
+
+  <a href="/blog/splits-o-conductos-bomba-de-calor-aire-aire/" class="av-article-card">
+    <div class="av-article-card-body">
+      <span class="av-article-card-tag">Bomba de calor</span>
+      <h2>Splits, multisplit o conductos: calefacción aire-aire y CAE</h2>
+      <p>Split, multisplit o conductos: qué cambia en obra, ruido, filtros y zona fría, qué es la «aerotermia por conductos» y por qué su ficha CAE es la RES060.</p>
+      <div class="av-article-card-meta">
+        <span>Actualizado el 9 de diciembre de 2026 · 12 min</span>
+        <span class="av-article-card-readmore">Leer el artículo →</span>
+      </div>
+    </div>
+    <div class="av-article-card-visual">
+      <img src="/blog/assets/splits-o-conductos-bomba-de-calor-aire-aire-hero.svg" alt="Infografía: tres formas de repartir el calor de una bomba de calor aire-aire. Split: una unidad interior en la pared calienta su estancia y tiene su propia unidad exterior. Multisplit: una sola unidad exterior para una unidad interior en cada estancia; si la exterior se para, todas se quedan sin calor. Conductos: una máquina oculta en el falso techo reparte el aire por rejillas, con un termostato para todo salvo que haya zonificación. Abajo, un recordatorio: la aire-aire no produce agua caliente sanitaria y, en el CAE, sustituye una caldera de gas o gasóleo con la ficha RES060, sin factor multiplicador" loading="lazy" />
+    </div>
+  </a>
+
+  <a href="/blog/aerotermia-o-caldera-de-pellets/" class="av-article-card">
+    <div class="av-article-card-body">
+      <span class="av-article-card-tag">Bomba de calor</span>
+      <h2>Aerotermia o caldera de pellets: qué conviene en zona fría</h2>
+      <p>¿Aerotermia o pellets para dejar el gasóleo? Silo, cenizas, coste de uso y zona E, y por qué el multiplicador del CAE es para la bomba de calor y no para la biomasa.</p>
+      <div class="av-article-card-meta">
+        <span>Actualizado el 9 de diciembre de 2026 · 12 min</span>
+        <span class="av-article-card-readmore">Leer el artículo →</span>
+      </div>
+    </div>
+    <div class="av-article-card-visual">
+      <img src="/blog/assets/aerotermia-o-caldera-de-pellets-hero.svg" alt="Infografía: aerotermia o caldera de pellets al dejar el gasóleo. A la izquierda, la caldera de pellets: silo o sacos en un lugar seco, ceniza que retirar, chimenea por la cubierta y ninguna ficha del CAE para instalarla. A la derecha, la aerotermia con la bomba de calor que instalamos, Thaleos Mont-blanc R290: sin combustible ni chimenea, agua de calefacción de hasta 80 °C y calefacción con hasta −25 °C en el exterior según su ficha técnica, y factor multiplicador del CAE (ficha RES060_FM) si sustituye la caldera de gasóleo de tu vivienda habitual. Abajo, un recordatorio: primero aislar, después cambiar la calefacción" loading="lazy" />
     </div>
   </a>
 
@@ -455,7 +567,7 @@ gtag('config', 'AW-3024885050');
       <h2>Aerotermia con radiadores antiguos: cómo saber si sirven los tuyos y qué cambia en el CAE</h2>
       <p>¿Sirven tus radiadores antiguos para la aerotermia? Depende de la temperatura del agua: cómo se comprueba, qué opciones hay y qué cambia en el CAE.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 9 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 9 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -575,12 +687,12 @@ gtag('config', 'AW-3024885050');
       <h2>Aislar la buhardilla en Asturias: la zona climática de Gijón, Oviedo, Avilés y las cuencas, y qué parte de la obra puede cubrir el sistema CAE</h2>
       <p>Zona CTE por concejo (Gijón, Oviedo, Mieres), bloques de 1960-80, casas de aldea, clima húmedo y qué parte de la obra puede cubrir el sistema CAE.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 9 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 9 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
     <div class="av-article-card-visual">
-      <img src="/blog/assets/aislar-buhardilla-asturias-hero.svg" alt="Infografía: Asturias por tramos de altitud según la tabla a-Anejo B del DB-HE: zona C1 por debajo de 50 m, en la franja junto al mar de Gijón, Avilés y Llanes; D1 de 50 a 550 m, en los valles y el centro, con Oviedo, Siero, Mieres, Langreo y Cangas del Narcea; E1 desde 550 m, en los puertos y pueblos altos; junto a la sección de una casa con lana mineral insuflada sobre el suelo del desván, techo estanco al aire y desván ventilado por los aleros bajo una nube de lluvia" loading="lazy" />
+      <img src="/blog/assets/aislar-buhardilla-asturias-hero.svg" alt="Infografía: Asturias por tramos de altitud según la tabla a-Anejo B del DB-HE: zona C1 hasta 50 m, en la franja junto al mar de Gijón, Avilés y Llanes; D1 de 51 a 550 m, en los valles y el centro, con Oviedo, Siero, Mieres, Langreo y Cangas del Narcea; E1 desde 551 m, en los puertos y pueblos altos; junto a la sección de una casa con lana mineral insuflada sobre el suelo del desván, techo estanco al aire y desván ventilado por los aleros bajo una nube de lluvia" loading="lazy" />
     </div>
   </a>
 
@@ -605,7 +717,7 @@ gtag('config', 'AW-3024885050');
       <h2>¿Se prohíben las calderas de gas y gasóleo? Fechas reales</h2>
       <p>Qué prohíbe la directiva EPBD (incentivos desde 2025), qué no prohíbe (usar tu caldera), el horizonte 2040 y cómo el CAE abarata la bomba de calor.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 10 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 10 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -620,7 +732,7 @@ gtag('config', 'AW-3024885050');
       <h2>Ayudas para la aerotermia 2027, deducción IRPF y CAE</h2>
       <p>De caldera a bomba de calor: deducción del 40 % del IRPF, Plan Estatal, ayudas autonómicas, el CAE (RES060), que no es una ayuda, y qué se combina.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 10 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 10 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -635,7 +747,7 @@ gtag('config', 'AW-3024885050');
       <h2>¿Por dónde empezar a aislar: desván, fachada o ventanas?</h2>
       <p>Árbol de decisión para una casa antigua: primero goteras, después el desván o el techo del último piso, luego fachada y ventanas, con su ficha CAE.</p>
       <div class="av-article-card-meta">
-        <span>4 de noviembre de 2026 · 9 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 9 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -677,15 +789,15 @@ gtag('config', 'AW-3024885050');
   <a href="/blog/aislar-desvan-burgos/" class="av-article-card">
     <div class="av-article-card-body">
       <span class="av-article-card-tag">Zonas de cobertura</span>
-      <h2>Aislar el desván en Burgos: zona E1, Aranda de Duero y Miranda de Ebro</h2>
-      <p>Burgos es zona E1: municipios según el CTE, bloques de los 60-70, Ribera, Bureba y Merindades, y qué parte de la obra puede cubrir el sistema CAE.</p>
+      <h2>Aislar el desván en Burgos: zonas D1 y E1, Aranda de Duero y Miranda de Ebro</h2>
+      <p>Burgos, zonas D1 y E1: municipios según el CTE, bloques de los 60-70, Ribera, Bureba y Merindades, y qué parte de la obra puede cubrir el sistema CAE.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 8 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 8 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
     <div class="av-article-card-visual">
-      <img src="/blog/assets/aislar-desvan-burgos-hero.svg" alt="Infografía: la provincia de Burgos en zona climática E1 por encima de 600 m de altitud y D1 por debajo; una escala de altitud sitúa Burgos a unos 860 m, Roa a 811, Aranda de Duero a 798, Briviesca a 718 y Medina de Pomar a 607 en la franja E1, y Villarcayo a 596 y Miranda de Ebro a 474 en la franja D1, junto a la sección de una casa con 220 mm de lana mineral sobre el suelo del desván" loading="lazy" />
+      <img src="/blog/assets/aislar-desvan-burgos-hero.svg" alt="Infografía: la provincia de Burgos en zona climática E1 por encima de 600 m de altitud y D1 hasta 600 m; una escala de altitud sitúa Burgos a unos 860 m, Roa a 811, Aranda de Duero a 798, Briviesca a 718 y Medina de Pomar a 607 en la franja E1, y Villarcayo a 596 y Miranda de Ebro a 474 en la franja D1, junto a la sección de una casa con 220 mm de lana mineral sobre el suelo del desván" loading="lazy" />
     </div>
   </a>
 
@@ -695,7 +807,7 @@ gtag('config', 'AW-3024885050');
       <h2>Aislar el desván en Salamanca: zona D2, Béjar, Ciudad Rodrigo y CAE</h2>
       <p>Salamanca es zona D2: municipios según el CTE, bloques de los 60-70, Campo Charro y Sierra de Béjar, cómo aislar y qué parte puede cubrir el sistema CAE.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 9 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 9 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -710,7 +822,7 @@ gtag('config', 'AW-3024885050');
       <h2>Ayudas para rehabilitar en Madrid: qué preparar para 2027</h2>
       <p>Ayudas en Madrid (Ayuntamiento, Comunidad y Estado): qué cerró en 2026, qué preparar para la próxima convocatoria y qué puedes hacer ya con el CAE.</p>
       <div class="av-article-card-meta">
-        <span>4 de noviembre de 2026 · 9 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 9 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -770,7 +882,7 @@ gtag('config', 'AW-3024885050');
       <h2>Aislar el desván en la provincia de León: zona E1 en todos los municipios y qué parte puede cubrir el sistema CAE</h2>
       <p>Provincia de León, zona E1 del CTE: qué espesor insuflamos, en qué municipios trabajamos, cómo aislar el desván y qué parte puede cubrir el sistema CAE.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 9 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 9 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -785,7 +897,7 @@ gtag('config', 'AW-3024885050');
       <h2>Aislar el desván en Valladolid: zona D2, bloques y CAE</h2>
       <p>Valladolid es zona D2: municipios según el CTE, bloques de los 60-80 y casas con sobrado, cómo aislar el desván y qué parte puede cubrir el sistema CAE.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 10 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 10 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -800,7 +912,7 @@ gtag('config', 'AW-3024885050');
       <h2>Aislar la buhardilla en Madrid: zona por municipio y CAE</h2>
       <p>Madrid es D3 y la sierra llega a E1: municipios según el CTE, bloques de 1950-80 y chalets, y qué parte de la obra puede cubrir el sistema CAE.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 11 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 11 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -815,7 +927,7 @@ gtag('config', 'AW-3024885050');
       <h2>Cuánto cuesta aislar un desván: qué fija el precio y qué parte puede cubrir el sistema CAE</h2>
       <p>Qué mueve el precio de aislar un desván (superficie, acceso, espesor), qué debe detallar un presupuesto y qué parte puede cubrir el CAE (ficha RES022).</p>
       <div class="av-article-card-meta">
-        <span>4 de noviembre de 2026 · 9 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 9 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -845,7 +957,7 @@ gtag('config', 'AW-3024885050');
       <h2>Techo frío en el último piso: ¿falso techo o aislar el desván?</h2>
       <p>Por qué el techo del último piso tira frío, qué cambia al aislar el suelo del desván frente a un falso techo y cómo llevarlo a la junta con el sistema CAE.</p>
       <div class="av-article-card-meta">
-        <span>4 de noviembre de 2026 · 9 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 9 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -875,7 +987,7 @@ gtag('config', 'AW-3024885050');
       <h2>Casas de los años 60, 70 y 80: por qué pierden tanto calor</h2>
       <p>Cómo se construía antes de la NBE-CT-79, qué cambió con el CTE (2006, 2013, 2019), dónde ver el parque anterior a 1981 y qué actuación encaja en tu casa.</p>
       <div class="av-article-card-meta">
-        <span>4 de noviembre de 2026 · 11 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 11 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -888,9 +1000,9 @@ gtag('config', 'AW-3024885050');
     <div class="av-article-card-body">
       <span class="av-article-card-tag">Financiación y ayudas</span>
       <h2>Plan Estatal de Vivienda 2026-2030: ayudas para rehabilitar</h2>
-      <p>Qué trae el RD 326/2026 (Plan Estatal) a la rehabilitación, qué exige (30 % menos de energía primaria), por qué faltan las convocatorias y qué hacer ya.</p>
+      <p>Qué trae el RD 326/2026 (Plan Estatal) a la rehabilitación, qué exige y cuánto cubre (hasta el 80 %), por qué faltan las convocatorias y qué hacer ya.</p>
       <div class="av-article-card-meta">
-        <span>4 de noviembre de 2026 · 9 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 9 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -921,7 +1033,7 @@ gtag('config', 'AW-3024885050');
       <h2>¿Quién paga el aislamiento del tejado en una comunidad de vecinos?</h2>
       <p>El tejado es elemento común y se paga por cuotas. Qué puede pedir el vecino del último piso y cuánto puede cubrir el sistema CAE al aislar el desván.</p>
       <div class="av-article-card-meta">
-        <span>2 de noviembre de 2026 · 15 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 15 min</span>
         <span class="av-article-card-readmore">Leer la respuesta →</span>
       </div>
     </div>
@@ -1001,7 +1113,7 @@ gtag('config', 'AW-3024885050');
       <h2>Aerotermia en un piso con caldera individual: qué decide cada propietario y qué autoriza la comunidad</h2>
       <p>Cambiar la caldera de gas de tu piso por aerotermia: dónde va la unidad exterior, qué mayoría necesita la junta, la campaña conjunta y el sistema CAE.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 20 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 20 min</span>
         <span class="av-article-card-readmore">Ver los pasos →</span>
       </div>
     </div>
@@ -1049,7 +1161,7 @@ gtag('config', 'AW-3024885050');
       <h2>Aire-aire o aerotermia: cuál necesita tu vivienda</h2>
       <p>La respuesta no depende del presupuesto, sino de lo que ya tienes en casa: si hay radiadores o suelo radiante, la solución no es la misma. Guía de decisión sin rodeos.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 10 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 10 min</span>
         <span class="av-article-card-readmore">Leer la comparativa →</span>
       </div>
     </div>
@@ -1065,7 +1177,7 @@ gtag('config', 'AW-3024885050');
       <h2>Cambiar la caldera de gasóleo: qué requisitos pide el CAE</h2>
       <p>El sistema CAE remunera el ahorro de energía. Por eso el punto de partida cuenta más que el de llegada, y los radiadores o acumuladores eléctricos quedan fuera. Quién puede y quién no.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 12 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 12 min</span>
         <span class="av-article-card-readmore">Ver los requisitos →</span>
       </div>
     </div>
@@ -1081,7 +1193,7 @@ gtag('config', 'AW-3024885050');
       <h2>Cómo funciona el sistema CAE en una comunidad de propietarios, paso a paso</h2>
       <p>Cesión del ahorro, factura compensada y quién firma: cómo funciona el sistema CAE en una comunidad de propietarios, de la junta al fin de obra.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 17 de noviembre de 2026 · 22 min</span>
+        <span>Actualizado el 16 de noviembre de 2026 · 22 min</span>
         <span class="av-article-card-readmore">Leer la guía paso a paso →</span>
       </div>
     </div>
@@ -1097,7 +1209,7 @@ gtag('config', 'AW-3024885050');
       <h2>Zonas climáticas C, D y E: por qué deciden tu aislamiento</h2>
       <p>El CTE divide España en zonas según la severidad del clima, y el aislamiento del desván (ficha RES022) solo es elegible en las zonas C, D y E. Qué significa, por qué es así y cómo saber en cuál estás.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 11 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 11 min</span>
         <span class="av-article-card-readmore">Entender las zonas →</span>
       </div>
     </div>
@@ -1113,7 +1225,7 @@ gtag('config', 'AW-3024885050');
       <h2>¿Qué es el CAE y cómo funciona? Guía 2026 sin jerga</h2>
       <p>Todo sobre los Certificados de Ahorro Energético: quién paga, cómo funciona y por qué puede cubrir gran parte del coste de aislar tu cubierta.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 12 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 12 min</span>
         <span class="av-article-card-readmore">Leer la guía CAE →</span>
       </div>
     </div>
@@ -1145,7 +1257,7 @@ gtag('config', 'AW-3024885050');
       <h2>Lana de vidrio, celulosa o lana de roca: ¿cuál aísla mejor?</h2>
       <p>Comparativa técnica real entre los 3 materiales dominantes del mercado español de la insuflación, con datos de 100 000 m² instalados.</p>
       <div class="av-article-card-meta">
-        <span>24 de abril de 2026 · 14 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 14 min</span>
         <span class="av-article-card-readmore">Leer la comparativa →</span>
       </div>
     </div>
@@ -1161,7 +1273,7 @@ gtag('config', 'AW-3024885050');
       <h2>¿Funciona la bomba de calor con frío? Aerotermia en zonas D y E</h2>
       <p>«En León, a bajo cero, una bomba de calor no puede funcionar.» Es la objeción número uno, y no es cierta. Cómo trabaja con frío y por qué la caldera puede quedar como respaldo.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 11 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 11 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -1241,7 +1353,7 @@ gtag('config', 'AW-3024885050');
       <h2>Ventajas e inconvenientes de la aerotermia, sin rodeos</h2>
       <p>Sin adornos: las ventajas reales de la aerotermia, los inconvenientes que nadie te cuenta y para quién compensa de verdad. Depende de tu punto de partida.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 12 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 12 min</span>
         <span class="av-article-card-readmore">Leer el análisis →</span>
       </div>
     </div>
@@ -1273,7 +1385,7 @@ gtag('config', 'AW-3024885050');
       <h2>¿Es verdad que la aerotermia dispara la factura de la luz?</h2>
       <p>La objeción que frena a media España: «funciona con electricidad, me disparará la luz». La verdad, sin cifras mágicas: qué consume de verdad una bomba de calor y de qué depende.</p>
       <div class="av-article-card-meta">
-        <span>Actualizado el 8 de diciembre de 2026 · 11 min</span>
+        <span>Actualizado el 9 de diciembre de 2026 · 11 min</span>
         <span class="av-article-card-readmore">Leer el artículo →</span>
       </div>
     </div>
@@ -1288,6 +1400,7 @@ gtag('config', 'AW-3024885050');
 <section class="av-article" style="padding-top: 0; padding-bottom: 72px;">
   <p class="av-article-related" style="margin-top: 0;"><strong>Nuestros servicios</strong> → <a href="/servicios/aislamiento-desvan/">Aislamiento de desván y ático no habitable</a> &middot; <a href="/servicios/aislamiento-cubierta-inclinada/">Aislamiento de cubierta inclinada</a> &middot; <a href="/servicios/aerotermia/">Aerotermia (bomba de calor aire-agua)</a> &middot; <a href="/servicios/aire-aire/">Bomba de calor aire-aire</a></p>
 </section>
+</main>
 
 <!-- Barra de acción móvil: Llamar · WhatsApp · Estudio gratuito (misma estructura en todas las páginas) -->
 <div class="cta-bar-movil" id="ctaBarMovil">

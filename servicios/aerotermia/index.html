@@ -29,7 +29,7 @@
 <meta property="og:image" content="https://artesanosverdes.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aerotermia — sustitución de caldera por bomba de calor · Los Artesanos Verdes">
+<meta property="og:image:alt" content="Logotipo de Los Artesanos Verdes sobre fondo crema, con el texto «Renovación energética · Sistema CAE» y el lema «En camino hacia los edificios del mañana»">
 <meta property="og:url" content="https://artesanosverdes.com/servicios/aerotermia/">
 
 <!-- Twitter Card -->
@@ -49,8 +49,8 @@
   "description": "Sustitución de calderas de gas o gasóleo por bombas de calor aire-agua para calefacción y agua caliente sanitaria. Financiación privada a través del sistema CAE: ficha RES060 y, si se cumplen sus requisitos, ficha RES060_FM (Resolución de 3 de noviembre de 2026), que multiplica el ahorro certificable por 2, 2,5 o 3 según la vivienda. Primas sujetas a la verificación del ahorro, después de la obra, por un verificador acreditado por ENAC. No es una ayuda pública ni una subvención.",
   "provider": {
     "@type": "Organization",
-    "@id": "https://artesanosverdes.com/",
-    "name": "Los Artesanos Verdes SL",
+    "@id": "https://artesanosverdes.com/#empresa",
+    "name": "Los Artesanos Verdes",
     "url": "https://artesanosverdes.com/"
   },
   "areaServed": ["Valladolid", "León", "Burgos", "Palencia", "Zamora", "Salamanca", "Segovia", "Ávila", "Madrid", "Lugo", "Ourense", "Asturias", "Cantabria"],
@@ -246,11 +246,11 @@
 
 <!-- Cookie consent banner -->
 <link rel="stylesheet" href="/assets/cookie-banner.css">
-<script defer src="/assets/cookie-banner.js?v=20261209"></script>
+<script defer src="/assets/cookie-banner.js?v=2026120902"></script>
 
 <!-- Facebook Pixel — à réactiver quand on aura le vrai ID Meta Business Manager -->
 <link rel="preload" as="image" href="/assets/servicios/hero-aerotermia.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=20261209">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
 
 <!-- SDK Firebase chargé en différé : voir assets/firebase-lazy.js -->
 <script src="/assets/firebase-lazy.js?v=20260914" defer></script>
@@ -603,6 +603,8 @@
   @media (max-width: 520px) { .av-obra-grid { grid-template-columns: minmax(0, 1fr); } .av-instalacion { margin-top: 2.2rem; } }
 </style>
 
+<main>
+
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg hero-bg--aerotermia"></div>
@@ -925,7 +927,7 @@
     <div class="material-specs av-compara reveal reveal-delay-1">
       <div class="spec-row">
         <span class="key">Caldera de condensación nueva</span>
-        <span class="val">Sin incentivos públicos desde 2025, salvo excepciones (Directiva (UE) 2024/1275), y sin factor multiplicador CAE (<a href="/blog/prohibicion-calderas-gas-gasoleo/">¿se prohíben las calderas de gas y gasóleo?</a>).</span>
+        <span class="val">Sin incentivos públicos desde 2025, salvo excepciones (Directiva (UE) 2024/1275), y sin factor multiplicador CAE (<a href="/blog/prohibicion-calderas-gas-gasoleo/">¿se prohíben las calderas de gas y gasóleo?</a>). La comparativa completa, en <a href="/blog/aerotermia-o-caldera-de-condensacion/">aerotermia o caldera de condensación</a>.</span>
       </div>
       <div class="spec-row">
         <span class="key">Bomba de calor + caldera (híbrida)</span>
@@ -1154,7 +1156,7 @@
       <div class="section-num" style="justify-content:center;">Dimensionado</div>
       <h2>Potencia para el día más frío, <em>sin sobredimensionar.</em></h2>
       <p class="av-intro">
-        Instalamos en Valladolid, León, Burgos, Palencia, Zamora, Salamanca, Segovia, Ávila, Madrid, Lugo, Ourense, Asturias y Cantabria, en zonas climáticas C, D y E (<a href="/blog/zonas-climaticas-cte-aislamiento-cae/">tu zona climática</a>), y calculamos el equipo para tu vivienda y tu municipio.
+        Instalamos en Valladolid, León, Burgos, Palencia, Zamora, Salamanca, Segovia, Ávila, Madrid, Lugo, Ourense, Asturias y Cantabria, en zonas climáticas C, D y E (<a href="/blog/zonas-climaticas-cte-aislamiento-cae/">tu zona climática</a>), y calculamos el equipo para tu vivienda y tu municipio. Para saber la zona de tu municipio, usa nuestro <a href="/blog/zona-climatica-buscador-cte/">buscador de zona climática por provincia y altitud</a>.
       </p>
     </div>
 
@@ -1635,6 +1637,7 @@
         <h3>Antes de decidir</h3>
         <ul>
           <li><a href="/blog/aerotermia-merece-la-pena-ventajas-inconvenientes/">Ventajas e inconvenientes, sin rodeos</a></li>
+          <li><a href="/blog/aerotermia-o-caldera-de-pellets/">Aerotermia o caldera de pellets</a></li>
           <li><a href="/blog/aerotermia-hibrida-caldera/">Quitar, dejar o hibridar tu caldera</a></li>
           <li><a href="/blog/aerotermia-casa-mal-aislada/">Aerotermia en una casa antigua o mal aislada</a></li>
           <li><a href="/blog/prohibicion-calderas-gas-gasoleo/">¿Se prohíben las calderas de gas y gasóleo?</a></li>
@@ -1815,6 +1818,7 @@
     </form>
   </div>
 </section>
+</main>
 
 <!-- Barra de acción móvil: Llamar · WhatsApp · Estudio gratuito (misma estructura en todas las páginas) -->
 <div class="cta-bar-movil" id="ctaBarMovil">
@@ -1907,7 +1911,7 @@
   <button class="toast-close" onclick="document.getElementById('toast').classList.remove('show')" aria-label="Cerrar">×</button>
 </div>
 
-<script src="/assets/site.js?v=20261209" defer></script>
+<script src="/assets/site.js?v=2026120902" defer></script>
 
 </body>
 </html>

@@ -2394,3 +2394,13 @@
     transition: none !important;
   }
 }
+
+/* Petits écrans (320-360 px) : le select #proyecto, les champs et l'e-mail de
+   contact gardaient leur largeur intrinsèque et sortaient de l'écran.
+   Limité à ≤ 968 px : rien ne change sur ordinateur. */
+@media (max-width: 968px) {
+  .form-row > .form-group { min-width: 0; }
+  .form-group input, .form-group select, .form-group textarea { min-width: 0; max-width: 100%; }
+  .contact-item-text { min-width: 0; overflow-wrap: anywhere; }
+  .topbar .tb-right { flex-wrap: wrap; row-gap: 0.3rem; }
+}

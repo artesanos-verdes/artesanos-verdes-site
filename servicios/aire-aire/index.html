@@ -29,13 +29,13 @@
 <meta property="og:image" content="https://artesanosverdes.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bomba de calor aire-aire en sustitución de una caldera de gas o gasóleo · Los Artesanos Verdes">
+<meta property="og:image:alt" content="Logotipo de Los Artesanos Verdes sobre fondo crema, con el texto «Renovación energética · Sistema CAE» y el lema «En camino hacia los edificios del mañana»">
 <meta property="og:url" content="https://artesanosverdes.com/servicios/aire-aire/">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bomba de calor aire-aire: calienta y refresca · CAE">
-<meta name="twitter:description" content="Bomba de calor aire-aire en sustitución de una caldera de gas o gasóleo: calefacción en invierno, refrigeración en verano. Financiación privada a través del sistema CAE.">
+<meta name="twitter:description" content="Cambia tu caldera de gas o gasóleo por una bomba de calor aire-aire: calefacción en invierno y refrigeración en verano, con financiación privada a través del sistema CAE. Estudio gratuito.">
 <meta name="twitter:image" content="https://artesanosverdes.com/og-image.jpg">
 
 <!-- Schema.org Service -->
@@ -48,11 +48,34 @@
   "description": "Sustitución de calderas de gas o gasóleo por bombas de calor aire-aire, que calientan en invierno y refrescan en verano mediante unidades interiores, sin circuito de agua y sin producción de agua caliente sanitaria. La actuación correspondiente del catálogo CAE se apoya en financiación privada a través del sistema de Certificados de Ahorro Energético, regulado por el Real Decreto 36/2023. Primas sujetas a verificación del ahorro por organismo acreditado (ENAC). No es una ayuda pública: se trata exclusivamente de financiación privada.",
   "provider": {
     "@type": "Organization",
-    "name": "Los Artesanos Verdes SL",
+    "@id": "https://artesanosverdes.com/#empresa",
+    "name": "Los Artesanos Verdes",
     "url": "https://artesanosverdes.com/"
   },
   "areaServed": ["Valladolid", "León", "Burgos", "Palencia", "Zamora", "Salamanca", "Segovia", "Ávila", "Madrid", "Lugo", "Ourense", "Asturias", "Cantabria"],
   "category": "Rehabilitación energética / Climatización eficiente"
+}
+</script>
+
+<!-- Schema.org BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://artesanosverdes.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bomba de calor aire-aire",
+      "item": "https://artesanosverdes.com/servicios/aire-aire/"
+    }
+  ]
 }
 </script>
 
@@ -92,11 +115,11 @@
 
 <!-- Cookie consent banner -->
 <link rel="stylesheet" href="/assets/cookie-banner.css">
-<script defer src="/assets/cookie-banner.js?v=20261209"></script>
+<script defer src="/assets/cookie-banner.js?v=2026120902"></script>
 
 <!-- Facebook Pixel — à réactiver quand on aura le vrai ID Meta Business Manager -->
 <link rel="preload" as="image" href="/assets/servicios/hero-aire-aire.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=20261209">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
 
 <!-- SDK Firebase chargé en différé : voir assets/firebase-lazy.js -->
 <script src="/assets/firebase-lazy.js?v=20260914" defer></script>
@@ -151,7 +174,7 @@
       "name": "¿Tengo que quitar mi caldera antigua?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Depende de tu zona climática. Lo habitual es desmontarla y gestionar su retirada como parte de la instalación. Con la ficha RES060, en las zonas climáticas D1, D2, D3 y E1 la caldera existente puede quedarse conectada únicamente como equipo de respaldo o de emergencia: la bomba de calor cubre la calefacción y la caldera no funciona junto a ella. Si fuera a funcionar en paralelo o de forma alternativa con la bomba de calor, sería una hibridación, que se tramita con otras fichas del catálogo (RES090 a RES099)."
+        "text": "Depende de tu zona climática. Lo habitual es desmontarla y gestionar su retirada como parte de la instalación. Con la ficha RES060, en las zonas climáticas D1, D2, D3 y E1, un anexo de la ficha permite conservar la caldera existente como respaldo para satisfacer puntas infrecuentes de demanda, siempre que la potencia térmica de la bomba de calor supere el 35 % de la carga de diseño; el ahorro se calcula entonces solo sobre la parte de la demanda que se espera que cubra la bomba de calor. Dónde acaba ese respaldo y empieza una hibridación, que se tramita con otras fichas del catálogo (RES090 a RES099), es un punto a confirmar con el sujeto delegado. La ficha con factor multiplicador, la RES060_FM, que no admite la aire-aire, es más estricta: la caldera que no se retira queda en preinstalación, sin hibridar y con accionamiento manual solo para emergencias o casos fortuitos justificados."
       }
     },
     {
@@ -191,7 +214,7 @@
       "name": "¿Cómo se calcula la prima del sistema CAE?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Según el ahorro energético de tu instalación: superficie, demanda de calefacción del CEE, rendimiento de la caldera sustituida (en la ficha RES060, 0,92 por defecto o el de la última inspección; los criterios del MITECO permiten también los rendimientos por defecto de la ficha RES210, según combustible, antigüedad y tipo) y rendimientos estacionales del nuevo equipo. No es un importe fijo y solo puede confirmarse tras el estudio. Las primas están sujetas a verificación del ahorro, después de la obra, por un verificador acreditado por ENAC. Lo explicamos con detalle en el artículo Presupuesto de aerotermia con CAE: qué debe incluir."
+        "text": "Según el ahorro energético de tu instalación: superficie, demanda de calefacción del CEE, rendimiento de la caldera sustituida (en la ficha RES060, 0,92 por defecto o el de la última inspección; los criterios del MITECO permiten también los rendimientos por defecto de la ficha RES210, según combustible, antigüedad y tipo) y rendimientos estacionales del nuevo equipo. No es un importe fijo y solo puede confirmarse tras el estudio. Las primas están sujetas a verificación del ahorro, después de la obra, por un verificador acreditado por ENAC. Lo explicamos con detalle en el artículo Presupuesto y precio de la aerotermia: qué debe incluir."
       }
     },
     {
@@ -345,12 +368,41 @@
   .faq-item .faq-body p { font-size: 0.97rem; line-height: 1.7; color: var(--forest); opacity: 0.85; margin: 0 0 0.8rem; }
   .faq-item .faq-body p:last-child { margin-bottom: 0; }
 
+  /* Enlaces dentro del texto: color oscuro y subrayado verde (patrón de la página de aerotermia) */
+  #diferencia a, #elegibilidad a, #cae a, #faq a {
+    color: var(--forest-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--brand-green);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+  }
+  #diferencia a:hover, #elegibilidad a:hover, #cae a:hover, #faq a:hover { color: var(--brand-green-deep); }
+
   .cta-final { background: linear-gradient(150deg, var(--forest) 0%, var(--forest-deep) 100%); text-align: center; overflow: hidden; }
   .cta-final h2 { color: var(--cream); }
   .cta-final h2 em { color: #f5c6a8; }
   .cta-final .cta-lead { color: #e8f0ea; opacity: 0.9; font-size: 1.1rem; line-height: 1.7; max-width: 620px; margin: 0 auto 2.2rem; }
   .cta-final .cta-fine { color: #c1d9cc; opacity: 0.85; font-size: 0.82rem; letter-spacing: 0.05em; margin-top: 1.4rem; }
+
+  /* Guías relacionadas (patrón de las páginas de aerotermia y del desván) */
+  .av-guias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 2.5rem auto 0; text-align: left; }
+  .av-guias-grupo { background: var(--ivory); border: 1px solid var(--line); border-radius: 8px; padding: 1.6rem 1.8rem 1rem; }
+  .av-guias-grupo h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+  .av-guias-grupo ul { list-style: none; margin: 0; padding: 0; }
+  .av-guias-grupo li + li { border-top: 1px solid var(--line-soft); }
+  .av-guias-grupo a { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; padding: 0.7rem 0; font-size: 0.95rem; font-weight: 600; line-height: 1.4; color: var(--forest-deep); text-decoration: none; }
+  .av-guias-grupo a::after { content: '→'; flex-shrink: 0; color: var(--brand-green-deep); transition: transform 0.2s ease; }
+  .av-guias-grupo a:hover { color: var(--brand-green-deep); }
+  .av-guias-grupo a:hover::after { transform: translateX(3px); }
+  @media (max-width: 780px) {
+    .av-guias { grid-template-columns: minmax(0, 1fr); }
+    .av-guias-grupo { padding: 1.4rem 1.3rem 0.8rem; }
+  }
 </style>
+
+<main>
 
 <!-- HERO -->
 <section class="hero">
@@ -395,7 +447,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01" stroke-linecap="round"/><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke-linejoin="round"/></svg>
     <p>
       <strong>Requisito imprescindible: tu calefacción actual debe ser una caldera de gas o de gasóleo.</strong>
-      La ficha RES060 del catálogo CAE reconoce el ahorro de energía final que se consigue al sustituir una caldera de combustión por una bomba de calor eléctrica. En cambio, si tu vivienda se calienta hoy con <strong>radiadores eléctricos, acumuladores u otra calefacción eléctrica, o con un aire acondicionado ya instalado</strong>, <strong>la actuación no es elegible</strong> y no podemos tramitarla. Te lo decimos desde el primer minuto para no hacerte perder el tiempo.
+      La ficha RES060 del catálogo CAE reconoce el ahorro de energía final que se consigue al sustituir una caldera de combustión por una bomba de calor eléctrica. En cambio, si tu vivienda se calienta hoy con <strong>radiadores eléctricos, acumuladores u otros emisores eléctricos, o con un aire acondicionado ya instalado</strong>, no hay caldera que sustituir: <strong>la actuación no es elegible</strong> y no podemos tramitarla. Con una <strong>caldera eléctrica</strong>, tampoco tramitamos la bomba de calor con el sistema CAE. Te lo decimos desde el primer minuto para no hacerte perder el tiempo.
     </p>
   </div>
 </div>
@@ -430,7 +482,7 @@
     <div class="av-doble">
       <div class="flow-note reveal">
         <strong>Aire-aire: si tu vivienda no tiene circuito de agua</strong><br>
-        La bomba de calor impulsa aire caliente o frío directamente a las estancias mediante <strong>unidades interiores</strong> —splits murales o conductos ocultos en el falso techo—. No hay tuberías de agua, ni radiadores, ni suelo radiante. Es la solución lógica cuando la vivienda se calienta hoy con una <strong>caldera de aire</strong> o cuando sencillamente no existe red hidráulica. Importante y sin rodeos: <strong>la aire-aire no produce agua caliente sanitaria</strong>; el agua caliente seguirá viniendo de tu equipo actual (termo eléctrico, calentador…).
+        La bomba de calor impulsa aire caliente o frío directamente a las estancias mediante <strong>unidades interiores</strong> —<a href="/blog/splits-o-conductos-bomba-de-calor-aire-aire/">splits murales o conductos ocultos en el falso techo</a>—. No hay tuberías de agua, ni radiadores, ni suelo radiante. Es la solución lógica cuando la vivienda se calienta hoy con una <strong>caldera de aire</strong> o cuando sencillamente no existe red hidráulica. Importante y sin rodeos: <strong>la aire-aire no produce agua caliente sanitaria</strong>; el agua caliente seguirá viniendo de tu equipo actual (termo eléctrico, calentador…).
       </div>
 
       <div class="flow-note reveal reveal-delay-1">
@@ -534,7 +586,7 @@
           <svg viewBox="0 0 24 24" fill="none"><path d="M12 2s5 4.5 5 9a5 5 0 01-10 0c0-4.5 5-9 5-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </div>
         <h4>Calefacción actual de gas o gasóleo</h4>
-        <p>Tu vivienda se calienta hoy con una caldera de gas natural, propano, butano o gasóleo. Los radiadores eléctricos, los acumuladores y cualquier otra calefacción eléctrica no son elegibles.</p>
+        <p>Tu vivienda se calienta hoy con una caldera de gas natural, propano, butano o gasóleo. Los radiadores eléctricos, los acumuladores y demás emisores eléctricos no son elegibles, porque no hay caldera que sustituir, y con una caldera eléctrica no tramitamos la bomba de calor.</p>
       </div>
 
       <div class="criterion reveal reveal-delay-1">
@@ -559,12 +611,12 @@
     <div class="av-doble">
       <div class="flow-note reveal" style="border-left-color: var(--terracotta);">
         <strong>Si tu calefacción es eléctrica</strong><br>
-        Tanto si es una <strong>caldera eléctrica</strong> como si son <strong>radiadores eléctricos o acumuladores</strong>, no podemos tramitar la instalación de una bomba de calor aire-aire dentro del sistema CAE: la ficha RES060 cubre la sustitución de una caldera de combustión, no la de estos aparatos. En ese caso, la vía que sí puede aportarte ahorro es el aislamiento de la envolvente — <a href="/servicios/aislamiento-desvan/">aislar el desván</a> o <a href="/servicios/aislamiento-cubierta-inclinada/">aislar la cubierta inclinada</a>.
+        Tanto si es una <strong>caldera eléctrica</strong> como si son <strong>radiadores eléctricos o acumuladores</strong>, no tramitamos la instalación de una bomba de calor aire-aire dentro del sistema CAE. Con radiadores o acumuladores, además, no hay caldera que sustituir. En ese caso, la vía que sí puede aportarte ahorro es el aislamiento de la envolvente — <a href="/servicios/aislamiento-desvan/">aislar el desván</a> o <a href="/servicios/aislamiento-cubierta-inclinada/">aislar la cubierta inclinada</a>.
       </div>
 
       <div class="flow-note reveal reveal-delay-1">
         <strong>En zonas climáticas D y E, tu caldera puede quedarse</strong><br>
-        No hace falta desmontarla: en las zonas D1, D2, D3 y E1 la ficha RES060 permite conservar la caldera existente <strong>únicamente como equipo de respaldo o de emergencia</strong>. La bomba de calor cubre la calefacción con su alto rendimiento y la caldera no funciona junto a ella: si fuera a funcionar en paralelo o de forma alternativa con la bomba de calor, sería una hibridación, que se tramita con otras fichas del catálogo (RES090 a RES099).
+        No hace falta desmontarla: en las zonas D1, D2, D3 y E1, un anexo de la ficha RES060 permite conservar la caldera existente <strong>como respaldo para satisfacer puntas infrecuentes de demanda</strong>, si la potencia térmica de la bomba de calor supera el 35 % de la carga de diseño; el ahorro se calcula entonces sobre la parte de la demanda que se espera que cubra la bomba de calor. Dónde acaba ese respaldo y empieza una hibridación, que se tramita con otras fichas del catálogo (RES090 a RES099), es un punto a confirmar con el sujeto delegado.
       </div>
     </div>
   </div>
@@ -599,7 +651,7 @@
         <div class="step-num">3</div>
         <div class="step-content">
           <h4>Retirada o desconexión de la caldera</h4>
-          <p>Desmontamos y gestionamos la retirada del equipo de combustión. En las zonas climáticas D1, D2, D3 y E1, si lo prefieres, la mantenemos conectada únicamente como equipo de respaldo o de emergencia, como permite la ficha RES060.</p>
+          <p>Desmontamos y gestionamos la retirada del equipo de combustión. En las zonas climáticas D1, D2, D3 y E1, la ficha RES060 permite, en las condiciones de su anexo, conservar la caldera como respaldo para puntas infrecuentes de demanda.</p>
         </div>
       </div>
 
@@ -782,7 +834,7 @@
       <details class="faq-item">
         <summary>¿Tengo que quitar mi caldera antigua?</summary>
         <div class="faq-body">
-          <p>Depende de tu zona climática. Lo habitual es desmontarla y gestionar su retirada como parte de la instalación. Con la ficha RES060, en las <strong>zonas climáticas D1, D2, D3 y E1</strong> la caldera existente puede quedarse conectada <strong>únicamente como equipo de respaldo o de emergencia</strong>: la bomba de calor cubre la calefacción y la caldera no funciona junto a ella. Si fuera a funcionar en paralelo o de forma alternativa con la bomba de calor, sería una hibridación, que se tramita con otras fichas del catálogo (RES090 a RES099).</p>
+          <p>Depende de tu zona climática. Lo habitual es desmontarla y gestionar su retirada como parte de la instalación. Con la ficha RES060, en las <strong>zonas climáticas D1, D2, D3 y E1</strong>, un anexo de la ficha permite conservar la caldera existente <strong>como respaldo para satisfacer puntas infrecuentes de demanda</strong>, siempre que la potencia térmica de la bomba de calor supere el 35 % de la carga de diseño; el ahorro se calcula entonces solo sobre la parte de la demanda que se espera que cubra la bomba de calor. Dónde acaba ese respaldo y empieza una hibridación, que se tramita con otras fichas del catálogo (RES090 a RES099), es un punto a confirmar con el sujeto delegado. La ficha con factor multiplicador, la RES060_FM, que no admite la aire-aire, es más estricta: la caldera que no se retira queda en preinstalación, sin hibridar y con accionamiento manual solo para emergencias o casos fortuitos justificados.</p>
         </div>
       </details>
 
@@ -818,7 +870,7 @@
         <summary>¿Cómo se calcula la prima del sistema CAE?</summary>
         <div class="faq-body">
           <p>Según el ahorro energético de tu instalación: superficie, demanda de calefacción del CEE, rendimiento de la caldera sustituida (en la ficha RES060, 0,92 por defecto o el de la última inspección; los criterios del MITECO permiten también los rendimientos por defecto de la ficha RES210, según combustible, antigüedad y tipo) y rendimientos estacionales del nuevo equipo. No es un importe fijo y solo puede confirmarse tras el estudio. Las primas están <strong>sujetas a verificación del ahorro, después de la obra, por un verificador acreditado por ENAC</strong>.</p>
-          <p>Lo explicamos con detalle en el artículo <a href="/blog/aerotermia-primas-cae-cuanto-cuesta/">Presupuesto de aerotermia con CAE: qué debe incluir</a>.</p>
+          <p>Lo explicamos con detalle en el artículo <a href="/blog/aerotermia-primas-cae-cuanto-cuesta/">Presupuesto y precio de la aerotermia: qué debe incluir</a>.</p>
         </div>
       </details>
 
@@ -828,6 +880,36 @@
           <p>No. El CAE es un mecanismo de <strong>financiación privada</strong> regulado por el Real Decreto 36/2023: la contraprestación la aporta un sujeto obligado o delegado del sistema a cambio del ahorro energético que cedes, no la Administración. Los programas de apoyo público —Next Generation, IDAE o las deducciones del IRPF— son ayudas distintas e independientes, que no forman parte del sistema CAE.</p>
         </div>
       </details>
+    </div>
+  </div>
+</section>
+
+<!-- GUÍAS RELACIONADAS -->
+<section id="guias" style="background: var(--cream);">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-num" style="justify-content:center;">Guías relacionadas</div>
+      <h2>Antes de elegir <em>tu bomba de calor.</em></h2>
+    </div>
+
+    <div class="av-guias reveal reveal-delay-1">
+      <div class="av-guias-grupo">
+        <h3>Elegir el equipo</h3>
+        <ul>
+          <li><a href="/blog/splits-o-conductos-bomba-de-calor-aire-aire/">Splits, multisplit o conductos: qué cambia en tu casa</a></li>
+          <li><a href="/blog/aire-aire-o-aerotermia-cual-elegir/">Aire-aire o aerotermia: cuál necesita tu vivienda</a></li>
+          <li><a href="/blog/bomba-de-calor-frio-invierno-zonas-frias/">¿Funciona la bomba de calor con frío? Las zonas D y E</a></li>
+        </ul>
+      </div>
+
+      <div class="av-guias-grupo">
+        <h3>Tu caldera y el CAE</h3>
+        <ul>
+          <li><a href="/blog/cambiar-caldera-gasoleo-requisitos-cae/">Cambiar la caldera de gasóleo: requisitos del CAE</a></li>
+          <li><a href="/blog/prohibicion-calderas-gas-gasoleo/">¿Se prohíben las calderas de gas y gasóleo? Fechas reales</a></li>
+          <li><a href="/blog/quien-es-quien-sistema-cae/">Sujeto delegado, verificador y MITECO: quién es quién en el CAE</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -992,6 +1074,7 @@
     </form>
   </div>
 </section>
+</main>
 
 <!-- Barra de acción móvil: Llamar · WhatsApp · Estudio gratuito (misma estructura en todas las páginas) -->
 <div class="cta-bar-movil" id="ctaBarMovil">
@@ -1084,7 +1167,7 @@
   <button class="toast-close" onclick="document.getElementById('toast').classList.remove('show')" aria-label="Cerrar">×</button>
 </div>
 
-<script src="/assets/site.js?v=20261209" defer></script>
+<script src="/assets/site.js?v=2026120902" defer></script>
 
 </body>
 </html>

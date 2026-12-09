@@ -804,7 +804,10 @@ h1.av-article-title em {
 
 .av-blog-hero h1 {
   font-family: var(--av-display);
-  font-size: clamp(54px, 9vw, 96px);
+  /* titre descriptif (52 caractères) depuis le 9-12-2026 : taille réduite pour
+     tenir sur deux lignes en grand écran et sans débordement à 320 px */
+  font-size: clamp(34px, 5.6vw, 68px);
+  text-wrap: balance;
   font-weight: 600;
   color: var(--av-forest-deep);
   margin-bottom: 24px;
@@ -1819,3 +1822,10 @@ body::before {
   .cta-bar-movil ~ footer::after,
   .cta-bar-movil ~ .av-footer::after { content: none !important; }
 }
+
+/* /blog/ : à 320 px, les cartes (colonne minimale de 320 px) débordaient de la
+   grille (272 px utiles) et créaient un défilement horizontal. La colonne
+   minimale ne dépasse plus la largeur disponible ; rien ne change au-delà de
+   368 px. Règle propre à la grille de /blog/ (.av-articles-grid n'existe pas
+   dans les articles). */
+.av-articles-grid { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }

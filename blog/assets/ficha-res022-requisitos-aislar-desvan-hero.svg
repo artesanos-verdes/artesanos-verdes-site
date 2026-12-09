@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Ficha RES022: lo que exige el BOE para aislar el desván con el CAE</title>
+  <desc id="hero-desc">Infografía de la ficha RES022 del catálogo del sistema CAE, creada por la Resolución de 3 de junio de 2026 (BOE-A-2026-12283). A la izquierda, sección de una casa: el aislante va sobre el suelo del desván no habitable, encima de las estancias habitables, y S es la superficie en planta aislada. A la derecha, tres bloques: qué cubre la ficha (un desván, buhardilla o bajo cubierta no habitable de un edificio de viviendas existente en zona climática C, D o E); qué exige al aislamiento (resistencia térmica mínima de 3,8 m²·K/W en la zona C, 4,0 en la D y 4,7 en la E, espesor e = Rt × λd, valores límite del CTE, marcado CE y declaración de prestaciones); y qué ahorro reconoce (el menor entre S × VAUZ y 0,50 por el consumo de calefacción del certificado energético previo). Debajo, una banda recuerda lo que la ficha no pide: superficie mínima, año máximo de construcción ni que sea vivienda habitual. Abajo, los pasos: certificado energético del estado previo, obra, verificador acreditado por ENAC y sujeto delegado que pide la emisión de los CAE. Estado a 9 de diciembre de 2026.</desc>
+
+  <!-- Fondo -->
+  <rect width="1600" height="1000" fill="#f5efe1"/>
+
+  <!-- Título -->
+  <text x="800" y="86" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="52" font-weight="700" fill="#1a2e1f">Ficha RES022: lo que exige el BOE</text>
+  <text x="800" y="134" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="28" fill="#1a2e1f" fill-opacity="0.85">Aislar un desván, buhardilla o bajo cubierta no habitable con el sistema CAE</text>
+  <line x1="72" y1="162" x2="1528" y2="162" stroke="#c1d9cc" stroke-width="2"/>
+
+  <!-- ===== Tarjeta izquierda: sección de la casa ===== -->
+  <rect x="72" y="188" width="560" height="502" rx="20" fill="#ffffff" stroke="#d8ccb0" stroke-width="2"/>
+
+  <!-- Espacio bajo cubierta -->
+  <polygon points="352,214 96,420 608,420" fill="#fbf7ee"/>
+  <!-- Aislante insuflado sobre el forjado -->
+  <rect x="142" y="386" width="420" height="34" fill="#b8733a" fill-opacity="0.32"/>
+  <g fill="#b8733a" fill-opacity="0.7">
+    <circle cx="160" cy="404" r="6"/><circle cx="190" cy="396" r="5"/><circle cx="216" cy="409" r="6"/><circle cx="246" cy="397" r="5"/>
+    <circle cx="274" cy="408" r="6"/><circle cx="304" cy="396" r="5"/><circle cx="332" cy="409" r="6"/><circle cx="362" cy="397" r="5"/>
+    <circle cx="390" cy="408" r="6"/><circle cx="420" cy="396" r="5"/><circle cx="448" cy="409" r="6"/><circle cx="478" cy="397" r="5"/>
+    <circle cx="506" cy="408" r="6"/><circle cx="536" cy="398" r="5"/>
+  </g>
+  <!-- Tejado -->
+  <polyline points="96,420 352,214 608,420" fill="none" stroke="#1a2e1f" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Forjado -->
+  <rect x="140" y="420" width="424" height="12" fill="#1a2e1f"/>
+  <text x="352" y="336" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" font-weight="700" fill="#1a2e1f">Desván no habitable</text>
+  <text x="352" y="366" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="21" fill="#b8733a" font-weight="600">aislante sobre el forjado</text>
+
+  <!-- Vivienda -->
+  <rect x="150" y="432" width="404" height="170" fill="#ffffff" stroke="#1a2e1f" stroke-width="6"/>
+  <text x="352" y="512" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#1a2e1f">Estancias habitables</text>
+  <rect x="332" y="540" width="40" height="59" fill="#1a2e1f"/>
+
+  <!-- Cota S -->
+  <line x1="150" y1="630" x2="554" y2="630" stroke="#22a044" stroke-width="4"/>
+  <line x1="150" y1="618" x2="150" y2="642" stroke="#22a044" stroke-width="4"/>
+  <line x1="554" y1="618" x2="554" y2="642" stroke="#22a044" stroke-width="4"/>
+  <text x="352" y="672" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="23" font-weight="600" fill="#1a2e1f">S = superficie en planta aislada</text>
+
+  <!-- ===== Tarjeta 1: qué cubre ===== -->
+  <rect x="660" y="188" width="868" height="132" rx="20" fill="#ffffff" stroke="#d8ccb0" stroke-width="2"/>
+  <circle cx="708" cy="226" r="22" fill="#b8733a"/>
+  <text x="708" y="235" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">1</text>
+  <text x="746" y="236" font-family="'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#1a2e1f">Qué cubre</text>
+  <text x="692" y="278" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="600" fill="#1a2e1f">Desván, buhardilla o bajo cubierta no habitable</text>
+  <text x="692" y="308" font-family="'Source Sans 3', Arial, sans-serif" font-size="23" fill="#1a2e1f" fill-opacity="0.8">de un edificio de viviendas existente, en zona climática C, D o E</text>
+
+  <!-- ===== Tarjeta 2: qué exige ===== -->
+  <rect x="660" y="336" width="868" height="174" rx="20" fill="#ffffff" stroke="#d8ccb0" stroke-width="2"/>
+  <circle cx="708" cy="374" r="22" fill="#b8733a"/>
+  <text x="708" y="383" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">2</text>
+  <text x="746" y="384" font-family="'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#1a2e1f">Qué exige al aislamiento</text>
+  <rect x="692" y="404" width="150" height="50" rx="25" fill="#22a044"/>
+  <text x="767" y="438" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">C · 3,8</text>
+  <rect x="856" y="404" width="150" height="50" rx="25" fill="#22a044"/>
+  <text x="931" y="438" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">D · 4,0</text>
+  <rect x="1020" y="404" width="150" height="50" rx="25" fill="#22a044"/>
+  <text x="1095" y="438" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">E · 4,7</text>
+  <text x="1188" y="426" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" font-weight="600" fill="#1a2e1f">m²·K/W: resistencia</text>
+  <text x="1188" y="452" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" font-weight="600" fill="#1a2e1f">térmica mínima por zona</text>
+  <text x="692" y="492" font-family="'Source Sans 3', Arial, sans-serif" font-size="23" fill="#1a2e1f" fill-opacity="0.8">Espesor e = Rt × λd · valores límite del CTE · marcado CE y DdP</text>
+
+  <!-- ===== Tarjeta 3: qué ahorro reconoce ===== -->
+  <rect x="660" y="526" width="868" height="164" rx="20" fill="#ffffff" stroke="#d8ccb0" stroke-width="2"/>
+  <circle cx="708" cy="564" r="22" fill="#b8733a"/>
+  <text x="708" y="573" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">3</text>
+  <text x="746" y="574" font-family="'Source Serif 4', Georgia, serif" font-size="29" font-weight="700" fill="#1a2e1f">Qué ahorro reconoce</text>
+  <text x="692" y="618" font-family="'Source Serif 4', Georgia, serif" font-size="27" font-weight="700" fill="#22a044">AE = mínimo (S × VAUZ; 0,50 × CEF calefacción)</text>
+  <text x="692" y="650" font-family="'Source Sans 3', Arial, sans-serif" font-size="21" fill="#1a2e1f" fill-opacity="0.8">VAUZ: kWh por m² según zona climática y año de construcción</text>
+  <text x="692" y="676" font-family="'Source Sans 3', Arial, sans-serif" font-size="21" fill="#1a2e1f" fill-opacity="0.8">CEF: consumo de calefacción del certificado energético previo</text>
+
+  <!-- ===== Banda: lo que la ficha no pide ===== -->
+  <rect x="72" y="712" width="1456" height="64" rx="32" fill="#1a2e1f"/>
+  <text x="800" y="754" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="27" fill="#f5efe1"><tspan font-weight="700">No lo pide la ficha:</tspan> superficie mínima · año máximo de construcción · que sea vivienda habitual</text>
+
+  <!-- ===== Pasos ===== -->
+  <line x1="190" y1="850" x2="1410" y2="850" stroke="#1a2e1f" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="1406,836 1434,850 1406,864" fill="#1a2e1f"/>
+
+  <circle cx="230" cy="850" r="15" fill="#22a044"/>
+  <text x="230" y="824" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="26" font-weight="700" fill="#1a2e1f">Antes de la obra</text>
+  <text x="230" y="892" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f">certificado energético</text>
+  <text x="230" y="918" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f">del estado previo</text>
+
+  <circle cx="603" cy="850" r="15" fill="#22a044"/>
+  <text x="603" y="824" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="26" font-weight="700" fill="#1a2e1f">Obra</text>
+  <text x="603" y="892" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f">fotos antes y después</text>
+  <text x="603" y="918" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f">desde el mismo ángulo</text>
+
+  <circle cx="977" cy="850" r="15" fill="#22a044"/>
+  <text x="977" y="824" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="26" font-weight="700" fill="#1a2e1f">Verificador ENAC</text>
+  <text x="977" y="892" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f">revisa el expediente</text>
+  <text x="977" y="918" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f">y emite su dictamen</text>
+
+  <circle cx="1350" cy="850" r="15" fill="#1a2e1f"/>
+  <text x="1350" y="824" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="26" font-weight="700" fill="#1a2e1f">Sujeto delegado</text>
+  <text x="1350" y="892" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f">pide la emisión</text>
+  <text x="1350" y="918" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f">de los CAE</text>
+
+  <!-- Fuente -->
+  <line x1="72" y1="940" x2="1528" y2="940" stroke="#c1d9cc" stroke-width="2"/>
+  <text x="800" y="974" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="23" font-weight="600" fill="#b8733a">Resolución de 3 de junio de 2026 (BOE-A-2026-12283) · estado a 9 de diciembre de 2026</text>
+</svg>

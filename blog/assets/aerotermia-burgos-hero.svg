@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">Aerotermia en Burgos: la tabla de referencia es un tope, manda tu certificado</title>
-  <desc id="hero-desc">Infografía. A la izquierda, barras horizontales con la demanda de calefacción de referencia que la ficha RES060_FM da a las casas construidas de 1981 a 2007, en kWh por metro cuadrado y año: Burgos 152,9, la más alta de la tabla; Ávila 152,7; Soria 149,9; León 147,0; y Valladolid 128,3. Para las casas anteriores a 1981, Ávila va primera y Burgos, segunda. A la derecha, la regla de la ficha en una casa: la demanda del cálculo es la menor entre la del certificado energético posterior a la obra y el doble de la referencia; en Burgos, para una casa de 1981 a 2007, ese tope es de 305,8 (cálculo propio). La tabla es un tope: manda tu certificado; en un piso solo cuenta el certificado. Abajo, una nota sobre la zona climática: Miranda de Ebro, a 474 metros según AEMET, es zona D1; la capital y Aranda de Duero son E1; en la provincia, la E1 empieza a 600 metros.</desc>
+  <desc id="hero-desc">Infografía. A la izquierda, barras horizontales con la demanda de calefacción de referencia que la ficha RES060_FM da a las casas construidas de 1981 a 2007, en kWh por metro cuadrado y año: Burgos 152,9, la más alta de la tabla; Ávila 152,7; Soria 149,9; León 147,0; y Valladolid 128,3. Para las casas anteriores a 1981, Ávila va primera y Burgos, segunda. A la derecha, la regla de la ficha en una casa: la demanda del cálculo es la menor entre la del certificado energético posterior a la obra y el doble de la referencia; en Burgos, para una casa de 1981 a 2007, ese tope es de 305,8 (cálculo propio). La tabla es un tope: manda tu certificado; en un piso solo cuenta el certificado. Abajo, una nota sobre la zona climática: Miranda de Ebro, a 474 metros según AEMET, es zona D1; la capital y Aranda de Duero son E1; en la provincia, la E1 empieza por encima de 600 metros.</desc>
 
   <!-- Fondo -->
   <rect width="1600" height="1000" fill="#f5efe1"/>
@@ -53,7 +53,7 @@
   <rect x="60" y="800" width="1480" height="104" rx="18" fill="#1a2e1f"/>
   <rect x="84" y="824" width="330" height="56" rx="28" fill="#b8733a"/>
   <text x="249" y="862" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Miranda de Ebro: D1</text>
-  <text x="444" y="849" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" fill="#f5efe1">A 474 m según AEMET, por debajo de los 600 m de la E1.</text>
+  <text x="444" y="849" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" fill="#f5efe1">A 474 m según AEMET; la E1 empieza por encima de 600 m.</text>
   <text x="444" y="884" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" fill="#f5efe1">La capital y Aranda de Duero son E1.</text>
   <text x="800" y="952" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#4a5a4f">Fuentes: ficha RES060_FM (BOE de 7 de noviembre de 2026), anexo IV · CTE DB-HE, tabla a-Anejo B · AEMET</text>
 </svg>
