@@ -1786,6 +1786,9 @@ body::before {
   .cta-bar-movil a:focus-visible { outline: 3px solid #8dd4a8; outline-offset: 2px; }
   /* Réserve sous la page : le pied de page n'est jamais masqué par la barre. */
   body:has(> .cta-bar-movil) { padding-bottom: calc(var(--cta-bar-h) + env(safe-area-inset-bottom)); }
+  /* Focus clavier (WCAG 2.2, 2.4.11) : le navigateur amène l'élément
+     focalisé au-dessus de la barre, jamais dessous. */
+  html:has(> body > .cta-bar-movil) { scroll-padding-bottom: calc(var(--cta-bar-h) + env(safe-area-inset-bottom)); }
   .cta-bar-movil ~ footer,
   .cta-bar-movil ~ .av-footer { position: relative; }
   .cta-bar-movil ~ footer::after,

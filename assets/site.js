@@ -101,9 +101,10 @@
   // =====================================================
   // Track CTA CLICKS (all internal navigation buttons to #contacto)
   // + tout lien data-cta qui mène à un formulaire (#contacto), même si son
-  //   href n'est pas exactement "#contacto" (ex. "/#contacto", "?proyecto=…#contacto").
+  //   href n'est pas exactement "#contacto" (ex. "/#contacto", "?proyecto=…#contacto",
+  //   "#contacto?proyecto=…").
   // =====================================================
-  document.querySelectorAll('a[href="#contacto"], a[data-cta][href$="#contacto"]').forEach(a => {
+  document.querySelectorAll('a[href="#contacto"], a[href^="#contacto?"], a[data-cta][href$="#contacto"], a[data-cta][href*="#contacto?"]').forEach(a => {
     a.addEventListener('click', () => {
       track('cta_click', {
         cta_label: a.textContent.trim().substring(0, 50),
@@ -197,6 +198,18 @@
     form.querySelectorAll('.form-error').forEach(el => el.remove());
   }
 
+  // Les panneaux doivent apparaître sous l'en-tête collant (nav sticky, plus
+  // haut sur ordinateur que sur mobile) : marge de défilement = sa hauteur
+  // réelle + 16 px, mesurée au moment de l'affichage.
+  function margeSousEnTete(panel) {
+    const nav = document.querySelector('nav');
+    if (!nav) return;
+    const cs = getComputedStyle(nav);
+    if (cs.position !== 'sticky' && cs.position !== 'fixed') return;
+    const haut = Math.ceil(nav.getBoundingClientRect().height + (parseFloat(cs.top) || 0));
+    if (haut > 0) panel.style.scrollMarginTop = (haut + 16) + 'px';
+  }
+
   // Succès : le formulaire (réinitialisé ensuite) est masqué et remplacé par un
   // panneau qui reçoit le focus. Référence courte = 6 premiers caractères de
   // l'id Firestore, en majuscules. Le message WhatsApp ne contient que la
@@ -243,6 +256,7 @@
     form.hidden = true;
     form.style.display = 'none';
     parent.insertBefore(panel, form.nextSibling);
+    margeSousEnTete(panel);
     panel.focus();
   }
 
@@ -296,7 +310,19 @@
     const submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn && submitBtn.parentNode === form) form.insertBefore(panel, submitBtn.nextSibling);
     else form.appendChild(panel);
+    margeSousEnTete(panel);
     try { panel.scrollIntoView({ block: 'nearest' }); } catch (e) { /* sans importance */ }
+    // Focus perdu : handleSubmit retire l'ancien panneau (et son bouton
+    // « Volver a intentarlo » s'il avait le focus) ; le bouton d'envoi, désactivé
+    // pendant l'envoi, perd aussi le focus. Le focus passe alors sur le panneau
+    // (lu en entier par les lecteurs d'écran ; Tab mène à « Volver a
+    // intentarlo »). S'il est ailleurs (champ choisi pendant l'attente), on ne
+    // le déplace pas.
+    const actif = document.activeElement;
+    if (!actif || actif === document.body || !document.contains(actif)) {
+      panel.tabIndex = -1;
+      try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); }
+    }
   }
 
   async function handleSubmit(e) {
@@ -695,8 +721,10 @@
     avisoCalefaccion.appendChild(document.createTextNode('. Puedes enviar tu solicitud igualmente.'));
   }
 
-  // 3. Relleno por la URL (?proyecto=&provincia=): lista blanca estricta, sin
-  //    acentos ni mayúsculas; nunca se escribe el parámetro tal cual en la página.
+  // 3. Relleno por la URL: lista blanca estricta, sin acentos ni mayúsculas;
+  //    nunca se escribe el parámetro tal cual en la página. Dos formatos:
+  //    « ?proyecto=…&provincia=…#contacto » y « #contacto?proyecto=…&provincia=… »
+  //    (en el fragmento, los buscadores no ven una URL distinta).
   function opcion(select, valor) {
     var n = normalizar(valor);
     if (!n) return null;
@@ -706,8 +734,11 @@
     }
     return null;
   }
-  try {
+  var FRAGMENTO = /^#contacto\?(.+)$/;
+  function rellenar() {
     var q = new URLSearchParams(window.location.search);
+    var f = FRAGMENTO.exec(window.location.hash || '');
+    if (f) new URLSearchParams(f[1]).forEach(function (v, k) { q.set(k, v); });
     var vProyecto = (q.get('proyecto') || '').slice(0, 40);
     if (vProyecto && proyecto && proyecto.tagName === 'SELECT') {
       var oProyecto = opcion(proyecto, vProyecto);
@@ -724,16 +755,34 @@
         provincia.value = conocida;
       }
     }
-  } catch (e) { /* URL ilegible: se ignora */ }
+    return !!f;
+  }
+  // « #contacto?… » no corresponde a ningún id: el navegador no se desplaza.
+  // Se sustituye por « #contacto » (misma entrada del historial), lo que lleva
+  // al formulario como un ancla normal.
+  function irAlFormulario() {
+    if (!document.getElementById('contacto')) return;
+    try { window.location.replace('#contacto'); } catch (e) { /* sin importancia */ }
+  }
+  var enFragmento = false;
+  try { enFragmento = rellenar(); } catch (e) { /* URL ilegible: se ignora */ }
 
   function actualizar() {
     actualizarProvincia();
     actualizarCalefaccion();
   }
+  // Enlace « #contacto?… » dentro de la misma página.
+  window.addEventListener('hashchange', function () {
+    if (!FRAGMENTO.test(window.location.hash || '')) return;
+    try { rellenar(); } catch (e) { return; }
+    actualizar();
+    irAlFormulario();
+  });
   if (provincia) provincia.addEventListener('change', actualizarProvincia);
   if (proyecto) proyecto.addEventListener('change', actualizarCalefaccion);
   if (calefaccion) calefaccion.addEventListener('change', actualizarCalefaccion);
   // form.reset() no dispara « change »: se recalculan los avisos tras el reinicio.
   form.addEventListener('reset', function () { setTimeout(actualizar, 0); });
   actualizar();
+  if (enFragmento) irAlFormulario();
 })();

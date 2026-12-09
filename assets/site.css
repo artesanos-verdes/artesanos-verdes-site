@@ -1643,6 +1643,8 @@
     border-radius: 8px;
     color: var(--forest-deep);
     line-height: 1.6;
+    /* repli : site.js (margeSousEnTete) la remplace par la hauteur réelle de
+       l'en-tête collant + 16 px (137 px sur ordinateur, 110 px sur mobile) */
     scroll-margin-top: 100px;
   }
   .form-ok {
@@ -1672,6 +1674,8 @@
     border: 1px solid rgba(138, 79, 34, 0.25);
     border-left: 4px solid #a8432a;
   }
+  .form-error:focus { outline: none; }
+  .form-error:focus-visible { outline: 3px solid var(--brand-green-deep); outline-offset: 3px; }
   .form-error p { font-size: 0.95rem; margin-bottom: 0.9rem; }
   .form-error .form-error-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
   .form-error .form-error-mail { margin: 0.9rem 0 0; }
@@ -2013,6 +2017,9 @@
     .cta-bar-movil a:focus-visible { outline: 3px solid #8dd4a8; outline-offset: 2px; }
     /* Réserve sous la page : le pied de page n'est jamais masqué par la barre. */
     body:has(> .cta-bar-movil) { padding-bottom: calc(var(--cta-bar-h) + env(safe-area-inset-bottom)); }
+    /* Focus clavier (WCAG 2.2, 2.4.11) : le navigateur amène l'élément
+       focalisé au-dessus de la barre, jamais dessous. */
+    html:has(> body > .cta-bar-movil) { scroll-padding-bottom: calc(var(--cta-bar-h) + env(safe-area-inset-bottom)); }
     .cta-bar-movil ~ footer,
     .cta-bar-movil ~ .av-footer { position: relative; }
     .cta-bar-movil ~ footer::after,

@@ -51,7 +51,8 @@
           window.gtag('event', 'contact_email', { method: 'email' });
         } else if (/^https:\/\/wa\.me\//.test(href)) {
           window.gtag('event', 'contact_whatsapp', { method: 'whatsapp', location: zoneOf(a) });
-        } else if (/#contacto$/.test(href)) {
+        } else if (/#contacto(?:\?.*)?$/.test(href)) {
+          // « …#contacto » ou « …#contacto?proyecto=…&provincia=… »
           window.gtag('event', 'cta_click', {
             cta_label: (a.textContent || '').trim().substring(0, 50),
             cta_location: zoneOf(a)
