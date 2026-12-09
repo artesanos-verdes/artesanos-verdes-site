@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Aerotermia o caldera de condensación: cinco diferencias al cambiar la caldera</title>
+  <desc id="hero-desc">Infografía en forma de tabla que compara una caldera de condensación nueva con una aerotermia (bomba de calor aire-agua) que sustituye a una caldera de gas o gasóleo, con su estado a 9 de diciembre de 2026. Fila 1, al instalar: la caldera es un aparato por otro, en el mismo sitio, con su salida de humos; la aerotermia lleva más equipos y más obra: unidad exterior, depósito de agua caliente sanitaria e hidráulica. Fila 2, por cada kWh de calor: unos 1,18 kWh de gas con el rendimiento del 85 % que la tabla oficial de la ficha RES060_FM da a una caldera de gas de condensación con encendido automático, frente a unos 0,25 kWh de electricidad con un SCOP de 3,94 con agua a 55 °C. Fila 3, con radiadores: la caldera condensa cuando el agua vuelve fría; la bomba de calor rinde más con agua templada y la que instalamos impulsa hasta 80 °C. Fila 4, dinero público: la caldera no puede recibir incentivos desde 2025, salvo excepciones, según el artículo 17.15 de la Directiva (UE) 2024/1275; la directiva permite incentivar el cambio a una bomba de calor (artículo 13.6). Fila 5, sistema CAE: la caldera no tiene ficha en el catálogo ni factor multiplicador; la aerotermia tiene la ficha RES060_FM, con un coeficiente de 2 en una casa y de 2,5 en un piso con calefacción individual. Abajo, la bomba de calor que instalamos, Thaleos Mont-blanc R290: R290, impulsión de hasta 80 °C, clase A+++ a 35 y 55 °C y SCOP de hasta 5,24 según su ficha técnica. Nota: el multiplicador exige la vivienda habitual y una caldera sustituida de gas natural, propano, butano, gasóleo o carbón; los valores por kWh son cálculos propios.</desc>
+
+  <!-- Fondo -->
+  <rect width="1600" height="1000" fill="#f5efe1"/>
+
+  <!-- Título -->
+  <text x="800" y="80" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="52" font-weight="700" fill="#1a2e1f">Aerotermia o caldera de condensación</text>
+  <text x="800" y="126" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="28" fill="#1a2e1f" fill-opacity="0.8">Qué cambia al sustituir tu caldera de gas o gasóleo · estado a 9 de diciembre de 2026</text>
+  <line x1="80" y1="152" x2="1520" y2="152" stroke="#1a2e1f" stroke-opacity="0.15" stroke-width="2"/>
+
+  <!-- ===== Tabla ===== -->
+  <rect x="80" y="176" width="1440" height="594" rx="18" fill="#ffffff" stroke="#d8ccb0" stroke-width="2"/>
+
+  <!-- Cabeceras de columna -->
+  <path d="M380 176 H932 V250 H380 Z" fill="#1a2e1f"/>
+  <path d="M968 176 H1502 A18 18 0 0 1 1520 194 V250 H968 Z" fill="#22a044"/>
+  <text x="656" y="224" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#f5efe1">Caldera de condensación nueva</text>
+  <text x="1244" y="224" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#ffffff">Aerotermia en lugar de la caldera</text>
+  <text x="104" y="224" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" font-weight="600" fill="#1a2e1f" fill-opacity="0.6">Cinco diferencias</text>
+
+  <!-- Separadores de fila -->
+  <line x1="96" y1="354" x2="1504" y2="354" stroke="#1a2e1f" stroke-opacity="0.08" stroke-width="2"/>
+  <line x1="96" y1="458" x2="1504" y2="458" stroke="#1a2e1f" stroke-opacity="0.08" stroke-width="2"/>
+  <line x1="96" y1="562" x2="1504" y2="562" stroke="#1a2e1f" stroke-opacity="0.08" stroke-width="2"/>
+  <line x1="96" y1="666" x2="1504" y2="666" stroke="#1a2e1f" stroke-opacity="0.08" stroke-width="2"/>
+  <!-- Separador vertical entre columnas -->
+  <line x1="950" y1="262" x2="950" y2="756" stroke="#1a2e1f" stroke-opacity="0.12" stroke-width="2"/>
+
+  <!-- Fila 1: al instalar -->
+  <circle cx="126" cy="302" r="22" fill="#b8733a"/>
+  <text x="126" y="311" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">1</text>
+  <text x="160" y="311" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" font-weight="700" fill="#1a2e1f">Al instalar</text>
+  <text x="404" y="296" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#1a2e1f">Un aparato por otro, en el mismo sitio</text>
+  <text x="404" y="328" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">con su salida de humos y desagüe de condensados</text>
+  <text x="974" y="296" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#1a2e1f">Más equipos y más obra</text>
+  <text x="974" y="328" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">unidad exterior, depósito de ACS e hidráulica</text>
+
+  <!-- Fila 2: por kWh de calor -->
+  <circle cx="126" cy="406" r="22" fill="#b8733a"/>
+  <text x="126" y="415" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">2</text>
+  <text x="160" y="400" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" font-weight="700" fill="#1a2e1f">Por cada kWh</text>
+  <text x="160" y="430" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" font-weight="700" fill="#1a2e1f">de calor</text>
+  <text x="404" y="400" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#1a2e1f">≈ 1,18 kWh de gas</text>
+  <text x="404" y="432" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">con el rendimiento del 85 % de la tabla oficial</text>
+  <text x="974" y="400" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#22a044">≈ 0,25 kWh de electricidad</text>
+  <text x="974" y="432" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">con un SCOP de 3,94 y agua a 55 °C</text>
+
+  <!-- Fila 3: con radiadores -->
+  <circle cx="126" cy="510" r="22" fill="#b8733a"/>
+  <text x="126" y="519" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">3</text>
+  <text x="160" y="519" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" font-weight="700" fill="#1a2e1f">Con radiadores</text>
+  <text x="404" y="504" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#1a2e1f">Condensa si el agua vuelve fría</text>
+  <text x="404" y="536" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">también le conviene el agua templada</text>
+  <text x="974" y="504" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#1a2e1f">Rinde más con agua templada</text>
+  <text x="974" y="536" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">la que instalamos impulsa hasta 80 °C</text>
+
+  <!-- Fila 4: dinero público -->
+  <circle cx="126" cy="614" r="22" fill="#b8733a"/>
+  <text x="126" y="623" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">4</text>
+  <text x="160" y="623" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" font-weight="700" fill="#1a2e1f">Dinero público</text>
+  <text x="404" y="608" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#1a2e1f">Sin incentivos desde 2025</text>
+  <text x="404" y="640" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">salvo excepciones · Directiva (UE) 2024/1275</text>
+  <text x="974" y="608" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#1a2e1f">La directiva permite incentivarla</text>
+  <text x="974" y="640" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">artículo 13.6; depende de cada convocatoria</text>
+
+  <!-- Fila 5: sistema CAE -->
+  <circle cx="126" cy="718" r="22" fill="#b8733a"/>
+  <text x="126" y="727" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">5</text>
+  <text x="160" y="727" font-family="'Source Sans 3', Arial, sans-serif" font-size="26" font-weight="700" fill="#1a2e1f">Sistema CAE</text>
+  <text x="404" y="712" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#1a2e1f">Sin ficha en el catálogo</text>
+  <text x="404" y="744" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">y sin factor multiplicador</text>
+  <text x="974" y="712" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" font-weight="700" fill="#22a044">Ficha RES060_FM, con multiplicador</text>
+  <text x="974" y="744" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">×2 en casa · ×2,5 en piso con calefacción individual*</text>
+
+  <!-- ===== Franja inferior: el equipo que instalamos ===== -->
+  <rect x="80" y="794" width="1440" height="172" rx="18" fill="#1a2e1f"/>
+  <text x="800" y="842" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#f5efe1">La aerotermia que instalamos: Thaleos Mont-blanc R290</text>
+  <text x="800" y="882" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#f5efe1" fill-opacity="0.92">R290 · impulsión hasta 80 °C · clase A+++ a 35 y 55 °C · SCOP de hasta 5,24, según su ficha técnica</text>
+  <text x="800" y="930" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="19" fill="#f5efe1" fill-opacity="0.8">*En la vivienda habitual, si sustituye una caldera de gas natural, propano, butano, gasóleo o carbón.</text>
+  <text x="800" y="954" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="19" fill="#f5efe1" fill-opacity="0.8">Valores por kWh de calor: cálculo propio con la tabla de la ficha RES060_FM y la ficha técnica del fabricante.</text>
+</svg>

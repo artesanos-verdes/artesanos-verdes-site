@@ -24,18 +24,18 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Los Artesanos Verdes">
-<meta property="og:title" content="Aislamiento de cubierta inclinada (rampantes) con TETRIS SUPER 12 · CAE">
+<meta property="og:title" content="Aislar cubierta inclinada y buhardilla habitable · CAE">
 <meta property="og:description" content="Aislamos los rampantes de tu buhardilla habitable desde el interior con TETRIS SUPER 12 (R = 6,13 m²·K/W, reflectante 2 en 1). Financiación privada a través del sistema CAE. Estudio gratuito.">
 <meta property="og:image" content="https://artesanosverdes.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aislamiento de cubierta inclinada (rampantes) con TETRIS SUPER 12 — Los Artesanos Verdes">
+<meta property="og:image:alt" content="Logotipo de Los Artesanos Verdes sobre fondo crema, con el texto «Renovación energética · Sistema CAE» y el lema «En camino hacia los edificios del mañana»">
 <meta property="og:url" content="https://artesanosverdes.com/servicios/aislamiento-cubierta-inclinada/">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aislamiento de cubierta inclinada (rampantes) con TETRIS SUPER 12 · CAE">
-<meta name="twitter:description" content="Rampantes aislados por el interior con TETRIS SUPER 12 (R = 6,13 m²·K/W). Financiación privada a través del sistema CAE (fichas RES010 o RES020). Estudio gratuito.">
+<meta name="twitter:title" content="Aislar cubierta inclinada y buhardilla habitable · CAE">
+<meta name="twitter:description" content="Aislamos los rampantes de tu buhardilla habitable desde el interior con TETRIS SUPER 12 (R = 6,13 m²·K/W, reflectante 2 en 1). Financiación privada a través del sistema CAE. Estudio gratuito.">
 <meta name="twitter:image" content="https://artesanosverdes.com/og-image.jpg">
 
 <!-- Schema.org Service -->
@@ -48,7 +48,8 @@
   "description": "Aislamiento de los rampantes de buhardillas habitables o acondicionables con TETRIS SUPER 12, aislante reflectante alveolar flexible (R = 6,13 m²·K/W), instalado por el interior. Financiación privada a través del sistema CAE (fichas RES010 o RES020). Primas sujetas a verificación del ahorro por organismo acreditado (ENAC).",
   "provider": {
     "@type": "Organization",
-    "name": "Los Artesanos Verdes SL",
+    "@id": "https://artesanosverdes.com/#empresa",
+    "name": "Los Artesanos Verdes",
     "url": "https://artesanosverdes.com/"
   },
   "areaServed": ["Valladolid", "León", "Burgos", "Palencia", "Zamora", "Salamanca", "Segovia", "Ávila", "Madrid", "Lugo", "Ourense", "Asturias", "Cantabria"],
@@ -56,7 +57,29 @@
 }
 </script>
 
-<title>Aislamiento de cubierta inclinada · TETRIS SUPER 12 | CAE</title>
+<!-- Schema.org BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://artesanosverdes.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Aislamiento de cubierta inclinada",
+      "item": "https://artesanosverdes.com/servicios/aislamiento-cubierta-inclinada/"
+    }
+  ]
+}
+</script>
+
+<title>Aislar cubierta inclinada y buhardilla habitable · CAE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
@@ -92,11 +115,11 @@
 
 <!-- Cookie consent banner -->
 <link rel="stylesheet" href="/assets/cookie-banner.css">
-<script defer src="/assets/cookie-banner.js?v=20261209"></script>
+<script defer src="/assets/cookie-banner.js?v=2026120902"></script>
 
 <!-- Facebook Pixel — à réactiver quand on aura le vrai ID Meta Business Manager -->
 <link rel="preload" as="image" href="/assets/servicios/hero-cubierta-inclinada.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=20261209">
+<link rel="stylesheet" href="/assets/site.css?v=2026120902">
 
 <!-- SDK Firebase chargé en différé : voir assets/firebase-lazy.js -->
 <script src="/assets/firebase-lazy.js?v=20260914" defer></script>
@@ -303,7 +326,39 @@
   .cta-final h2 em { color: #f5c6a8; }
   .cta-final .cta-lead { color: #e8f0ea; opacity: 0.9; font-size: 1.1rem; line-height: 1.7; max-width: 620px; margin: 0 auto 2.2rem; }
   .cta-final .cta-fine { color: #c1d9cc; opacity: 0.85; font-size: 0.82rem; letter-spacing: 0.05em; margin-top: 1.4rem; }
+
+  /* Aviso «¿Tu desván no es habitable?» (patrón del aviso de la página del desván) */
+  .nosotros-text .aviso-desvan {
+    padding: 1.2rem 1.4rem;
+    background: rgba(184, 115, 58, 0.06);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--terracotta);
+    border-radius: 0 8px 8px 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    opacity: 1;
+  }
+  .aviso-desvan strong { color: var(--terracotta-deep); }
+  .aviso-desvan a { color: var(--forest-deep); font-weight: 600; text-decoration: underline; text-decoration-color: var(--brand-green); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: color 0.2s ease; }
+  .aviso-desvan a:hover { color: var(--brand-green-deep); }
+
+  /* Guías relacionadas (patrón de las páginas de aerotermia y del desván) */
+  .av-guias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 2.5rem auto 0; text-align: left; }
+  .av-guias-grupo { background: var(--ivory); border: 1px solid var(--line); border-radius: 8px; padding: 1.6rem 1.8rem 1rem; }
+  .av-guias-grupo h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+  .av-guias-grupo ul { list-style: none; margin: 0; padding: 0; }
+  .av-guias-grupo li + li { border-top: 1px solid var(--line-soft); }
+  .av-guias-grupo a { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; padding: 0.7rem 0; font-size: 0.95rem; font-weight: 600; line-height: 1.4; color: var(--forest-deep); text-decoration: none; }
+  .av-guias-grupo a::after { content: '→'; flex-shrink: 0; color: var(--brand-green-deep); transition: transform 0.2s ease; }
+  .av-guias-grupo a:hover { color: var(--brand-green-deep); }
+  .av-guias-grupo a:hover::after { transform: translateX(3px); }
+  @media (max-width: 780px) {
+    .av-guias { grid-template-columns: minmax(0, 1fr); }
+    .av-guias-grupo { padding: 1.4rem 1.3rem 0.8rem; }
+  }
 </style>
+
+<main>
 
 <!-- HERO -->
 <section class="hero">
@@ -311,7 +366,7 @@
   <div class="hero-content">
     <div class="hero-eyebrow reveal">Cubierta inclinada · Sistema CAE</div>
     <h1 class="reveal reveal-delay-1">
-      Aisla los <em>rampantes</em><br>
+      Aísla los <em>rampantes</em><br>
       de tu buhardilla<br>
       habitable.
     </h1>
@@ -362,6 +417,7 @@
         <p>En una buhardilla o desván habitable —o que quieres acondicionar para vivir en él— los <strong>rampantes</strong> (los planos inclinados del techo que siguen la pendiente del tejado) están en contacto directo con el exterior. Si no están aislados, se convierten en la principal vía de fuga térmica de la planta superior.</p>
         <p>El resultado lo notas cada día: frío que baja del techo en invierno por mucho que enciendas la calefacción, un calor sofocante bajo el tejado en verano y riesgo de condensaciones en las zonas más frías del plano inclinado.</p>
         <p>A diferencia de un ático perdido —donde basta con aislar el suelo del desván—, aquí el espacio se usa. Por eso la solución no es soplar material sobre el forjado, sino <strong>aislar el propio plano inclinado por dentro</strong>, conservando la habitabilidad y la altura útil de la estancia.</p>
+        <p class="aviso-desvan"><strong>¿Tu desván no es habitable?</strong> Si no lo usas como estancia ni vas a acondicionarlo, no se aíslan los rampantes, sino el suelo del desván, soplando lana mineral. Es nuestro <a href="/servicios/aislamiento-desvan/">aislamiento de desván no habitable por soplado</a>, que se tramita con la ficha RES022.</p>
       </div>
     </div>
 
@@ -729,6 +785,37 @@
   </div>
 </section>
 
+<!-- GUÍAS RELACIONADAS -->
+<section id="guias" style="background: var(--cream);">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-num" style="justify-content:center;">Guías relacionadas</div>
+      <h2>Guías sobre la <em>buhardilla habitable.</em></h2>
+    </div>
+
+    <div class="av-guias reveal reveal-delay-1">
+      <div class="av-guias-grupo">
+        <h3>Rampantes y bajo cubierta</h3>
+        <ul>
+          <li><a href="/blog/aislar-cubierta-inclinada-cae/">Aislar el tejado por dentro: rampantes de buhardilla y CAE</a></li>
+          <li><a href="/blog/aislante-reflectante-como-funciona/">Aislante reflectante: cómo funciona y cuándo tiene sentido</a></li>
+          <li><a href="/blog/calor-buhardilla-verano-soluciones/">Buhardilla como un horno en verano: causas y soluciones</a></li>
+          <li><a href="/blog/condensacion-humedad-desvan-tejado/">Condensación y humedad en el desván: causas y solución</a></li>
+        </ul>
+      </div>
+
+      <div class="av-guias-grupo">
+        <h3>Antes de decidir</h3>
+        <ul>
+          <li><a href="/blog/techo-ultimo-piso-frio-que-hacer/">Techo frío en el último piso: falso techo, desván o rampantes</a></li>
+          <li><a href="/blog/poliuretano-proyectado-o-lana-insuflada-desvan/">Poliuretano proyectado o lana insuflada en el desván</a></li>
+          <li><a href="/blog/por-donde-empezar-a-aislar/">Por dónde empezar a aislar: desván, fachada o ventanas</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA FINAL -->
 <section class="cta-final">
   <div style="max-width:760px; margin:0 auto;">
@@ -888,6 +975,7 @@
     </form>
   </div>
 </section>
+</main>
 
 <!-- Barra de acción móvil: Llamar · WhatsApp · Estudio gratuito (misma estructura en todas las páginas) -->
 <div class="cta-bar-movil" id="ctaBarMovil">
@@ -980,7 +1068,7 @@
   <button class="toast-close" onclick="document.getElementById('toast').classList.remove('show')" aria-label="Cerrar">×</button>
 </div>
 
-<script src="/assets/site.js?v=20261209" defer></script>
+<script src="/assets/site.js?v=2026120902" defer></script>
 
 </body>
 </html>

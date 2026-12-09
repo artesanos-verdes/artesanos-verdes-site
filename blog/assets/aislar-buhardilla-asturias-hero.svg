@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">Asturias por tramos de altitud: zona C1 junto al mar, D1 en los valles y el centro, E1 en la montaña, y un desván aislado con lana mineral</title>
-  <desc id="hero-desc">Esquema en dos partes, sin contorno geográfico. A la izquierda, tres franjas apiladas que representan la fila de Asturias en la tabla a-Anejo B del DB-HE: arriba, la montaña desde 550 m, zona E1, con los puertos y pueblos altos del interior; en el centro, los valles y el centro de la región, de 50 a 550 m, zona D1, con Oviedo, Siero, Mieres, Langreo y Cangas del Narcea; abajo, la costa por debajo de 50 m, zona C1, con Gijón, Avilés y Llanes. Debajo, dos notas: la ficha RES022 del sistema CAE admite las zonas C, D y E, y Oviedo, entre 50 y 550 m de altitud, queda en D1. A la derecha, la sección de una casa bajo una nube de lluvia: el desván no habitable sobre el último piso, una capa de lana mineral insuflada sobre su suelo, el techo estanco al aire y flechas de ventilación en los aleros, con una leyenda: 220 mm de lana mineral con R = 4,75 m²·K/W, techo estanco con trampilla y pasos sellados, desván ventilado por los aleros, en una jornada y sin obras en la vivienda.</desc>
+  <desc id="hero-desc">Esquema en dos partes, sin contorno geográfico. A la izquierda, tres franjas apiladas que representan la fila de Asturias en la tabla a-Anejo B del DB-HE: arriba, la montaña desde 551 m, zona E1, con los puertos y pueblos altos del interior; en el centro, los valles y el centro de la región, de 51 a 550 m, zona D1, con Oviedo, Siero, Mieres, Langreo y Cangas del Narcea; abajo, la costa hasta 50 m, zona C1, con Gijón, Avilés y Llanes. Debajo, dos notas: la ficha RES022 del sistema CAE admite las zonas C, D y E, y Oviedo, entre 51 y 550 m de altitud, queda en D1. A la derecha, la sección de una casa bajo una nube de lluvia: el desván no habitable sobre el último piso, una capa de lana mineral insuflada sobre su suelo, el techo estanco al aire y flechas de ventilación en los aleros, con una leyenda: 220 mm de lana mineral con R = 4,75 m²·K/W, techo estanco con trampilla y pasos sellados, desván ventilado por los aleros, en una jornada y sin obras en la vivienda.</desc>
 
   <defs>
     <marker id="hero-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -29,7 +29,7 @@
   <rect x="80" y="196" width="780" height="150" rx="18" fill="#1a2e1f"/>
   <circle cx="152" cy="271" r="46" fill="#f5efe1"/>
   <text x="152" y="285" font-family="'Source Serif 4', Georgia, serif" font-size="38" font-weight="700" fill="#1a2e1f" text-anchor="middle">E1</text>
-  <text x="228" y="250" font-family="'Source Serif 4', Georgia, serif" font-size="32" font-weight="700" fill="#f5efe1">Montaña · desde 550 m</text>
+  <text x="228" y="250" font-family="'Source Serif 4', Georgia, serif" font-size="32" font-weight="700" fill="#f5efe1">Montaña · desde 551 m</text>
   <text x="228" y="290" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#f5efe1">Puertos y pueblos altos</text>
   <text x="228" y="322" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#f5efe1">de los concejos del interior</text>
 
@@ -37,7 +37,7 @@
   <rect x="80" y="362" width="780" height="150" rx="18" fill="#2d7a4e"/>
   <circle cx="152" cy="437" r="46" fill="#f5efe1"/>
   <text x="152" y="451" font-family="'Source Serif 4', Georgia, serif" font-size="38" font-weight="700" fill="#1a2e1f" text-anchor="middle">D1</text>
-  <text x="228" y="416" font-family="'Source Serif 4', Georgia, serif" font-size="32" font-weight="700" fill="#f5efe1">Valles y centro · 50 a 550 m</text>
+  <text x="228" y="416" font-family="'Source Serif 4', Georgia, serif" font-size="32" font-weight="700" fill="#f5efe1">Valles y centro · 51 a 550 m</text>
   <text x="228" y="456" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#f5efe1">Oviedo · Siero · Mieres</text>
   <text x="228" y="488" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#f5efe1">Langreo · Cangas del Narcea</text>
 
@@ -45,14 +45,14 @@
   <rect x="80" y="528" width="780" height="150" rx="18" fill="#b8733a"/>
   <circle cx="152" cy="603" r="46" fill="#f5efe1"/>
   <text x="152" y="617" font-family="'Source Serif 4', Georgia, serif" font-size="38" font-weight="700" fill="#1a2e1f" text-anchor="middle">C1</text>
-  <text x="228" y="582" font-family="'Source Serif 4', Georgia, serif" font-size="32" font-weight="700" fill="#f5efe1">Costa · por debajo de 50 m</text>
+  <text x="228" y="582" font-family="'Source Serif 4', Georgia, serif" font-size="32" font-weight="700" fill="#f5efe1">Costa · hasta 50 m</text>
   <text x="228" y="622" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#f5efe1">Gijón · Avilés · Llanes</text>
   <text x="228" y="654" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#f5efe1">en la franja junto al mar</text>
 
   <!-- Notas bajo las franjas -->
   <text x="80" y="738" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#1a2e1f">La ficha RES022 del sistema CAE admite las zonas C, D y E,</text>
   <text x="80" y="772" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#1a2e1f">las tres que hay en Asturias.</text>
-  <text x="80" y="820" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#1a2e1f">Oviedo, entre 50 y 550 m de altitud, queda en D1.</text>
+  <text x="80" y="820" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#1a2e1f">Oviedo, entre 51 y 550 m de altitud, queda en D1.</text>
 
   <!-- Nube y lluvia -->
   <ellipse cx="1262" cy="118" rx="82" ry="40" fill="#c1d9cc"/>
