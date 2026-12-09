@@ -424,7 +424,7 @@
     </div>
 
     <div class="toolbar">
-      <input type="search" id="searchInput" placeholder="🔍 Buscar por nombre, email, provincia, teléfono…">
+      <input type="search" id="searchInput" placeholder="🔍 Buscar por nombre, email, provincia, teléfono, ref.…">
       <select id="filterTipo">
         <option value="">Todos los tipos</option>
         <option value="unifamiliar">Vivienda unifamiliar</option>
@@ -639,6 +639,14 @@
     'otra': 'Otra calefacción'
   };
 
+  // Referencia corta mostrada al cliente tras el envío del formulario
+  // (assets/site.js, showSuccessPanel): 6 primeros caracteres del id
+  // Firestore, en mayúsculas. Sirve para encontrar el lead cuando el cliente
+  // la cita (por ejemplo al enviar fotos por WhatsApp).
+  function refCorta(id) {
+    return String(id || '').slice(0, 6).toUpperCase();
+  }
+
   function renderLeads() {
     const search = document.getElementById('searchInput').value.toLowerCase().trim();
     const tipoFilter = document.getElementById('filterTipo').value;
@@ -651,7 +659,8 @@
         const haystack = [
           lead.nombre, lead.email, lead.telefono, lead.provincia, lead.mensaje,
           lead.proyecto, proyectoLabels[lead.proyecto],
-          lead.calefaccion, calefaccionLabels[lead.calefaccion]
+          lead.calefaccion, calefaccionLabels[lead.calefaccion],
+          lead.id ? 'ref. ' + refCorta(lead.id) : ''
         ].filter(Boolean).join(' ').toLowerCase();
         if (!haystack.includes(search)) return false;
       }
@@ -710,7 +719,7 @@
         <tr>
           <td>
             <div class="lead-name">${escapeHtml(lead.nombre || 'Sin nombre')}</div>
-            <div class="lead-date">${dateStr} · ${timeStr}</div>
+            <div class="lead-date">${dateStr} · ${timeStr}${lead.id ? ` · ref. ${escapeHtml(refCorta(lead.id))}` : ''}</div>
             ${lead.provincia ? `<div style="font-size:0.8rem;color:var(--sage);margin-top:4px;">📍 ${escapeHtml(lead.provincia)}</div>` : ''}
           </td>
           <td class="lead-contact">

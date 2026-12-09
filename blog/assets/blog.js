@@ -2,6 +2,9 @@
    - Reading progress bar (top of viewport)
    - Auto-generated sticky TOC (right side, desktop only)
    - Reveal-on-scroll (subtle fade-in for cards, headings, quotes)
+   - Contact clicks (mobile action bar + article links): same minimal events
+     as assets/site.js, sent only if gtag exists (no cookie, no storage,
+     no personal data)
 */
 (function () {
   'use strict';
@@ -16,6 +19,48 @@
     initProgressBar();
     initTOC();
     initReveal();
+    initContactTracking();
+  }
+
+  /* -------------------------------------------------- */
+  /* Contact clicks: contact_phone / contact_whatsapp / */
+  /* contact_email / cta_click (+ cta_bar_movil_click)  */
+  /* -------------------------------------------------- */
+  function initContactTracking() {
+    // Emplacement : data-cta (barre mobile : barra-movil-llamar / -whatsapp /
+    // -estudio), sinon la zone de la page où se trouve le lien.
+    function zoneOf(a) {
+      var cta = a.getAttribute('data-cta');
+      if (cta) return cta;
+      if (a.closest('.av-nav')) return 'nav';
+      if (a.closest('.av-cta-final')) return 'cta-final';
+      if (a.closest('.av-cta-inline') || a.classList.contains('av-cta-inline')) return 'cta-inline';
+      if (a.closest('.av-service-box')) return 'servicio-relacionado';
+      if (a.closest('.av-footer')) return 'footer';
+      return 'contenido';
+    }
+    document.addEventListener('click', function (e) {
+      if (typeof window.gtag !== 'function') return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      try {
+        if (href.indexOf('tel:') === 0) {
+          window.gtag('event', 'contact_phone', { method: 'phone', location: zoneOf(a) });
+        } else if (href.indexOf('mailto:') === 0) {
+          window.gtag('event', 'contact_email', { method: 'email' });
+        } else if (/^https:\/\/wa\.me\//.test(href)) {
+          window.gtag('event', 'contact_whatsapp', { method: 'whatsapp', location: zoneOf(a) });
+        } else if (/#contacto(?:\?.*)?$/.test(href)) {
+          // « …#contacto » ou « …#contacto?proyecto=…&provincia=… »
+          window.gtag('event', 'cta_click', {
+            cta_label: (a.textContent || '').trim().substring(0, 50),
+            cta_location: zoneOf(a)
+          });
+          if (a.getAttribute('data-cta') === 'barra-movil-estudio') window.gtag('event', 'cta_bar_movil_click');
+        }
+      } catch (err) { /* le suivi ne doit jamais casser la page */ }
+    });
   }
 
   /* -------------------------------------------------- */
