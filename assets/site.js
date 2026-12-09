@@ -73,10 +73,16 @@
 
   // =====================================================
   // Track CONTACT CLICKS (phone, email, WhatsApp)
+  // Emplacement : data-cta quand le lien en porte un (barre d'action mobile :
+  // barra-movil-llamar / -whatsapp / -estudio), sinon l'id de la section.
   // =====================================================
+  function ctaLocation(a, selector) {
+    return a.getAttribute('data-cta') || a.closest(selector)?.id || 'unknown';
+  }
+
   document.querySelectorAll('a[href^="tel:"]').forEach(a => {
     a.addEventListener('click', () => {
-      track('contact_phone', { method: 'phone', location: a.closest('section, nav, .topbar')?.id || 'unknown' });
+      track('contact_phone', { method: 'phone', location: ctaLocation(a, 'section, nav, .topbar') });
     });
   });
 
@@ -88,18 +94,20 @@
 
   document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
     a.addEventListener('click', () => {
-      track('contact_whatsapp', { method: 'whatsapp' });
+      track('contact_whatsapp', { method: 'whatsapp', location: ctaLocation(a, 'section, nav, .topbar') });
     });
   });
 
   // =====================================================
   // Track CTA CLICKS (all internal navigation buttons to #contacto)
+  // + tout lien data-cta qui mène à un formulaire (#contacto), même si son
+  //   href n'est pas exactement "#contacto" (ex. "/#contacto", "?proyecto=…#contacto").
   // =====================================================
-  document.querySelectorAll('a[href="#contacto"]').forEach(a => {
+  document.querySelectorAll('a[href="#contacto"], a[data-cta][href$="#contacto"]').forEach(a => {
     a.addEventListener('click', () => {
       track('cta_click', {
         cta_label: a.textContent.trim().substring(0, 50),
-        cta_location: a.closest('section, nav')?.id || 'unknown'
+        cta_location: ctaLocation(a, 'section, nav')
       });
     });
   });
@@ -135,33 +143,168 @@
   // =====================================================
   // LEAD FORM SUBMISSION
   // - Saves lead to Firestore
-  // - Tracks as "generate_lead" (GA4 conversion event)
-  // - Shows success toast
-  // - Fallback to mailto if Firebase fails
+  // - Tracks as "generate_lead" (GA4 conversion event), only once addDoc succeeded
+  // - Success: confirmation panel in place of the form (focus moved to it)
+  // - Failure: error panel inside the form, data kept, no mailto redirect
   // =====================================================
 
+  // Toast conservé seulement en secours (si un panneau ne peut pas être affiché).
   function showToast(title, msg, isError = false) {
     const toast = document.getElementById('toast');
     const toastTitle = document.getElementById('toastTitle');
     const toastMsg = document.getElementById('toastMsg');
+    if (!toast || !toastTitle || !toastMsg) return;
     toastTitle.textContent = title;
     toastMsg.textContent = msg;
     toast.classList.toggle('error', isError);
-    // Update icon for error
+    // Update icon for error (icônes statiques, aucune donnée saisie)
     const iconSvg = toast.querySelector('.toast-icon svg');
-    if (isError) {
-      iconSvg.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>';
-    } else {
-      iconSvg.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+    if (iconSvg) {
+      if (isError) {
+        iconSvg.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>';
+      } else {
+        iconSvg.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+      }
     }
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 6500);
+  }
+
+  // Coordonnées affichées dans les panneaux (les mêmes que dans la page).
+  const CONTACTO_TEL = 'tel:+34632180509';
+  const CONTACTO_TEL_TEXTO = '+34 632 18 05 09';
+  const CONTACTO_WA = 'https://wa.me/34632180509';
+  const CONTACTO_EMAIL = 'contacto@artesanosverdes.com';
+  // Exemples de photos utiles, selon le projet choisi (panneau de confirmation).
+  const AYUDA_FOTOS = {
+    desvan: 'Por ejemplo: la trampilla de acceso, el interior del desván y la fachada.',
+    'cubierta-inclinada': 'Por ejemplo: la buhardilla por dentro y el tejado por fuera.',
+    aerotermia: 'Por ejemplo: tu caldera actual, un radiador y la fachada.',
+    'aire-aire': 'Por ejemplo: tu caldera o sistema actual y las estancias a climatizar.'
+  };
+  const AYUDA_FOTOS_DEFECTO = 'Por ejemplo: la fachada y la zona que quieres mejorar.';
+
+  // Création d'élément : tout texte passe par textContent (jamais d'innerHTML
+  // avec une donnée saisie ou un paramètre d'URL).
+  function formNode(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function removeFormErrorPanel(form) {
+    form.querySelectorAll('.form-error').forEach(el => el.remove());
+  }
+
+  // Succès : le formulaire (réinitialisé ensuite) est masqué et remplacé par un
+  // panneau qui reçoit le focus. Référence courte = 6 premiers caractères de
+  // l'id Firestore, en majuscules. Le message WhatsApp ne contient que la
+  // référence (aucune autre donnée personnelle).
+  function showSuccessPanel(form, leadData, leadId) {
+    const parent = form.parentNode;
+    if (!parent) throw new Error('form without parent');
+    const prenom = (leadData.nombre || '').split(' ')[0];
+    const ref = String(leadId || '').slice(0, 6).toUpperCase();
+    const plazo = form.dataset.plazo || 'en menos de 1 hora';
+
+    parent.querySelectorAll('.form-ok').forEach(el => el.remove());
+    const panel = formNode('div', 'form-ok');
+    panel.setAttribute('role', 'status');
+    panel.tabIndex = -1;
+    panel.appendChild(formNode('h3', 'form-ok-title', prenom ? '¡Gracias, ' + prenom + '!' : '¡Gracias!'));
+    panel.appendChild(formNode('p', 'form-ok-ref', 'Hemos recibido tu solicitud' + (ref ? ' (ref. ' + ref + ')' : '') + '.'));
+    panel.appendChild(formNode('p', 'form-ok-tel', 'Te contactaremos ' + plazo + ' al ' + leadData.telefono + '.'));
+
+    const wa = formNode('a', 'form-panel-btn form-panel-btn--wa', 'Envíanos fotos por WhatsApp');
+    wa.href = CONTACTO_WA + '?text=' + encodeURIComponent(
+      'Hola, acabo de pedir el estudio gratuito en la web' + (ref ? ' (ref. ' + ref + ')' : '') + '. Os envío unas fotos.'
+    );
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.setAttribute('data-cta', 'confirmacion-fotos-whatsapp');
+    // Ce clic suit une conversion déjà comptée (generate_lead) : événement
+    // distinct, pas un second contact_whatsapp.
+    wa.addEventListener('click', () => track('photos_whatsapp_click', { proyecto: leadData.proyecto || '' }));
+    panel.appendChild(wa);
+    panel.appendChild(formNode('p', 'form-ok-ayuda', AYUDA_FOTOS[leadData.proyecto] || AYUDA_FOTOS_DEFECTO));
+
+    const otra = formNode('button', 'form-ok-otra', 'Enviar otra solicitud');
+    otra.type = 'button';
+    otra.addEventListener('click', () => {
+      panel.remove();
+      form.hidden = false;
+      form.style.display = '';
+      const first = form.querySelector('select, input, textarea');
+      if (first) first.focus();
+    });
+    panel.appendChild(otra);
+
+    form.hidden = true;
+    form.style.display = 'none';
+    parent.insertBefore(panel, form.nextSibling);
+    panel.focus();
+  }
+
+  // Échec : aucune redirection. Les données restent dans le formulaire ; le
+  // panneau propose de réessayer, d'appeler ou d'écrire par WhatsApp, et donne
+  // l'adresse e-mail. Le message WhatsApp ne reprend aucune donnée saisie.
+  function showErrorPanel(form, leadData) {
+    removeFormErrorPanel(form);
+    const panel = formNode('div', 'form-error');
+    panel.setAttribute('role', 'alert');
+    panel.appendChild(formNode('p', 'form-error-title', 'No hemos podido enviar tu solicitud.'));
+    panel.appendChild(formNode('p', 'form-error-txt', 'Tus datos siguen en el formulario: puedes volver a intentarlo o contactarnos directamente.'));
+
+    const actions = formNode('div', 'form-panel-acciones');
+    const retry = formNode('button', 'form-panel-btn', 'Volver a intentarlo');
+    retry.type = 'button';
+    retry.addEventListener('click', () => {
+      if (typeof form.requestSubmit === 'function') form.requestSubmit();
+      else {
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) btn.click();
+      }
+    });
+    const tel = formNode('a', 'form-panel-btn form-panel-btn--sec', 'Llamar al ' + CONTACTO_TEL_TEXTO);
+    tel.href = CONTACTO_TEL;
+    tel.setAttribute('data-cta', 'error-formulario-llamar');
+    tel.addEventListener('click', () => track('contact_phone', { method: 'phone', location: 'error-formulario-llamar' }));
+    const libelleProyecto = form.querySelector('#proyecto option:checked');
+    const wa = formNode('a', 'form-panel-btn form-panel-btn--wa', 'Escribir por WhatsApp');
+    wa.href = CONTACTO_WA + '?text=' + encodeURIComponent(
+      'Hola, he intentado pedir el estudio gratuito en la web y el formulario no ha funcionado.' +
+      (leadData.proyecto && libelleProyecto ? ' Proyecto: ' + libelleProyecto.textContent.trim() + '.' : '')
+    );
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.setAttribute('data-cta', 'error-formulario-whatsapp');
+    wa.addEventListener('click', () => track('contact_whatsapp', { method: 'whatsapp', location: 'error-formulario-whatsapp' }));
+    actions.appendChild(retry);
+    actions.appendChild(tel);
+    actions.appendChild(wa);
+    panel.appendChild(actions);
+
+    const mail = formNode('p', 'form-error-mail', 'O escríbenos a ');
+    const mailLink = formNode('a', null, CONTACTO_EMAIL);
+    mailLink.href = 'mailto:' + CONTACTO_EMAIL;
+    mailLink.addEventListener('click', () => track('contact_email', { method: 'email' }));
+    mail.appendChild(mailLink);
+    mail.appendChild(document.createTextNode('.'));
+    panel.appendChild(mail);
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn && submitBtn.parentNode === form) form.insertBefore(panel, submitBtn.nextSibling);
+    else form.appendChild(panel);
+    try { panel.scrollIntoView({ block: 'nearest' }); } catch (e) { /* sans importance */ }
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
     const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn && submitBtn.disabled) return; // envoi déjà en cours
+    removeFormErrorPanel(form);
     const d = new FormData(form);
 
     const leadData = {
@@ -201,6 +344,12 @@
       return docRef.id;
     };
 
+    const endLoading = () => {
+      submitBtn.classList.remove('loading');
+      submitBtn.disabled = false;
+    };
+
+    let leadId;
     try {
       // Wait up to 10s for Firebase to be ready
       if (!window.__firestore) {
@@ -213,7 +362,19 @@
         });
       }
 
-      const leadId = await saveToFirestore();
+      leadId = await saveToFirestore();
+    } catch (err) {
+      console.error('[lead save error]', err);
+      endLoading();
+      // Plus de redirection mailto : les données restent dans le formulaire.
+      try {
+        showErrorPanel(form, leadData);
+      } catch (panelErr) {
+        showToast('Error al enviar', 'No hemos podido enviar tu solicitud. Llámanos al ' + CONTACTO_TEL_TEXTO + '.', true);
+      }
+      return;
+    }
+
       console.log('[lead saved]', leadId);
       // Conversion GA4 / Google Ads : envoyée seulement après l'enregistrement réussi du lead
       // (auparavant envoyée avant, même si l'enregistrement échouait).
@@ -314,43 +475,17 @@
     }
     // ========================================
 
-
+    endLoading();
+    try {
+      showSuccessPanel(form, leadData, leadId);
+    } catch (uiErr) {
       showToast(
         '¡Gracias ' + (leadData.nombre.split(' ')[0] || '') + '!',
         'Hemos recibido tu solicitud. Te contactaremos ' + (form.dataset.plazo || 'en menos de 1 hora') + ' al ' + leadData.telefono + '.'
       );
-
-      form.reset();
-    } catch (err) {
-      console.error('[lead save error]', err);
-
-      // Fallback: open mailto prefilled
-      const body = encodeURIComponent(
-        `Nombre: ${leadData.nombre}\n` +
-        `Teléfono: ${leadData.telefono}\n` +
-        `Email: ${leadData.email}\n` +
-        `Provincia: ${leadData.provincia}\n` +
-        `Tipo de vivienda: ${leadData.tipo}\n` +
-        `Año de construcción: ${leadData.ano}\n` +
-        `Calefacción actual: ${leadData.calefaccion || '(no indicada)'}\n` +
-        `Proyecto de interés: ${leadData.proyecto || '(no indicado)'}\n\n` +
-        `Mensaje:\n${leadData.mensaje || '(sin mensaje)'}`
-      );
-      const subject = encodeURIComponent(`Estudio de elegibilidad CAE — ${leadData.nombre}`);
-
-      showToast(
-        'Error al enviar',
-        'Abriendo tu aplicación de correo como alternativa...',
-        true
-      );
-
-      setTimeout(() => {
-        window.location.href = `mailto:contacto@artesanosverdes.com?subject=${subject}&body=${body}`;
-      }, 1500);
-    } finally {
-      submitBtn.classList.remove('loading');
-      submitBtn.disabled = false;
     }
+
+    form.reset();
   }
 
   // =====================================================
@@ -457,7 +592,9 @@
     });
   });
 
-  // Barra fija móvil: se oculta mientras el formulario está a la vista
+  // Barra de acción móvil (Llamar · WhatsApp · Estudio gratuito): se oculta
+  // mientras el formulario está a la vista. Los tres botones ya se miden más
+  // arriba (contact_phone, contact_whatsapp, cta_click, con su data-cta).
   var barra = document.getElementById('ctaBarMovil');
   if (barra) {
     if (seccion && 'IntersectionObserver' in window) {
@@ -465,8 +602,138 @@
         barra.classList.toggle('oculta', entradas[0].isIntersecting);
       }, { rootMargin: '0px 0px -15% 0px' }).observe(seccion);
     }
-    barra.addEventListener('click', function () {
-      if (typeof gtag === 'function') gtag('event', 'cta_bar_movil_click');
-    });
+    // Visitante de Google Ads: el botón WhatsApp de la barra retoma el mensaje
+    // del botón flotante Ads (« vengo de Google »), que la barra sustituye en móvil.
+    var waAds = document.body.classList.contains('ads-visitor') ? document.querySelector('.ads-wa-sticky[href*="wa.me"]') : null;
+    var waBarra = barra.querySelector('a[href*="wa.me"]');
+    if (waAds && waBarra) waBarra.setAttribute('href', waAds.getAttribute('href'));
+    // Mismo evento que la antigua barra de un solo botón (Estudio gratuito).
+    var estudio = barra.querySelector('[data-cta="barra-movil-estudio"]');
+    if (estudio) {
+      estudio.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'cta_bar_movil_click');
+      });
+    }
   }
+})();
+
+/* ===== Formulario: provincia, aviso de calefacción eléctrica, relleno por URL ===== */
+(function () {
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+
+  // Las 13 provincias en las que trabajamos (ver /blog/aislamiento-espana-provincias-cobertura/),
+  // más « Otra ». El valor guardado en el lead sigue siendo el nombre (cadena).
+  var PROVINCIAS = ['Asturias', 'Ávila', 'Burgos', 'Cantabria', 'León', 'Lugo', 'Madrid',
+    'Ourense', 'Palencia', 'Salamanca', 'Segovia', 'Valladolid', 'Zamora'];
+  var OTRA = 'Otra';
+
+  function normalizar(s) {
+    return String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  }
+  function nodo(tag, clase, texto) {
+    var el = document.createElement(tag);
+    if (clase) el.className = clase;
+    if (texto != null) el.textContent = texto;
+    return el;
+  }
+  // Enlace interno del formulario: se abre en otra pestaña para no perder lo escrito.
+  function enlace(texto, href) {
+    var a = nodo('a', null, texto);
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  }
+  // Región aria-live presente desde la carga y vacía (sin caja) hasta que haya algo que decir.
+  function region(id) {
+    var p = nodo('p', 'form-aviso');
+    p.id = id;
+    p.setAttribute('aria-live', 'polite');
+    return p;
+  }
+
+  var proyecto = document.getElementById('proyecto');
+  var calefaccion = document.getElementById('calefaccion');
+  var provincia = document.getElementById('provincia');
+
+  // 1. « Otra provincia »: mensaje bajo el campo, sin promesa; el envío sigue siendo posible.
+  var avisoProvincia = null;
+  if (provincia) {
+    avisoProvincia = region('provinciaAviso');
+    provincia.parentNode.insertBefore(avisoProvincia, provincia.nextSibling);
+    provincia.setAttribute('aria-describedby', 'provinciaAviso');
+  }
+  function actualizarProvincia() {
+    if (!avisoProvincia) return;
+    if (provincia.value !== OTRA) { avisoProvincia.textContent = ''; return; }
+    if (avisoProvincia.firstChild) return;
+    avisoProvincia.appendChild(document.createTextNode('Trabajamos en las 13 provincias de la lista. Puedes enviar tu solicitud igualmente y ver '));
+    avisoProvincia.appendChild(enlace('qué te recomendamos si tu vivienda está fuera de nuestra zona', '/blog/aislamiento-espana-provincias-cobertura/#fuera-zona'));
+    avisoProvincia.appendChild(document.createTextNode('.'));
+  }
+
+  // 2. Bomba de calor (aerotermia o aire-aire) con calefacción eléctrica: no
+  //    entra en el CAE. Mismo mensaje que la FAQ « Mi calefacción es eléctrica »;
+  //    no impide el envío.
+  var avisoCalefaccion = null;
+  if (proyecto && calefaccion) {
+    avisoCalefaccion = region('calefaccionAviso');
+    var fila = calefaccion.closest('.form-row') || calefaccion.closest('.form-group') || calefaccion;
+    fila.parentNode.insertBefore(avisoCalefaccion, fila.nextSibling);
+  }
+  function actualizarCalefaccion() {
+    if (!avisoCalefaccion) return;
+    var p = proyecto.value;
+    var concierne = (p === 'aerotermia' || p === 'aire-aire') && calefaccion.value === 'electrica';
+    if (!concierne) { avisoCalefaccion.textContent = ''; return; }
+    if (avisoCalefaccion.firstChild) return;
+    avisoCalefaccion.appendChild(document.createTextNode('Con calefacción eléctrica (caldera eléctrica, radiadores o acumuladores) no tramitamos la bomba de calor con el sistema CAE. Lo que sí puede reducir tu consumo es '));
+    avisoCalefaccion.appendChild(enlace('aislar el desván', '/servicios/aislamiento-desvan/'));
+    avisoCalefaccion.appendChild(document.createTextNode(' o '));
+    avisoCalefaccion.appendChild(enlace('la cubierta', '/servicios/aislamiento-cubierta-inclinada/'));
+    avisoCalefaccion.appendChild(document.createTextNode('. Puedes enviar tu solicitud igualmente.'));
+  }
+
+  // 3. Relleno por la URL (?proyecto=&provincia=): lista blanca estricta, sin
+  //    acentos ni mayúsculas; nunca se escribe el parámetro tal cual en la página.
+  function opcion(select, valor) {
+    var n = normalizar(valor);
+    if (!n) return null;
+    for (var i = 0; i < select.options.length; i++) {
+      var o = select.options[i];
+      if (o.value && normalizar(o.value) === n) return o;
+    }
+    return null;
+  }
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var vProyecto = (q.get('proyecto') || '').slice(0, 40);
+    if (vProyecto && proyecto && proyecto.tagName === 'SELECT') {
+      var oProyecto = opcion(proyecto, vProyecto);
+      if (oProyecto) proyecto.value = oProyecto.value;
+    }
+    var vProvincia = normalizar((q.get('provincia') || '').slice(0, 40));
+    if (vProvincia === 'otra provincia') vProvincia = 'otra';
+    var conocida = PROVINCIAS.concat([OTRA]).filter(function (p) { return normalizar(p) === vProvincia; })[0];
+    if (conocida && provincia) {
+      if (provincia.tagName === 'SELECT') {
+        var oProvincia = opcion(provincia, conocida);
+        if (oProvincia) provincia.value = oProvincia.value;
+      } else {
+        provincia.value = conocida;
+      }
+    }
+  } catch (e) { /* URL ilegible: se ignora */ }
+
+  function actualizar() {
+    actualizarProvincia();
+    actualizarCalefaccion();
+  }
+  if (provincia) provincia.addEventListener('change', actualizarProvincia);
+  if (proyecto) proyecto.addEventListener('change', actualizarCalefaccion);
+  if (calefaccion) calefaccion.addEventListener('change', actualizarCalefaccion);
+  // form.reset() no dispara « change »: se recalculan los avisos tras el reinicio.
+  form.addEventListener('reset', function () { setTimeout(actualizar, 0); });
+  actualizar();
 })();

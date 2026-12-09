@@ -33,6 +33,14 @@
     close();
   }
 
+  // Tant que la bannière est ouverte, <html> porte la classe av-cb-abierto :
+  // la barre d'action mobile (.cta-bar-movil) se masque alors (site.css,
+  // blog.css) au lieu de passer sous la bannière.
+  function markOpen(open) {
+    try { document.documentElement.classList.toggle('av-cb-abierto', !!open); }
+    catch (e) { /* sans importance */ }
+  }
+
   function renderBanner() {
     if (document.getElementById('av-cookie-banner')) return;
     var div = document.createElement('div');
@@ -55,6 +63,7 @@
     ].join('\n');
     document.body.appendChild(div);
     div.addEventListener('click', onClick);
+    markOpen(true);
   }
 
   function renderConfigure() {
@@ -95,6 +104,7 @@
   function close() {
     var el = document.getElementById('av-cookie-banner');
     if (el) el.parentNode.removeChild(el);
+    markOpen(false);
   }
 
   function init() {

@@ -1700,3 +1700,119 @@ body::before {
 .av-case--resumen li { display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px; align-items: start; }
 .av-case--resumen li strong { color: var(--av-brand-green-deep); font-weight: 600; }
 @media (max-width: 560px) { .av-case--resumen li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ===== BARRE D'ACTION MOBILE : Llamar · WhatsApp · Estudio gratuito =====
+   Bloc identique dans assets/site.css (accueil, services) et
+   blog/assets/blog.css (blog, articles). Balisage #ctaBarMovil inséré par
+   script juste avant le pied de page. Visible jusqu'à 768 px.
+   - masquée (.oculta, posée par site.js) quand le formulaire #contacto est
+     à l'écran ;
+   - masquée tant que la bannière cookies est ouverte (html.av-cb-abierto,
+     posée par cookie-banner.js) : jamais de chevauchement ;
+   - le body réserve sa hauteur (padding-bottom) et le pied de page prolonge
+     son fond sombre dans cette réserve ;
+   - elle remplace sur mobile les bulles WhatsApp (.whatsapp-float,
+     .ads-wa-sticky), qui restent sur ordinateur. */
+.cta-bar-movil { display: none; }
+@media (max-width: 768px) {
+  :root { --cta-bar-h: 65px; }
+  .cta-bar-movil {
+    display: grid;
+    grid-template-columns: 64px 64px minmax(0, 1fr);
+    gap: 8px;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 98;
+    box-sizing: border-box;
+    min-height: var(--cta-bar-h);
+    padding: 8px max(12px, calc((100% - 520px) / 2)) calc(8px + env(safe-area-inset-bottom));
+    background: #0a1810;
+    border-top: 1px solid rgba(250, 246, 236, 0.16);
+    box-shadow: 0 -6px 24px rgba(10, 24, 16, 0.3);
+    font-family: inherit;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0s;
+  }
+  /* visibility la retire aussi du parcours clavier une fois sortie */
+  .cta-bar-movil.oculta {
+    transform: translateY(110%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+  html.av-cb-abierto .cta-bar-movil { display: none; }
+  /* menu mobile ouvert (accueil, services) : la barre ne dépasse pas sous le panneau */
+  body:has(.nav-links.open) .cta-bar-movil { display: none; }
+  .cta-bar-movil a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 48px;
+    border-radius: 12px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Llamar / WhatsApp : icône + libellé ; crème sur vert très sombre (~16:1) */
+  .cta-bar-movil .cta-bar-btn {
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px 2px;
+    border: 1.5px solid rgba(250, 246, 236, 0.55);
+    color: #f5efe1;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .cta-bar-movil .cta-bar-btn svg { display: block; width: 20px; height: 20px; flex: none; }
+  /* vert WhatsApp sur fond très sombre : ~9:1 */
+  .cta-bar-movil .cta-bar-btn--wa svg { color: #25d366; }
+  .cta-bar-movil .cta-bar-btn:active { background: rgba(250, 246, 236, 0.12); }
+  /* Estudio gratuito : blanc sur vert foncé de la marque (~5:1) */
+  .cta-bar-movil .cta-bar-main {
+    padding: 0 10px;
+    background: #158035;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .cta-bar-movil .cta-bar-main:active { background: #0f6428; }
+  .cta-bar-movil a:focus-visible { outline: 3px solid #8dd4a8; outline-offset: 2px; }
+  /* Réserve sous la page : le pied de page n'est jamais masqué par la barre. */
+  body:has(> .cta-bar-movil) { padding-bottom: calc(var(--cta-bar-h) + env(safe-area-inset-bottom)); }
+  .cta-bar-movil ~ footer,
+  .cta-bar-movil ~ .av-footer { position: relative; }
+  .cta-bar-movil ~ footer::after,
+  .cta-bar-movil ~ .av-footer::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    height: calc(var(--cta-bar-h) + env(safe-area-inset-bottom));
+    background: #0a1810;
+    pointer-events: none;
+  }
+  /* La barre a son propre bouton WhatsApp : pas de bulle en double. */
+  .cta-bar-movil ~ .whatsapp-float,
+  body.ads-visitor .cta-bar-movil ~ .ads-wa-sticky { display: none; }
+}
+@media (max-width: 360px) {
+  .cta-bar-movil { grid-template-columns: 60px 60px minmax(0, 1fr); gap: 6px; padding-left: 8px; padding-right: 8px; }
+  .cta-bar-movil .cta-bar-btn { font-size: 11.5px; }
+  .cta-bar-movil .cta-bar-main { font-size: 15px; padding: 0 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-bar-movil,
+  .cta-bar-movil.oculta { transition: none; }
+}
+@media print {
+  .cta-bar-movil { display: none !important; }
+  body:has(> .cta-bar-movil) { padding-bottom: 0 !important; }
+  .cta-bar-movil ~ footer::after,
+  .cta-bar-movil ~ .av-footer::after { content: none !important; }
+}
