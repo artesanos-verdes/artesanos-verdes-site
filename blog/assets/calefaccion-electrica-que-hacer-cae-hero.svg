@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Calefacción eléctrica y CAE: qué tramitamos y qué no</title>
+  <desc id="hero-desc">Infografía en dos columnas. A la izquierda, la bomba de calor con el sistema CAE: no la tramitamos si la calefacción es eléctrica, sea con radiadores eléctricos o convectores, acumuladores de calor, suelo radiante eléctrico, un aire acondicionado ya instalado o una caldera eléctrica, aunque tenga radiadores de agua; con radiadores o acumuladores no hay caldera que sustituir. A la derecha, aislar con el CAE: el desván no habitable con la ficha RES022, en las zonas climáticas C, D y E, con un ahorro que se calcula según la superficie, la zona y el año de construcción, con un tope que sale del certificado energético, y los rampantes de una buhardilla habitable con las fichas RES020 o RES010; el texto de estas fichas no excluye la calefacción eléctrica (BOE de 6 de junio de 2026). Abajo, lo que puedes hacer por tu cuenta, sin el CAE: una bomba de calor instalada por una empresa habilitada y la carga de los acumuladores en horas valle. Estado a 9 de diciembre de 2026, según el BOE, el MITECO y la CNMC.</desc>
+
+  <!-- Fondo -->
+  <rect width="1600" height="1000" fill="#f5efe1"/>
+
+  <!-- Título -->
+  <text x="800" y="86" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="54" font-weight="700" fill="#1a2e1f">Calefacción eléctrica y CAE</text>
+  <text x="800" y="134" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="28" fill="#1a2e1f" fill-opacity="0.8">Qué tramitamos y qué no si tu casa se calienta con electricidad</text>
+  <line x1="80" y1="164" x2="1520" y2="164" stroke="#1a2e1f" stroke-opacity="0.15" stroke-width="2"/>
+
+  <!-- ===== Tarjeta izquierda: bomba de calor con el CAE ===== -->
+  <rect x="80" y="192" width="700" height="598" rx="18" fill="#ffffff" stroke="#1a2e1f" stroke-opacity="0.25" stroke-width="2"/>
+  <rect x="80" y="192" width="700" height="70" rx="18" fill="#b8733a"/>
+  <rect x="80" y="238" width="700" height="24" fill="#b8733a"/>
+  <text x="430" y="238" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="32" font-weight="700" fill="#ffffff">Bomba de calor con el CAE</text>
+
+  <!-- Icono 1: radiador eléctrico con enchufe -->
+  <rect x="122" y="304" width="104" height="84" rx="8" fill="#faf6ec" stroke="#1a2e1f" stroke-width="3"/>
+  <path d="M144 316 V376 M164 316 V376 M184 316 V376 M204 316 V376" stroke="#1a2e1f" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  <rect x="134" y="388" width="10" height="12" fill="#1a2e1f"/>
+  <rect x="204" y="388" width="10" height="12" fill="#1a2e1f"/>
+  <path d="M226 368 C246 368 246 400 262 400" fill="none" stroke="#1a2e1f" stroke-width="3"/>
+  <rect x="262" y="392" width="16" height="16" rx="3" fill="#1a2e1f"/>
+  <path d="M278 396 H286 M278 404 H286" stroke="#1a2e1f" stroke-width="3"/>
+
+  <!-- Icono 2: acumulador de calor -->
+  <rect x="306" y="296" width="112" height="92" rx="8" fill="#faf6ec" stroke="#1a2e1f" stroke-width="3"/>
+  <path d="M320 312 H404 M320 322 H404 M320 332 H404" stroke="#1a2e1f" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="394" cy="368" r="9" fill="none" stroke="#1a2e1f" stroke-width="3"/>
+  <path d="M394 368 L399 362" stroke="#1a2e1f" stroke-width="3" stroke-linecap="round"/>
+  <rect x="318" y="388" width="10" height="12" fill="#1a2e1f"/>
+  <rect x="396" y="388" width="10" height="12" fill="#1a2e1f"/>
+  <path d="M332 284 A12 12 0 1 0 346 300 A10 10 0 0 1 332 284 Z" fill="#b8733a"/>
+
+  <!-- Icono 3: suelo radiante eléctrico (cable calefactor) -->
+  <path d="M470 300 C462 310 478 318 470 328 M492 296 C484 306 500 314 492 324 M514 300 C506 310 522 318 514 328" fill="none" stroke="#b8733a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="446" y="340" width="96" height="10" fill="#1a2e1f" fill-opacity="0.75"/>
+  <rect x="446" y="350" width="96" height="44" fill="#faf6ec" stroke="#1a2e1f" stroke-width="3"/>
+  <path d="M456 362 H532 C540 362 540 372 532 372 H456 C448 372 448 382 456 382 H532" fill="none" stroke="#b8733a" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Icono 4: caldera eléctrica conectada a un radiador de agua -->
+  <rect x="580" y="292" width="72" height="96" rx="8" fill="#faf6ec" stroke="#1a2e1f" stroke-width="3"/>
+  <path d="M620 306 L602 344 H616 L610 374 L632 332 H618 Z" fill="#b8733a" stroke="#b8733a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M600 388 V404 H700 V390 M632 388 V396 H684 V390" fill="none" stroke="#1a2e1f" stroke-width="3"/>
+  <rect x="676" y="326" width="68" height="64" rx="6" fill="#faf6ec" stroke="#1a2e1f" stroke-width="3"/>
+  <path d="M692 336 V380 M710 336 V380 M728 336 V380" stroke="#1a2e1f" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+
+  <text x="430" y="482" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#1a2e1f">No la tramitamos</text>
+
+  <circle cx="134" cy="530" r="7" fill="#b8733a"/>
+  <text x="152" y="538" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">Radiadores eléctricos y convectores</text>
+  <circle cx="134" cy="576" r="7" fill="#b8733a"/>
+  <text x="152" y="584" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">Acumuladores de calor</text>
+  <circle cx="134" cy="622" r="7" fill="#b8733a"/>
+  <text x="152" y="630" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">Suelo radiante eléctrico</text>
+  <circle cx="134" cy="668" r="7" fill="#b8733a"/>
+  <text x="152" y="676" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">Aire acondicionado ya instalado</text>
+  <circle cx="134" cy="714" r="7" fill="#b8733a"/>
+  <text x="152" y="722" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f"><tspan font-weight="700">Caldera eléctrica,</tspan> aunque tenga radiadores de agua</text>
+
+  <text x="430" y="766" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" font-style="italic" fill="#1a2e1f" fill-opacity="0.7">Con radiadores o acumuladores, no hay caldera que sustituir</text>
+
+  <!-- ===== Tarjeta derecha: aislar con el CAE ===== -->
+  <rect x="820" y="192" width="700" height="598" rx="18" fill="#ffffff" stroke="#22a044" stroke-opacity="0.6" stroke-width="3"/>
+  <rect x="820" y="192" width="700" height="70" rx="18" fill="#22a044"/>
+  <rect x="820" y="238" width="700" height="24" fill="#22a044"/>
+  <text x="1170" y="238" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="32" font-weight="700" fill="#ffffff">Aislar con el CAE</text>
+
+  <!-- Casa en sección: desván no habitable con el suelo aislado -->
+  <path d="M1062 350 L1094 330 Q1104 322 1114 330 Q1124 322 1134 330 Q1144 322 1154 330 Q1164 322 1174 330 Q1184 322 1194 330 Q1204 322 1214 330 Q1224 322 1234 330 Q1244 322 1254 330 L1278 350 Z" fill="#c1d9cc" stroke="#22a044" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M1030 352 L1170 272 L1310 352" fill="none" stroke="#1a2e1f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="1050" y="350" width="240" height="10" fill="#1a2e1f"/>
+  <rect x="1060" y="360" width="220" height="80" fill="#faf6ec" stroke="#1a2e1f" stroke-width="3"/>
+  <rect x="1082" y="378" width="40" height="32" fill="#c1d9cc" stroke="#1a2e1f" stroke-width="2"/>
+  <rect x="1218" y="378" width="40" height="32" fill="#c1d9cc" stroke="#1a2e1f" stroke-width="2"/>
+  <rect x="1152" y="392" width="36" height="48" fill="#1a2e1f" fill-opacity="0.75"/>
+  <path d="M1356 336 H1300" stroke="#22a044" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="1290,336 1304,328 1304,344" fill="#22a044"/>
+  <text x="1364" y="344" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" font-weight="600" fill="#22a044">Aislante</text>
+
+  <text x="1170" y="482" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#1a2e1f">El desván o la cubierta</text>
+
+  <circle cx="874" cy="530" r="7" fill="#22a044"/>
+  <text x="892" y="538" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">Desván no habitable: <tspan font-weight="700">ficha RES022</tspan></text>
+  <circle cx="874" cy="576" r="7" fill="#22a044"/>
+  <text x="892" y="584" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">En las zonas climáticas C, D y E</text>
+  <circle cx="874" cy="622" r="7" fill="#22a044"/>
+  <text x="892" y="630" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">Ahorro según superficie, zona y año, con tope</text>
+  <circle cx="874" cy="668" r="7" fill="#22a044"/>
+  <text x="892" y="676" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">Buhardilla habitable: <tspan font-weight="700">fichas RES020 o RES010</tspan></text>
+  <circle cx="874" cy="714" r="7" fill="#22a044"/>
+  <text x="892" y="722" font-family="'Source Sans 3', Arial, sans-serif" font-size="25" fill="#1a2e1f">Su texto <tspan font-weight="700">no excluye</tspan> la calefacción eléctrica</text>
+
+  <text x="1170" y="766" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" font-style="italic" fill="#1a2e1f" fill-opacity="0.7">Fichas RES022, RES020 y RES010, BOE de 6 de junio de 2026</text>
+
+  <!-- ===== Franja inferior: por tu cuenta ===== -->
+  <rect x="80" y="820" width="1440" height="140" rx="18" fill="#1a2e1f"/>
+  <text x="800" y="866" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#f5efe1">Por tu cuenta, sin el CAE</text>
+  <text x="800" y="906" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" fill="#f5efe1" fill-opacity="0.9">Una bomba de calor con una empresa habilitada y los acumuladores en horas valle</text>
+  <text x="800" y="940" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" fill="#f5efe1" fill-opacity="0.75">Estado a 9 de diciembre de 2026 · BOE, MITECO y CNMC</text>
+</svg>

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Aislar el faiado en Lugo y Ourense: la zona según la altitud y la lana sobre el suelo</title>
+  <desc id="hero-desc">Infografía en dos partes. A la izquierda, la zona climática según la altitud de la casa, con la tabla a-Anejo B del DB-HE (Real Decreto 732/2019), dibujada a escala: en Lugo, D1 hasta 500 m y E1 desde 501 m; en Ourense, C3 hasta 150 m, C2 de 151 a 300 m, D2 de 301 a 800 m y E1 desde 801 m. Debajo, la resistencia térmica mínima del aislamiento que pide la ficha RES022 del sistema CAE a cada letra: 3,8 m²·K/W en la zona C, 4,0 en la D y 4,7 en la E. A la derecha, la sección de una casa de piedra con tejado de pizarra (lousa): la lana mineral insuflada sobre el suelo del faiado, el techo estanco de la última planta habitable y el faiado ventilado bajo la pizarra, con aire exterior húmedo. Según la ficha del fabricante, 220 mm de Isolene 4 dan R = 4,75 m²·K/W. Estado a 9 de diciembre de 2026.</desc>
+
+  <!-- Fondo -->
+  <rect width="1600" height="1000" fill="#f5efe1"/>
+
+  <!-- Título -->
+  <text x="800" y="86" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="54" font-weight="700" fill="#1a2e1f">Aislar el faiado en Lugo y Ourense</text>
+  <text x="800" y="134" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="28" fill="#1a2e1f" fill-opacity="0.8">La altitud de tu casa fija la zona climática; la lana va sobre el suelo del faiado</text>
+  <line x1="80" y1="164" x2="1520" y2="164" stroke="#1a2e1f" stroke-opacity="0.15" stroke-width="2"/>
+
+  <!-- ===== Izquierda: zona según la altitud ===== -->
+  <text x="80" y="212" font-family="'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#1a2e1f">Zona climática según la altitud</text>
+  <text x="80" y="244" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" fill="#2d7a4e">Tabla a-Anejo B del DB-HE (Real Decreto 732/2019), a escala</text>
+
+  <!-- Eje de altitud -->
+  <line x1="140" y1="820" x2="140" y2="306" stroke="#2d7a4e" stroke-width="3"/>
+  <path d="M130 312 L140 292 L150 312 Z" fill="#2d7a4e"/>
+  <text x="0" y="0" transform="translate(124 560) rotate(-90)" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" fill="#2d7a4e">altitud</text>
+  <text x="140" y="840" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="18" fill="#2d7a4e">0 m</text>
+
+  <!-- Cabeceras de columna -->
+  <text x="330" y="284" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="28" font-weight="700" fill="#1a2e1f">Lugo</text>
+  <text x="640" y="284" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="28" font-weight="700" fill="#1a2e1f">Ourense</text>
+
+  <!-- Lugo: D1 hasta 500 m, E1 desde 501 m (escala 0,52 px por metro; tope del dibujo, 1000 m) -->
+  <clipPath id="columna-lugo"><rect x="190" y="300" width="280" height="520" rx="10"/></clipPath>
+  <g clip-path="url(#columna-lugo)">
+    <rect x="190" y="300" width="280" height="260" fill="#1a2e1f"/>
+    <rect x="190" y="560" width="280" height="260" fill="#2d7a4e"/>
+    <line x1="190" y1="560" x2="470" y2="560" stroke="#f5efe1" stroke-width="3"/>
+  </g>
+  <text x="330" y="432" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="44" font-weight="700" fill="#ffffff">E1</text>
+  <text x="330" y="468" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" fill-opacity="0.9">desde 501 m</text>
+  <text x="330" y="692" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="44" font-weight="700" fill="#ffffff">D1</text>
+  <text x="330" y="728" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" fill-opacity="0.9">hasta 500 m</text>
+
+  <!-- Ourense: C3 hasta 150 m, C2 de 151 a 300 m, D2 de 301 a 800 m, E1 desde 801 m -->
+  <clipPath id="columna-ourense"><rect x="500" y="300" width="280" height="520" rx="10"/></clipPath>
+  <g clip-path="url(#columna-ourense)">
+    <rect x="500" y="300" width="280" height="104" fill="#1a2e1f"/>
+    <rect x="500" y="404" width="280" height="260" fill="#2d7a4e"/>
+    <rect x="500" y="664" width="280" height="156" fill="#b8733a"/>
+    <line x1="500" y1="404" x2="780" y2="404" stroke="#f5efe1" stroke-width="3"/>
+    <line x1="500" y1="664" x2="780" y2="664" stroke="#f5efe1" stroke-width="3"/>
+    <line x1="500" y1="742" x2="780" y2="742" stroke="#f5efe1" stroke-width="3"/>
+  </g>
+  <text x="640" y="350" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="34" font-weight="700" fill="#ffffff">E1</text>
+  <text x="640" y="384" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff" fill-opacity="0.9">desde 801 m</text>
+  <text x="640" y="530" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="44" font-weight="700" fill="#ffffff">D2</text>
+  <text x="640" y="566" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="600" fill="#ffffff" fill-opacity="0.9">de 301 a 800 m</text>
+  <text x="640" y="711" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">C2 · de 151 a 300 m</text>
+  <text x="640" y="789" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">C3 · hasta 150 m</text>
+
+  <!-- Ficha RES022: resistencia térmica mínima por letra -->
+  <text x="96" y="870" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" font-weight="700" fill="#1a2e1f">Ficha RES022 · resistencia térmica mínima del aislamiento</text>
+  <rect x="96" y="884" width="210" height="46" rx="23" fill="#b8733a"/>
+  <rect x="320" y="884" width="210" height="46" rx="23" fill="#2d7a4e"/>
+  <rect x="544" y="884" width="236" height="46" rx="23" fill="#1a2e1f"/>
+  <text x="201" y="914" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="21" font-weight="700" fill="#ffffff">C · 3,8 m²·K/W</text>
+  <text x="425" y="914" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="21" font-weight="700" fill="#ffffff">D · 4,0 m²·K/W</text>
+  <text x="662" y="914" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="21" font-weight="700" fill="#ffffff">E · 4,7 m²·K/W</text>
+
+  <!-- ===== Derecha: el faiado bajo la lousa ===== -->
+  <text x="840" y="212" font-family="'Source Serif 4', Georgia, serif" font-size="30" font-weight="700" fill="#1a2e1f">El faiado, bajo la lousa</text>
+  <text x="840" y="244" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" fill="#2d7a4e">Casa de piedra con tejado de pizarra</text>
+
+  <!-- Nube: aire exterior húmedo -->
+  <g fill="#c1d9cc">
+    <ellipse cx="1420" cy="300" rx="82" ry="30"/>
+    <ellipse cx="1380" cy="286" rx="40" ry="30"/>
+    <ellipse cx="1440" cy="276" rx="46" ry="32"/>
+  </g>
+  <text x="1420" y="306" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" font-weight="700" fill="#1a2e1f">Aire húmedo</text>
+  <path d="M1376 346 L1368 368 M1408 346 L1400 368 M1440 346 L1432 368 M1472 346 L1464 368" stroke="#2d7a4e" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Faiado (volumen frío bajo la cubierta) -->
+  <path d="M900 524 L1180 300 L1460 524 Z" fill="#faf6ec"/>
+
+  <!-- Lana mineral insuflada sobre el suelo del faiado -->
+  <rect x="930" y="520" width="500" height="42" fill="#22a044"/>
+  <path d="M930 531 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t20 0" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="1180" y="554" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Lana mineral insuflada sobre el suelo</text>
+
+  <!-- Techo estanco de la última planta -->
+  <rect x="930" y="562" width="500" height="12" fill="#1a2e1f"/>
+
+  <!-- Muros de piedra -->
+  <rect x="930" y="574" width="45" height="226" fill="#d8ccb0"/>
+  <rect x="1385" y="574" width="45" height="226" fill="#d8ccb0"/>
+  <g fill="none" stroke="#1a2e1f" stroke-opacity="0.35" stroke-width="2">
+    <rect x="934" y="580" width="37" height="26" rx="8"/>
+    <rect x="934" y="612" width="22" height="30" rx="8"/>
+    <rect x="958" y="612" width="13" height="30" rx="5"/>
+    <rect x="934" y="648" width="37" height="28" rx="8"/>
+    <rect x="934" y="682" width="16" height="34" rx="6"/>
+    <rect x="952" y="682" width="19" height="34" rx="7"/>
+    <rect x="934" y="722" width="37" height="30" rx="8"/>
+    <rect x="934" y="758" width="37" height="38" rx="8"/>
+    <rect x="1389" y="580" width="37" height="30" rx="8"/>
+    <rect x="1389" y="616" width="17" height="30" rx="6"/>
+    <rect x="1408" y="616" width="18" height="30" rx="6"/>
+    <rect x="1389" y="652" width="37" height="26" rx="8"/>
+    <rect x="1389" y="684" width="37" height="34" rx="8"/>
+    <rect x="1389" y="724" width="22" height="30" rx="8"/>
+    <rect x="1413" y="724" width="13" height="30" rx="5"/>
+    <rect x="1389" y="760" width="37" height="36" rx="8"/>
+  </g>
+
+  <!-- Vivienda -->
+  <rect x="975" y="574" width="410" height="226" fill="#ffffff"/>
+  <rect x="1000" y="620" width="54" height="74" rx="4" fill="#c1d9cc"/>
+  <rect x="1306" y="620" width="54" height="74" rx="4" fill="#c1d9cc"/>
+  <text x="1180" y="672" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">Última planta</text>
+  <text x="1180" y="700" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" fill="#1a2e1f" fill-opacity="0.75">habitable</text>
+
+  <!-- Suelo -->
+  <rect x="860" y="800" width="640" height="12" fill="#c1d9cc"/>
+
+  <!-- Cubierta de pizarra (lousa) -->
+  <polyline points="896,512 1180,296 1464,512" fill="none" stroke="#1a2e1f" stroke-width="24" stroke-linejoin="miter" stroke-linecap="butt"/>
+  <polyline points="896,512 1180,296 1464,512" fill="none" stroke="#f5efe1" stroke-opacity="0.45" stroke-width="24" stroke-dasharray="3 15" stroke-linejoin="miter" stroke-linecap="butt"/>
+
+  <text x="1180" y="462" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="24" font-weight="600" fill="#1a2e1f">Faiado ventilado</text>
+
+  <!-- Llamada: la lousa -->
+  <text x="850" y="356" font-family="'Source Sans 3', Arial, sans-serif" font-size="22" font-weight="700" fill="#1a2e1f">Lousa (pizarra)</text>
+  <line x1="935" y1="366" x2="978" y2="432" stroke="#1a2e1f" stroke-width="2"/>
+  <circle cx="980" cy="436" r="4" fill="#1a2e1f"/>
+
+  <!-- Ventilación por los aleros -->
+  <line x1="846" y1="488" x2="896" y2="488" stroke="#2d7a4e" stroke-width="4"/>
+  <path d="M894 478 L914 488 L894 498 Z" fill="#2d7a4e"/>
+  <line x1="1448" y1="488" x2="1498" y2="488" stroke="#2d7a4e" stroke-width="4"/>
+  <path d="M1496 478 L1516 488 L1496 498 Z" fill="#2d7a4e"/>
+
+  <!-- Leyenda -->
+  <rect x="840" y="842" width="40" height="22" fill="#22a044"/>
+  <text x="896" y="860" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" fill="#1a2e1f">220 mm de Isolene 4: R = 4,75 m²·K/W según el fabricante</text>
+  <rect x="840" y="884" width="40" height="12" fill="#1a2e1f"/>
+  <text x="896" y="896" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" fill="#1a2e1f">Techo estanco: trampilla y pasos de instalaciones sellados</text>
+  <line x1="840" y1="926" x2="866" y2="926" stroke="#2d7a4e" stroke-width="4"/>
+  <path d="M864 917 L882 926 L864 935 Z" fill="#2d7a4e"/>
+  <text x="896" y="932" font-family="'Source Sans 3', Arial, sans-serif" font-size="20" fill="#1a2e1f">Faiado ventilado: la ventilación no se tapa al aislar</text>
+
+  <!-- Pie -->
+  <line x1="80" y1="952" x2="1520" y2="952" stroke="#1a2e1f" stroke-opacity="0.15" stroke-width="2"/>
+  <text x="800" y="978" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="18" fill="#2d7a4e">Los Artesanos Verdes · Fuentes: DB-HE, tabla a-Anejo B, y ficha RES022 (BOE de 6-6-2026). La altitud de tu casa se confirma en el estudio.</text>
+</svg>
