@@ -48,7 +48,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
 <!-- CSS -->
-<link rel="stylesheet" href="/blog/assets/blog.css?v=2026120902">
+<link rel="stylesheet" href="/blog/assets/blog.css?v=2026120903">
 <style>
   .av-figure--producto img { width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
 </style>
@@ -84,10 +84,11 @@ gtag('config', 'AW-3024885050');
 
 <!-- Cookie consent banner -->
 <link rel="stylesheet" href="/assets/cookie-banner.css">
-<script defer src="/assets/cookie-banner.js?v=2026120902"></script>
+<script defer src="/assets/cookie-banner.js?v=2026120903"></script>
+<script defer src="/assets/menu.js?v=2026120903"></script>
 
 <!-- Magazine enhancements: reading progress + TOC + reveal -->
-<script defer src="/blog/assets/blog.js?v=2026120902"></script>
+<script defer src="/blog/assets/blog.js?v=2026120903"></script>
 
 <!-- Schema.org JSON-LD : Article -->
 <script type="application/ld+json">
@@ -177,7 +178,7 @@ gtag('config', 'AW-3024885050');
       "name": "¿El factor multiplicador CAE vale con cualquier caldera?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. La caldera sustituida debe ser de combustible fósil: gas natural, propano, butano, gasóleo o carbón; con una eléctrica o de biomasa no hay multiplicador. Y la nueva instalación, una bomba de calor hidrónica, como la aire-agua, en tu vivienda habitual si es una casa o un piso."
+        "text": "No. La caldera sustituida debe ser de combustible fósil: gas natural, propano, butano, gasóleo o carbón; con una de biomasa no hay multiplicador, y con una eléctrica no tramitamos la bomba de calor con el sistema CAE. Y la nueva instalación, una bomba de calor hidrónica, como la aire-agua, en tu vivienda habitual si es una casa o un piso."
       }
     },
     {
@@ -211,21 +212,41 @@ gtag('config', 'AW-3024885050');
 </head>
 <body>
 
-<!-- ===== Navigation ===== -->
-<nav class="av-nav">
-  <div class="av-nav-inner">
-    <a href="/" class="av-logo" aria-label="Inicio — Los Artesanos Verdes">
-      <img src="/logo.png" alt="" loading="eager">
-      <span>Los Artesanos Verdes</span>
-    </a>
-    <ul class="av-nav-links">
-      <li><a href="/#servicios">Servicios</a></li>
-      <li><a href="/#cae">¿Qué es el CAE?</a></li>
-      <li><a href="/#proceso">Proceso</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li><a href="/servicios/aerotermia/#contacto" class="av-nav-cta">Estudio gratuito</a></li>
-    </ul>
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="pill"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Renovación energética · Sistema CAE</span>
+  <div class="tb-right">
+    <a href="tel:+34632180509"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> +34 632 18 05 09</a>
+    <a href="mailto:contacto@artesanosverdes.com"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> contacto@artesanosverdes.com</a>
   </div>
+</div>
+
+<!-- NAV -->
+<nav class="site-nav" aria-label="Menú principal">
+  <a href="/" class="logo" aria-label="Los Artesanos Verdes — Inicio">
+    <img class="logo-img" src="/logo.png" alt="Los Artesanos Verdes" width="480" height="334">
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li class="nav-has-sub">
+      <a href="/#servicios">Servicios</a>
+      <ul class="nav-sub">
+        <li><a href="/servicios/comunidades-de-propietarios/">Comunidades de propietarios</a></li>
+        <li><a href="/servicios/aislamiento-desvan/">Aislar el desván</a></li>
+        <li><a href="/servicios/aislamiento-cubierta-inclinada/">Aislar la cubierta inclinada</a></li>
+        <li><a href="/servicios/aerotermia/">Aerotermia (bomba de calor)</a></li>
+        <li><a href="/servicios/aire-aire/">Bomba de calor aire-aire</a></li>
+      </ul>
+    </li>
+    <li><a href="/#cae">Sistema CAE</a></li>
+    <li><a href="/#proceso">Proceso</a></li>
+    <li><a href="/#certificaciones">Garantías</a></li>
+    <li><a href="/#testimonios">Opiniones</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/servicios/aerotermia/#contacto" class="nav-cta">Estudio gratuito</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menú de navegación" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- ===== Article ===== -->
@@ -366,7 +387,7 @@ gtag('config', 'AW-3024885050');
 
     <p><strong>El IRPF.</strong> La deducción por obras de mejora de la eficiencia energética de viviendas excluye de su base «los costes relativos a la instalación o sustitución de equipos que utilicen combustibles de origen fósil» (disposición adicional quincuagésima de la Ley 35/2006). Requisitos y plazos, en <a href="/blog/deduccion-irpf-obras-eficiencia-energetica/">la deducción del IRPF por eficiencia energética</a>.</p>
 
-    <p><strong>El CAE.</strong> La Resolución de 3 de noviembre de 2026 (BOE de 7 de noviembre), modificada por la de 27 de noviembre (BOE de 3 de diciembre), multiplica el ahorro certificado cuando una bomba de calor hidrónica sustituye a una caldera de combustible fósil o se hibrida con ella. La de 27 de noviembre lo precisa: el multiplicador es aplicable «únicamente a la sustitución de calderas de combustibles fósiles» (gas natural, propano, butano, gasóleo o carbón), no a las eléctricas ni a las de biomasa. Además:</p>
+    <p><strong>El CAE.</strong> La Resolución de 3 de noviembre de 2026 (BOE de 7 de noviembre), modificada por la de 27 de noviembre (BOE de 3 de diciembre), multiplica el ahorro certificado cuando una bomba de calor hidrónica sustituye a una caldera de combustible fósil o se hibrida con ella. La de 27 de noviembre lo precisa: el multiplicador es aplicable «únicamente a la sustitución de calderas de combustibles fósiles» (gas natural, propano, butano, gasóleo o carbón), no a las eléctricas ni a las de biomasa; con una caldera eléctrica, no tramitamos la bomba de calor con el sistema CAE. Además:</p>
 
     <ul>
       <li>la bomba satisface la demanda de calefacción y/o de ACS (la aire-aire no entra);</li>
@@ -432,7 +453,7 @@ gtag('config', 'AW-3024885050');
     <p>Ayudas públicas, en principio, no: desde el 1 de enero de 2025, la Directiva (UE) 2024/1275 impide a los Estados conceder incentivos financieros para instalar calderas independientes de combustibles fósiles, salvo excepciones (artículo 17.15), y sus costes no cuentan en la deducción del IRPF por eficiencia energética. El CAE, que es financiación privada, tampoco tiene ficha para cambiar una caldera por otra. Eso sí, ninguna de las normas que hemos revisado prohíbe instalarla en una vivienda existente.</p>
 
     <h3>¿El factor multiplicador CAE vale con cualquier caldera?</h3>
-    <p>No. La caldera sustituida debe ser de combustible fósil: gas natural, propano, butano, gasóleo o carbón; con una eléctrica o de biomasa no hay multiplicador. Y la nueva instalación, una bomba de calor hidrónica, como la aire-agua, en tu vivienda habitual si es una casa o un piso.</p>
+    <p>No. La caldera sustituida debe ser de combustible fósil: gas natural, propano, butano, gasóleo o carbón; con una de biomasa no hay multiplicador, y con una eléctrica no tramitamos la bomba de calor con el sistema CAE. Y la nueva instalación, una bomba de calor hidrónica, como la aire-agua, en tu vivienda habitual si es una casa o un piso.</p>
 
     <h3>¿Y si pongo ahora una caldera de condensación y más adelante aerotermia?</h3>
     <p>Puedes, pero el multiplicador solo vale para actuaciones iniciadas hasta el 30 de noviembre de 2027, y la tabla oficial de la ficha RES060_FM daría a esa caldera un rendimiento alto (un 85 % a una de gas de condensación con encendido automático): cuanto más rinde la caldera sustituida, menos ahorro reconoce el CAE.</p>

@@ -2343,7 +2343,21 @@
     box-shadow: none; border: none; background: transparent;
     min-width: 0; padding: .2rem 0 .4rem 1rem;
   }
-  .nav-sub a { color: var(--cream); font-size: .95rem; padding: .45rem .2rem; }
+  .nav-sub a { color: var(--cream); font-size: .95rem; padding: .45rem .2rem; white-space: normal; }
+  /* Panneau mobile ouvert (10-12-2026). Avant : « Servicios » et ses sous-entrées
+     (nowrap) dépassaient du panneau des deux côtés (≈ 307 px pour 240 px utiles à
+     390 px), et de 320 à 375 px le haut du menu restait caché sous le bandeau.
+     Le panneau passe au-dessus du bandeau, défile si l'écran est trop court
+     (centrage par marges auto, sans rien perdre en haut) et la croix reste
+     dans le coin, hors du texte. */
+  .topbar { z-index: 99; }
+  .nav-links { justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; padding: 5rem 1.5rem 2rem; }
+  .nav-links > li { max-width: 100%; }
+  .nav-links > li:first-child { margin-top: auto; }
+  .nav-links > li:last-child { margin-bottom: auto; }
+  .burger.open { position: fixed; top: 1.25rem; right: 1.5rem; }
+  /* survol d'une sous-entrée : fond crème + texte crème = texte invisible */
+  .nav-sub a:hover { background: rgba(250, 246, 236, 0.1); }
 }
 
 /* ===== Sección Servicios (hub multiservicio) ===== */

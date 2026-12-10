@@ -32,7 +32,8 @@
     function zoneOf(a) {
       var cta = a.getAttribute('data-cta');
       if (cta) return cta;
-      if (a.closest('.av-nav')) return 'nav';
+      if (a.closest('.topbar')) return 'topbar';
+      if (a.closest('.site-nav, .av-nav')) return 'nav';
       if (a.closest('.av-cta-final')) return 'cta-final';
       if (a.closest('.av-cta-inline') || a.classList.contains('av-cta-inline')) return 'cta-inline';
       if (a.closest('.av-service-box')) return 'servicio-relacionado';
@@ -160,7 +161,7 @@
           link.classList.add('is-active');
         }
       });
-    }, { rootMargin: '-90px 0px -70% 0px', threshold: 0 });
+    }, { rootMargin: '-156px 0px -70% 0px', threshold: 0 });
 
     headings.forEach(function (h) { io.observe(h); });
   }

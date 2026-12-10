@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="article:published_time" content="2026-11-16T10:00:00+01:00">
-<meta property="article:modified_time" content="2026-12-08T10:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-09T10:00:00+01:00">
 <meta property="article:author" content="Los Artesanos Verdes">
 <meta property="article:section" content="Sistema CAE">
 <meta property="article:tag" content="Aerotermia">
@@ -48,7 +48,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
 <!-- CSS -->
-<link rel="stylesheet" href="/blog/assets/blog.css?v=2026120902">
+<link rel="stylesheet" href="/blog/assets/blog.css?v=2026120903">
 
 <!-- Google Consent Mode v2 defaults (must precede gtag.js) -->
 <script>
@@ -81,10 +81,11 @@ gtag('config', 'AW-3024885050');
 
 <!-- Cookie consent banner -->
 <link rel="stylesheet" href="/assets/cookie-banner.css">
-<script defer src="/assets/cookie-banner.js?v=2026120902"></script>
+<script defer src="/assets/cookie-banner.js?v=2026120903"></script>
+<script defer src="/assets/menu.js?v=2026120903"></script>
 
 <!-- Magazine enhancements: reading progress + TOC + reveal -->
-<script defer src="/blog/assets/blog.js?v=2026120902"></script>
+<script defer src="/blog/assets/blog.js?v=2026120903"></script>
 
 <!-- Schema.org JSON-LD : Article -->
 <script type="application/ld+json">
@@ -99,7 +100,7 @@ gtag('config', 'AW-3024885050');
   "description": "Documentación CAE para cambiar la caldera por aerotermia: facturas del invierno, vivienda habitual, certificado de inercia, CEE y quién prepara cada uno.",
   "image": "https://artesanosverdes.com/blog/assets/documentacion-cae-aerotermia-og.jpg",
   "datePublished": "2026-11-16T10:00:00+01:00",
-  "dateModified": "2026-12-08T10:00:00+01:00",
+  "dateModified": "2026-12-09T10:00:00+01:00",
   "inLanguage": "es-ES",
   "author": {
     "@type": "Organization",
@@ -200,21 +201,41 @@ gtag('config', 'AW-3024885050');
 </head>
 <body>
 
-<!-- ===== Navigation ===== -->
-<nav class="av-nav">
-  <div class="av-nav-inner">
-    <a href="/" class="av-logo" aria-label="Inicio — Los Artesanos Verdes">
-      <img src="/logo.png" alt="" loading="eager">
-      <span>Los Artesanos Verdes</span>
-    </a>
-    <ul class="av-nav-links">
-      <li><a href="/#servicios">Servicios</a></li>
-      <li><a href="/#cae">¿Qué es el CAE?</a></li>
-      <li><a href="/#proceso">Proceso</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li><a href="/servicios/aerotermia/#contacto" class="av-nav-cta">Estudio gratuito</a></li>
-    </ul>
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="pill"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Renovación energética · Sistema CAE</span>
+  <div class="tb-right">
+    <a href="tel:+34632180509"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> +34 632 18 05 09</a>
+    <a href="mailto:contacto@artesanosverdes.com"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> contacto@artesanosverdes.com</a>
   </div>
+</div>
+
+<!-- NAV -->
+<nav class="site-nav" aria-label="Menú principal">
+  <a href="/" class="logo" aria-label="Los Artesanos Verdes — Inicio">
+    <img class="logo-img" src="/logo.png" alt="Los Artesanos Verdes" width="480" height="334">
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li class="nav-has-sub">
+      <a href="/#servicios">Servicios</a>
+      <ul class="nav-sub">
+        <li><a href="/servicios/comunidades-de-propietarios/">Comunidades de propietarios</a></li>
+        <li><a href="/servicios/aislamiento-desvan/">Aislar el desván</a></li>
+        <li><a href="/servicios/aislamiento-cubierta-inclinada/">Aislar la cubierta inclinada</a></li>
+        <li><a href="/servicios/aerotermia/">Aerotermia (bomba de calor)</a></li>
+        <li><a href="/servicios/aire-aire/">Bomba de calor aire-aire</a></li>
+      </ul>
+    </li>
+    <li><a href="/#cae">Sistema CAE</a></li>
+    <li><a href="/#proceso">Proceso</a></li>
+    <li><a href="/#certificaciones">Garantías</a></li>
+    <li><a href="/#testimonios">Opiniones</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/servicios/aerotermia/#contacto" class="nav-cta">Estudio gratuito</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menú de navegación" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- ===== Article ===== -->
@@ -239,7 +260,7 @@ gtag('config', 'AW-3024885050');
       <span class="separator">·</span>
       <span>Publicado el <time itemprop="datePublished" datetime="2026-11-16">16 de noviembre de 2026</time></span>
       <span class="separator">·</span>
-      <span>Actualizado el <time itemprop="dateModified" datetime="2026-12-08">8 de diciembre de 2026</time></span>
+      <span>Actualizado el <time itemprop="dateModified" datetime="2026-12-09">9 de diciembre de 2026</time></span>
       <span class="separator">·</span>
       <span>9 min de lectura</span>
     </div>
@@ -318,7 +339,7 @@ gtag('config', 'AW-3024885050');
     <p>La mayor parte del expediente sale de la obra. Si vas a <a href="/servicios/aerotermia/">instalar aerotermia</a>, estos documentos los prepara o tramita la empresa instaladora habilitada; en nuestra propuesta, <a href="/servicios/aerotermia/#documentos">los reunimos nosotros</a>:</p>
 
     <ul>
-      <li><strong>Tipología (documento 1).</strong> Declaración del instalador: casa unifamiliar, piso con sistema individual o edificio con sistema centralizado. De ella depende el coeficiente: 2, 2,5 o 3.</li>
+      <li><strong>Tipología (documento 1).</strong> Declaración del instalador: edificio unifamiliar, «piso con sistema individual de calefacción y ACS» o «edificio con sistema centralizado de calefacción y ACS». De ella depende el coeficiente: 2, 2,5 o 3. Si la bomba solo va a dar la calefacción, mira <a href="/blog/aerotermia-solo-calefaccion-o-con-acs/#documentos">aerotermia solo para calefacción o con ACS</a>.</li>
       <li><strong>Certificado de la instalación (documento 3).</strong> Con los valores de la fórmula y la identificación de la empresa y del instalador habilitado (artículo 23.2.b del RITE). Si la caldera vieja se queda, justifica que la bomba cubre toda la demanda del servicio que sustituye (condiciones Ax/Wy y temperaturas exterior de proyecto y de impulsión) y que la caldera queda en preinstalación. Incluye el certificado de inercia hidráulica, con el volumen total, en litros, y el específico, en l/kW (<a href="/blog/deposito-acs-aerotermia/#deposito-de-inercia">cuándo hace falta un depósito de inercia</a>).</li>
       <li><strong>Facturas (documento 6).</strong> Detalladas, con el número de serie de los equipos, con fecha desde el 22 de marzo de 2026 y anterior al 1 de diciembre de 2027 (en comunidades de propietarios, anterior al 1 de enero de 2028).</li>
       <li><strong>Informe fotográfico (documento 7).</strong> Antes y después: la foto de antes, con la caldera vieja aún en su sitio.</li>
@@ -365,7 +386,7 @@ gtag('config', 'AW-3024885050');
       <li><strong>Una factura de la obra fuera de plazo.</strong> Debe tener fecha desde el 22 de marzo de 2026 y anterior al 1 de diciembre de 2027.</li>
       <li><strong>Dejar la caldera vieja en marcha.</strong> Puede quedarse, pero en preinstalación, sin hibridar y con accionamiento manual solo para emergencias. Si quieres que trabajen juntas, es una hibridación (fichas RES090_FM a RES099_FM).</li>
       <li><strong>No firmar la oferta de mantenimiento.</strong> Ni para aceptarla ni para rechazarla: la ficha pide una de las dos firmas.</li>
-      <li><strong>Una bomba aire-aire, o una caldera que no es de combustible fósil.</strong> La RES060_FM exige una bomba hidrónica (aire-agua, agua-agua o tierra-agua), que satisfaga la demanda de calefacción y/o de ACS, en lugar de una caldera de gas natural, propano, butano, gasóleo o carbón. La aire-aire puede ir por la RES060, sin multiplicador; las calderas eléctricas y las de biomasa no tienen multiplicador.</li>
+      <li><strong>Una bomba aire-aire, o una caldera que no es de combustible fósil.</strong> La RES060_FM exige una bomba hidrónica (aire-agua, agua-agua o tierra-agua), que satisfaga la demanda de calefacción y/o de ACS, en lugar de una caldera de gas natural, propano, butano, gasóleo o carbón. La aire-aire puede ir por la RES060, sin multiplicador; las calderas de biomasa no tienen multiplicador, y con una caldera eléctrica no tramitamos la bomba de calor con el sistema CAE.</li>
       <li><strong>Cambiar la tipología.</strong> Pasar de calefacción central a equipos individuales deja fuera la RES060_FM. El paso contrario va por la RES062_FM (coeficiente 4), que pide, entre otros, la oferta de mantenimiento firmada, la baja de cada caldera y el acta de la comunidad.</li>
     </ol>
 
@@ -443,7 +464,7 @@ gtag('config', 'AW-3024885050');
         <li>Ministerio para la Transición Ecológica y el Reto Demográfico, Sistema de Certificados de Ahorro Energético: preguntas frecuentes (sujetos delegados, verificación del ahorro y compatibilidad con las ayudas públicas) — <a href="https://www.miteco.gob.es/es/energia/eficiencia/cae/preguntas-frecuentes.html" rel="noopener noreferrer" target="_blank">miteco.gob.es</a></li>
       </ul>
 
-      <p class="updated">Última actualización: 8 de diciembre de 2026</p>
+      <p class="updated">Última actualización: 9 de diciembre de 2026</p>
     </footer>
 
   </div>

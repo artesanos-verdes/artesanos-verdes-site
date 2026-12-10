@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/blog/assets/blog.css?v=2026120902" />
+<link rel="stylesheet" href="/blog/assets/blog.css?v=2026120903" />
 
 <!-- Google Consent Mode v2 defaults (must precede gtag.js) -->
 <script>
@@ -67,10 +67,11 @@ gtag('config', 'AW-3024885050');
 
 <!-- Cookie consent banner -->
 <link rel="stylesheet" href="/assets/cookie-banner.css">
-<script defer src="/assets/cookie-banner.js?v=2026120902"></script>
+<script defer src="/assets/cookie-banner.js?v=2026120903"></script>
+<script defer src="/assets/menu.js?v=2026120903"></script>
 
 <!-- Magazine enhancements: reading progress + TOC + reveal -->
-<script defer src="/blog/assets/blog.js?v=2026120902"></script>
+<script defer src="/blog/assets/blog.js?v=2026120903"></script>
 
 <!-- Schema.org Article -->
 <script type="application/ld+json">
@@ -207,20 +208,41 @@ gtag('config', 'AW-3024885050');
 </head>
 <body>
 
-<!-- ===== Nav ===== -->
-<nav class="av-nav">
-  <div class="av-nav-inner">
-    <a href="/" class="av-logo" aria-label="Inicio — Los Artesanos Verdes">
-      <img src="/logo.png" alt="" loading="eager" />
-      <span>Los Artesanos Verdes</span>
-    </a>
-    <ul class="av-nav-links">
-      <li><a href="/#cae">¿Qué es el CAE?</a></li>
-      <li><a href="/#proceso">Proceso</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li><a href="/#contacto" class="av-nav-cta">Estudio gratuito</a></li>
-    </ul>
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="pill"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Renovación energética · Sistema CAE</span>
+  <div class="tb-right">
+    <a href="tel:+34632180509"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> +34 632 18 05 09</a>
+    <a href="mailto:contacto@artesanosverdes.com"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> contacto@artesanosverdes.com</a>
   </div>
+</div>
+
+<!-- NAV -->
+<nav class="site-nav" aria-label="Menú principal">
+  <a href="/" class="logo" aria-label="Los Artesanos Verdes — Inicio">
+    <img class="logo-img" src="/logo.png" alt="Los Artesanos Verdes" width="480" height="334">
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li class="nav-has-sub">
+      <a href="/#servicios">Servicios</a>
+      <ul class="nav-sub">
+        <li><a href="/servicios/comunidades-de-propietarios/">Comunidades de propietarios</a></li>
+        <li><a href="/servicios/aislamiento-desvan/">Aislar el desván</a></li>
+        <li><a href="/servicios/aislamiento-cubierta-inclinada/">Aislar la cubierta inclinada</a></li>
+        <li><a href="/servicios/aerotermia/">Aerotermia (bomba de calor)</a></li>
+        <li><a href="/servicios/aire-aire/">Bomba de calor aire-aire</a></li>
+      </ul>
+    </li>
+    <li><a href="/#cae">Sistema CAE</a></li>
+    <li><a href="/#proceso">Proceso</a></li>
+    <li><a href="/#certificaciones">Garantías</a></li>
+    <li><a href="/#testimonios">Opiniones</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/#contacto" class="nav-cta">Estudio gratuito</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menú de navegación" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- ===== Article ===== -->
@@ -422,14 +444,14 @@ gtag('config', 'AW-3024885050');
     <li><strong>RES022</strong>: Rehabilitación de buhardillas o desvanes no habitables (en el BOE, «buhardilla, desván o bajo cubierta»), en las zonas climáticas C, D y E (ficha incorporada al catálogo por la Resolución de 3 de junio de 2026; sus requisitos, en <a href="/blog/ficha-res022-requisitos-aislar-desvan/">nuestra guía de la ficha RES022</a>). Es una obra rápida; según el municipio y la comunidad autónoma, puede necesitar licencia de obra o una declaración responsable.</li>
     <li><strong>RES010 o RES020</strong>: rehabilitación de la envolvente térmica de edificios de viviendas (RES010 si la superficie afectada supera el 25 % de la envolvente; RES020, si no lo supera). Es la vía para los rampantes de un bajo cubierta habitable.</li>
     <li><strong>RES060</strong>: Sustitución de una <strong>caldera de combustión</strong> (gas natural, gasóleo, propano o butano), también centralizada, por una <strong>bomba de calor de accionamiento eléctrico</strong>, como la aerotermia.</li>
-    <li><strong>RES060_FM</strong>: la misma sustitución con coeficiente multiplicador (×2 en una casa, ×2,5 en un piso con calefacción individual, ×3 en un edificio con calefacción central), solo si la caldera es de combustible fósil (gas natural, gasóleo, propano, butano o carbón; no eléctrica ni de biomasa), para bombas de calor hidrónicas (aire-agua, agua-agua o tierra-agua) que satisfagan la demanda de calefacción y/o de agua caliente sanitaria y, en casas y pisos, solo en la vivienda habitual (Resolución de 3 de noviembre de 2026, BOE de 7 de noviembre, en vigor desde el día 8; modificada por la Resolución de 27 de noviembre de 2026, BOE de 3 de diciembre, <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25446" rel="noopener noreferrer" target="_blank">BOE-A-2026-25446</a>). Si un edificio cambia las calderas de cada piso por una bomba de calor central, la ficha RES062_FM multiplica el ahorro por 4. Requisitos y plazos, en nuestra guía de los <a href="/blog/factor-multiplicador-cae/">coeficientes multiplicadores del CAE</a>.</li>
+    <li><strong>RES060_FM</strong>: la misma sustitución con coeficiente multiplicador (×2 en una casa, ×2,5 en un piso con calefacción individual, ×3 en un edificio con calefacción central), solo si la caldera es de combustible fósil (gas natural, gasóleo, propano, butano o carbón; no de biomasa, y con una caldera eléctrica no tramitamos la bomba de calor con el sistema CAE), para bombas de calor hidrónicas (aire-agua, agua-agua o tierra-agua) que satisfagan la demanda de calefacción y/o de agua caliente sanitaria y, en casas y pisos, solo en la vivienda habitual (Resolución de 3 de noviembre de 2026, BOE de 7 de noviembre, en vigor desde el día 8; modificada por la Resolución de 27 de noviembre de 2026, BOE de 3 de diciembre, <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25446" rel="noopener noreferrer" target="_blank">BOE-A-2026-25446</a>). Si un edificio cambia las calderas de cada piso por una bomba de calor central, la ficha RES062_FM multiplica el ahorro por 4. Requisitos y plazos, en nuestra guía de los <a href="/blog/factor-multiplicador-cae/">coeficientes multiplicadores del CAE</a>.</li>
   </ul>
 
   <p>El catálogo incluye además otras actuaciones de envolvente, como <strong>el aislamiento de fachadas</strong> o <strong>la sustitución de ventanas</strong> por otras de doble o triple acristalamiento con rotura de puente térmico.</p>
 
   <p>Cada ficha se combina con la <strong>zona climática</strong> del municipio (α, A, B, C, D, E) definida por el CTE DB-HE. Para el <a href="/servicios/aislamiento-desvan/">aislamiento del desván</a> (RES022), <strong>solo son elegibles las zonas climáticas C, D y E</strong>: las zonas α, A y B no lo son. Las zonas frías (D, E) generan más kWh ahorrados por metro cuadrado aislado, por lo que la financiación CAE alcanza a una parte mayor del coste. Por eso regiones como <strong>Castilla y León, Aragón, La Rioja o zonas de montaña de Galicia</strong> son las más beneficiadas por el sistema (<a href="/blog/aislamiento-espana-provincias-cobertura/">consulta si cubrimos tu provincia</a>).</p>
 
-  <p>El aislamiento no se limita a la <strong>vivienda unifamiliar</strong>: también son elegibles las <strong>comunidades de propietarios</strong> y los <strong>edificios terciarios</strong>. En cambio, para la sustitución de caldera por aerotermia (RES060 o, con factor multiplicador, RES060_FM) el filtro es distinto: el punto de partida debe ser una <strong>caldera</strong> (en nuestra propuesta, de gas natural, gasóleo, propano o butano; con la RES060_FM, solo de combustible fósil, carbón incluido, y no de biomasa ni eléctrica), y los radiadores o acumuladores eléctricos no entran en ninguna de las dos fichas, porque no hay caldera que sustituir. Se admite tanto unifamiliar como piso, y el año de construcción es indiferente. Con la RES060, en las zonas climáticas D1, D2, D3 y E1, un anexo de la ficha permite conservar la caldera antigua <strong>como respaldo para puntas infrecuentes de demanda</strong>, si la potencia térmica de la bomba de calor supera el 35 % de la carga de diseño; con la RES060_FM, si no se retira, queda en preinstalación, sin hibridar y con accionamiento manual solo para emergencias o casos fortuitos: el instalador justifica que la bomba de calor cubre por sí sola toda la demanda del servicio que sustituye, y en zonas D y E la bomba debe tener su propio sistema de seguridad. Si la caldera va a seguir funcionando junto a la bomba de calor más allá de ese respaldo, se aplican las fichas de hibridación (RES090 a RES099 y, con multiplicador, RES090_FM a RES099_FM), que explicamos en <a href="/blog/aerotermia-hibrida-caldera/">nuestro artículo sobre la aerotermia híbrida con caldera</a>; dónde está el límite es un punto a confirmar con el sujeto delegado.</p>
+  <p>El aislamiento no se limita a la <strong>vivienda unifamiliar</strong>: también son elegibles las <strong>comunidades de propietarios</strong> y los <strong>edificios terciarios</strong>. En cambio, para la sustitución de caldera por aerotermia (RES060 o, con factor multiplicador, RES060_FM) el filtro es distinto: el punto de partida debe ser una <strong>caldera</strong> (en nuestra propuesta, de gas natural, gasóleo, propano o butano; con la RES060_FM, solo de combustible fósil, carbón incluido, y no de biomasa), y los radiadores o acumuladores eléctricos no entran en ninguna de las dos fichas, porque no hay caldera que sustituir; con una caldera eléctrica, no tramitamos la bomba de calor con el sistema CAE. Se admite tanto unifamiliar como piso, y el año de construcción es indiferente. Con la RES060, en las zonas climáticas D1, D2, D3 y E1, un anexo de la ficha permite conservar la caldera antigua <strong>como respaldo para puntas infrecuentes de demanda</strong>, si la potencia térmica de la bomba de calor supera el 35 % de la carga de diseño; con la RES060_FM, si no se retira, queda en preinstalación, sin hibridar y con accionamiento manual solo para emergencias o casos fortuitos: el instalador justifica que la bomba de calor cubre por sí sola toda la demanda del servicio que sustituye, y en zonas D y E la bomba debe tener su propio sistema de seguridad. Si la caldera va a seguir funcionando junto a la bomba de calor más allá de ese respaldo, se aplican las fichas de hibridación (RES090 a RES099 y, con multiplicador, RES090_FM a RES099_FM), que explicamos en <a href="/blog/aerotermia-hibrida-caldera/">nuestro artículo sobre la aerotermia híbrida con caldera</a>; dónde está el límite es un punto a confirmar con el sujeto delegado.</p>
 
   <h2 id="cuanto-ahorro">¿Cuánto dinero te puede ahorrar el CAE?</h2>
 

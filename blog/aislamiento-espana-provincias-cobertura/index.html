@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/assets/blog.css?v=2026120902" />
+<link rel="stylesheet" href="/blog/assets/blog.css?v=2026120903" />
 
 <!-- Google Consent Mode v2 defaults (must precede gtag.js) -->
 <script>
@@ -68,10 +68,11 @@ gtag('config', 'AW-3024885050');
 
 <!-- Cookie consent banner -->
 <link rel="stylesheet" href="/assets/cookie-banner.css">
-<script defer src="/assets/cookie-banner.js?v=2026120902"></script>
+<script defer src="/assets/cookie-banner.js?v=2026120903"></script>
+<script defer src="/assets/menu.js?v=2026120903"></script>
 
 <!-- Magazine enhancements: reading progress + TOC + reveal -->
-<script defer src="/blog/assets/blog.js?v=2026120902"></script>
+<script defer src="/blog/assets/blog.js?v=2026120903"></script>
 
 <!-- Schema.org Article -->
 <script type="application/ld+json">
@@ -83,7 +84,7 @@ gtag('config', 'AW-3024885050');
     "@id": "https://artesanosverdes.com/blog/aislamiento-espana-provincias-cobertura/"
   },
   "headline": "Aislamiento de cubierta en España: ¿cubrimos tu provincia? 13 zonas prioritarias",
-  "description": "Los Artesanos Verdes interviene en 13 provincias españolas — Castilla y León, Madrid, Galicia interior, Asturias y Cantabria, todas situadas en zonas climáticas C, D o E. Guía completa de nuestra zona de cobertura para obras con el sistema CAE.",
+  "description": "Los Artesanos Verdes interviene en 13 provincias españolas — Castilla y León, Madrid, Galicia (Lugo y Ourense), Asturias y Cantabria, todas situadas en zonas climáticas C, D o E. Guía completa de nuestra zona de cobertura para obras con el sistema CAE.",
   "image": "https://artesanosverdes.com/blog/assets/og-default.jpg",
   "author": {
     "@type": "Organization",
@@ -208,20 +209,41 @@ gtag('config', 'AW-3024885050');
 </head>
 <body>
 
-<!-- ===== Nav ===== -->
-<nav class="av-nav">
-  <div class="av-nav-inner">
-    <a href="/" class="av-logo" aria-label="Inicio — Los Artesanos Verdes">
-      <img src="/logo.png" alt="" loading="eager" />
-      <span>Los Artesanos Verdes</span>
-    </a>
-    <ul class="av-nav-links">
-      <li><a href="/#cae">¿Qué es el CAE?</a></li>
-      <li><a href="/#proceso">Proceso</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li><a href="/#contacto" class="av-nav-cta">Estudio gratuito</a></li>
-    </ul>
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="pill"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Renovación energética · Sistema CAE</span>
+  <div class="tb-right">
+    <a href="tel:+34632180509"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> +34 632 18 05 09</a>
+    <a href="mailto:contacto@artesanosverdes.com"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> contacto@artesanosverdes.com</a>
   </div>
+</div>
+
+<!-- NAV -->
+<nav class="site-nav" aria-label="Menú principal">
+  <a href="/" class="logo" aria-label="Los Artesanos Verdes — Inicio">
+    <img class="logo-img" src="/logo.png" alt="Los Artesanos Verdes" width="480" height="334">
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li class="nav-has-sub">
+      <a href="/#servicios">Servicios</a>
+      <ul class="nav-sub">
+        <li><a href="/servicios/comunidades-de-propietarios/">Comunidades de propietarios</a></li>
+        <li><a href="/servicios/aislamiento-desvan/">Aislar el desván</a></li>
+        <li><a href="/servicios/aislamiento-cubierta-inclinada/">Aislar la cubierta inclinada</a></li>
+        <li><a href="/servicios/aerotermia/">Aerotermia (bomba de calor)</a></li>
+        <li><a href="/servicios/aire-aire/">Bomba de calor aire-aire</a></li>
+      </ul>
+    </li>
+    <li><a href="/#cae">Sistema CAE</a></li>
+    <li><a href="/#proceso">Proceso</a></li>
+    <li><a href="/#certificaciones">Garantías</a></li>
+    <li><a href="/#testimonios">Opiniones</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/#contacto" class="nav-cta">Estudio gratuito</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menú de navegación" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- ===== Article ===== -->
@@ -285,14 +307,14 @@ gtag('config', 'AW-3024885050');
   </ul>
 
   <p><strong>Comunidad de Madrid</strong> (1 provincia): Madrid (28)</p>
-  <p><strong>Galicia</strong> (2 provincias interiores): Lugo (27) · Ourense (32)</p>
+  <p><strong>Galicia</strong> (2 provincias): Lugo (27) · Ourense (32)</p>
   <p><strong>Principado de Asturias</strong> (33)</p>
   <p><strong>Comunidad de Cantabria</strong> (39)</p>
 
   <figure class="av-figure av-infographic-svg">
     <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cov-title cov-desc">
       <title id="cov-title">Mapa de la zona de cobertura de Los Artesanos Verdes en España</title>
-      <desc id="cov-desc">Mapa estilizado que muestra las 13 provincias españolas donde Los Artesanos Verdes interviene para obras de aislamiento por el sistema CAE. Las provincias cubiertas forman un bloque contiguo en el noroeste de la península: Castilla y León (8 provincias), Comunidad de Madrid, Galicia interior (Lugo y Ourense), Asturias y Cantabria.</desc>
+      <desc id="cov-desc">Mapa estilizado que muestra las 13 provincias españolas donde Los Artesanos Verdes interviene para obras de aislamiento por el sistema CAE. Las provincias cubiertas forman un bloque contiguo en el noroeste de la península: Castilla y León (8 provincias), Comunidad de Madrid, Galicia (Lugo y Ourense), Asturias y Cantabria.</desc>
 
       <!-- Background panel -->
       <rect x="0" y="0" width="800" height="600" fill="#f7f7f5" rx="16"/>
@@ -327,7 +349,7 @@ gtag('config', 'AW-3024885050');
       <!-- Connector lines + labels -->
       <!-- Galicia interior label -->
       <line x1="258" y1="235" x2="155" y2="195" stroke="#1a4d30" stroke-width="1.2"/>
-      <text x="150" y="182" text-anchor="end" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="600" fill="#1a4d30">Galicia interior</text>
+      <text x="150" y="182" text-anchor="end" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="600" fill="#1a4d30">Galicia</text>
       <text x="150" y="199" text-anchor="end" font-family="'Source Sans 3', sans-serif" font-size="11" fill="#5a6358">(Lugo &#183; Ourense)</text>
 
       <!-- Asturias / Cantabria label -->
@@ -445,13 +467,15 @@ gtag('config', 'AW-3024885050');
 
   <h2 id="galicia">Galicia — Lugo y Ourense</h2>
 
-  <p>De las 4 provincias gallegas, intervenimos en las <strong>dos interiores</strong>:</p>
+  <p>De las 4 provincias gallegas, intervenimos en <strong>Lugo y Ourense</strong>:</p>
 
   <h3 id="lugo">Lugo (27)</h3>
   <p>Zona climática D1 hasta 500 m, como en la capital, y <strong>E1 por encima de 500 m</strong>, como en la montaña oriental (Os Ancares, O Courel). Parque rural muy disperso, casas tradicionales de piedra y pizarra con buhardillas no aisladas. Alto potencial de ahorro energético.</p>
 
   <h3 id="ourense">Ourense (32)</h3>
-  <p>Zona climática de C3 en el valle del Miño, como en la capital, a E1 en la montaña, según la altitud: C3 hasta 150 m, C2 de 151 a 300 m, D2 de 301 a 800 m y E1 por encima de 800 m. Importantes diferencias térmicas entre la Ribeira Sacra (clima suave) y las sierras orientales (O Bolo, Viana do Bolo — clima continental frío).</p>
+  <p>Zona climática de C3 en las cotas más bajas del valle del Miño (la estación de AEMET de Ourense, a 143 m, queda en C3) a E1 en la montaña, según la altitud: C3 hasta 150 m, C2 de 151 a 300 m, D2 de 301 a 800 m y E1 por encima de 800 m. Importantes diferencias térmicas entre la Ribeira Sacra (clima suave) y las sierras orientales (O Bolo, Viana do Bolo — clima continental frío).</p>
+
+  <p>Guía de las dos provincias: <a href="/blog/aislar-desvan-lugo-ourense/">aislar el desván en Lugo y Ourense</a>, con la zona climática según la altitud de tu casa, el faiado bajo la pizarra, cómo evitar la condensación y la diferencia entre el CAE y las ayudas de la Xunta.</p>
 
   <p>No cubrimos A Coruña ni Pontevedra por su distancia a nuestra base operativa y su <strong>clima atlántico más templado</strong> (menos prioritario para el CAE).</p>
 
