@@ -20,7 +20,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && navLinks.classList.contains('open')) {
       cerrar();
-      burger.focus();
+      burger.focus({ preventScroll: true });
     }
   });
   Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function (a) {
@@ -37,7 +37,9 @@
     }
   });
   nav.addEventListener('focusout', function (e) {
-    if (navLinks.classList.contains('open') && e.relatedTarget && !nav.contains(e.relatedTarget)) cerrar();
+    // le logo est dans le <nav> mais caché par le panneau : en sortir ferme aussi
+    if (navLinks.classList.contains('open') && e.relatedTarget &&
+        !navLinks.contains(e.relatedTarget) && e.relatedTarget !== burger) cerrar();
   });
 
   // Échap referme le sous-menu « Servicios » ouvert au survol ou au focus (ordinateur).
@@ -46,12 +48,24 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !navLinks.classList.contains('open') &&
           (sub.matches(':hover') || sub.contains(document.activeElement))) {
+        // focus sur une sous-entrée : il revient sur « Servicios » avant la fermeture
+        if (sub.querySelector('.nav-sub').contains(document.activeElement)) {
+          sub.querySelector('a').focus({ preventScroll: true });
+        }
         sub.classList.add('sub-cerrado');
       }
     });
-    sub.addEventListener('mouseleave', function () { sub.classList.remove('sub-cerrado'); });
+    // la classe ne tombe que quand la souris ET le focus sont sortis
+    sub.addEventListener('mouseleave', function () {
+      if (!sub.contains(document.activeElement)) sub.classList.remove('sub-cerrado');
+    });
     sub.addEventListener('focusout', function (e) {
-      if (!sub.contains(e.relatedTarget)) sub.classList.remove('sub-cerrado');
+      if (!sub.contains(e.relatedTarget) && !sub.matches(':hover')) sub.classList.remove('sub-cerrado');
     });
   }
+
+  // Ombre du menu collant après défilement, comme dans site.js.
+  window.addEventListener('scroll', function () {
+    nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(26, 46, 31, 0.05)' : 'none';
+  }, { passive: true });
 })();

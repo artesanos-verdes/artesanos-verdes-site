@@ -13,7 +13,7 @@
       burger.classList.remove('open');
       navLinks.classList.remove('open');
       burger.setAttribute('aria-expanded', 'false');
-      burger.focus();
+      burger.focus({ preventScroll: true });
     }
   });
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
@@ -33,7 +33,9 @@
     }
   });
   if (navEl) navEl.addEventListener('focusout', (e) => {
-    if (navLinks.classList.contains('open') && e.relatedTarget && !navEl.contains(e.relatedTarget)) {
+    // le logo est dans le <nav> mais caché par le panneau : en sortir ferme aussi
+    if (navLinks.classList.contains('open') && e.relatedTarget &&
+        !navLinks.contains(e.relatedTarget) && e.relatedTarget !== burger) {
       burger.classList.remove('open');
       navLinks.classList.remove('open');
       burger.setAttribute('aria-expanded', 'false');
@@ -45,12 +47,19 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !navLinks.classList.contains('open') &&
           (navSub.matches(':hover') || navSub.contains(document.activeElement))) {
+        // focus sur une sous-entrée : il revient sur « Servicios » avant la fermeture
+        if (navSub.querySelector('.nav-sub').contains(document.activeElement)) {
+          navSub.querySelector('a').focus({ preventScroll: true });
+        }
         navSub.classList.add('sub-cerrado');
       }
     });
-    navSub.addEventListener('mouseleave', () => navSub.classList.remove('sub-cerrado'));
+    // la classe ne tombe que quand la souris ET le focus sont sortis
+    navSub.addEventListener('mouseleave', () => {
+      if (!navSub.contains(document.activeElement)) navSub.classList.remove('sub-cerrado');
+    });
     navSub.addEventListener('focusout', (e) => {
-      if (!navSub.contains(e.relatedTarget)) navSub.classList.remove('sub-cerrado');
+      if (!navSub.contains(e.relatedTarget) && !navSub.matches(':hover')) navSub.classList.remove('sub-cerrado');
     });
   }
 
