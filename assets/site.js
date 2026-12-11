@@ -21,6 +21,38 @@
     navLinks.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
   }));
+  // Clavier (10-12-2026). Ouvert au clavier (click sans souris : detail 0), le focus
+  // va au premier lien du panneau ; si le focus sort du menu par Tab, le panneau se
+  // ferme au lieu de couvrir l'élément qui reçoit le focus (un clic hors de tout
+  // élément focalisable, relatedTarget null, ne ferme rien).
+  const navEl = navLinks.closest('nav');
+  burger.addEventListener('click', (e) => {
+    if (e.detail === 0 && navLinks.classList.contains('open')) {
+      const first = navLinks.querySelector('a');
+      if (first) first.focus();
+    }
+  });
+  if (navEl) navEl.addEventListener('focusout', (e) => {
+    if (navLinks.classList.contains('open') && e.relatedTarget && !navEl.contains(e.relatedTarget)) {
+      burger.classList.remove('open');
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+  // Échap referme le sous-menu « Servicios » ouvert au survol ou au focus (ordinateur).
+  const navSub = navLinks.querySelector('.nav-has-sub');
+  if (navSub) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !navLinks.classList.contains('open') &&
+          (navSub.matches(':hover') || navSub.contains(document.activeElement))) {
+        navSub.classList.add('sub-cerrado');
+      }
+    });
+    navSub.addEventListener('mouseleave', () => navSub.classList.remove('sub-cerrado'));
+    navSub.addEventListener('focusout', (e) => {
+      if (!navSub.contains(e.relatedTarget)) navSub.classList.remove('sub-cerrado');
+    });
+  }
 
   // =====================================================
   // Scroll reveal

@@ -599,6 +599,9 @@ h1.av-article-title em {
   text-align: center;
   position: relative;
   overflow: hidden;
+  /* clip : même découpe, mais pas de défilement interne quand une ancre vise
+     le titre de l'encadré (il était coupé en haut) */
+  overflow: clip;
 }
 
 .av-cta-final::before {
@@ -1500,17 +1503,9 @@ img.av-infographic-svg {
   .av-reading-progress { transition: none !important; }
 }
 
-/* Card hover refinements — arrow micro-anim on read more */
-.av-article-card-readmore::after {
-  content: ' \2192';
-  display: inline-block;
-  transition: transform 0.25s ease;
-  margin-left: 2px;
-}
-
-.av-article-card:hover .av-article-card-readmore::after {
-  transform: translateX(6px);
-}
+/* Cartes : la flèche est dans le texte des liens (« Leer el artículo → »).
+   L'ancienne flèche ajoutée par ::after la doublait (« → → »), parfois seule à la ligne. */
+.av-article-card-readmore { white-space: nowrap; }
 
 /* Magazine-style cards: featured card gets a small decoration */
 .av-article-card.featured .av-article-card-body::before {
@@ -2014,12 +2009,23 @@ nav.site-nav::before {
   .site-nav .nav-sub a { color: var(--cream); font-size: .95rem; padding: .45rem .2rem; white-space: normal; }
   /* Panneau mobile ouvert : mêmes corrections que site.css (10-12-2026). */
   .topbar { z-index: 99; }
-  .site-nav .nav-links { justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; padding: 5rem 1.5rem 2rem; }
+  .site-nav .nav-links { justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain;
+    padding: .5rem 1.5rem 2rem; border-top: 4.5rem solid var(--forest); height: 100dvh; }
   .site-nav .nav-links > li { max-width: 100%; }
   .site-nav .nav-links > li:first-child { margin-top: auto; }
   .site-nav .nav-links > li:last-child { margin-bottom: auto; }
   .site-nav .burger.open { position: fixed; top: 1.25rem; right: 1.5rem; }
   .site-nav .nav-sub a:hover { background: rgba(250, 246, 236, 0.1); }
+  body:has(.nav-links.open) #av-cookie-banner { display: none; }
+  /* barre de progression de lecture (z-index 200) : elle barrait le haut du panneau */
+  body:has(.nav-links.open) .av-reading-progress { display: none; }
+}
+@media (min-width: 969px) and (max-width: 1100px) {
+  .site-nav .nav-links { gap: 1rem; }
+  .site-nav .nav-links a { white-space: nowrap; }
+}
+@media (min-width: 969px) {
+  .site-nav .nav-has-sub.sub-cerrado .nav-sub { opacity: 0; visibility: hidden; transform: translateY(8px); }
 }
 
 /* Ancres (sommaire de l'article, liens #section) : le titre visé s'arrête sous le
@@ -2031,4 +2037,11 @@ html { scroll-padding-top: 170px; }
 
 @media print {
   .topbar, nav.site-nav { display: none !important; }
+}
+
+/* Pages légales et 404 (contenu dans <main class="av-article">, comme les articles) :
+   pas de lettrine, qui faisait décaler la liste suivant un premier paragraphe court. */
+main.av-article .av-content > p:first-of-type::first-letter {
+  font-family: inherit; font-weight: inherit; font-size: 1em; line-height: inherit;
+  float: none; margin: 0; color: inherit;
 }

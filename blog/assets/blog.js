@@ -134,10 +134,17 @@
     toc.appendChild(ol);
     document.body.appendChild(toc);
 
-    // Show TOC once user scrolls past the article header
+    // Show TOC once user scrolls past the article header, and hide it again
+    // before it would run over the dark footer (TOC fixed at 176px since the
+    // site menu, 10-12-2026)
     var revealAfter = 320;
+    var footer = document.querySelector('.av-footer');
     function checkReveal() {
-      if (window.scrollY > revealAfter) {
+      var show = window.scrollY > revealAfter;
+      if (show && footer) {
+        show = footer.getBoundingClientRect().top > toc.getBoundingClientRect().top + toc.offsetHeight + 16;
+      }
+      if (show) {
         toc.classList.add('is-visible');
       } else {
         toc.classList.remove('is-visible');
@@ -145,6 +152,7 @@
     }
     checkReveal();
     window.addEventListener('scroll', checkReveal, { passive: true });
+    window.addEventListener('resize', checkReveal);
 
     // Highlight current section via IntersectionObserver
     if (!('IntersectionObserver' in window)) return;

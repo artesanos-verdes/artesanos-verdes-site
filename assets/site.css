@@ -2351,13 +2351,30 @@
      (centrage par marges auto, sans rien perdre en haut) et la croix reste
      dans le coin, hors du texte. */
   .topbar { z-index: 99; }
-  .nav-links { justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; padding: 5rem 1.5rem 2rem; }
+  /* bande du haut en bordure (et non en padding) : le texte qui défile s'arrête
+     dessous et ne passe jamais sous la croix ; 100dvh : barre d'adresse mobile */
+  .nav-links { justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain;
+    padding: .5rem 1.5rem 2rem; border-top: 4.5rem solid var(--forest); height: 100dvh; }
   .nav-links > li { max-width: 100%; }
   .nav-links > li:first-child { margin-top: auto; }
   .nav-links > li:last-child { margin-bottom: auto; }
   .burger.open { position: fixed; top: 1.25rem; right: 1.5rem; }
   /* survol d'une sous-entrée : fond crème + texte crème = texte invisible */
   .nav-sub a:hover { background: rgba(250, 246, 236, 0.1); }
+  /* bannière cookies (z-index 9999) : elle couvrait le bas du panneau ouvert */
+  body:has(.nav-links.open) #av-cookie-banner { display: none; }
+}
+
+/* Menu d'ordinateur de 969 à 1100 px : avec l'écart de 2,2rem, « Sistema CAE »
+   et « Estudio gratuito » passaient sur deux lignes et « Servicios » touchait le logo. */
+@media (min-width: 969px) and (max-width: 1100px) {
+  .nav-links { gap: 1rem; }
+  .nav-links a { white-space: nowrap; }
+}
+/* Échap referme le sous-menu « Servicios » ouvert au survol ou au focus
+   (classe posée par site.js, retirée quand la souris ou le focus en sortent). */
+@media (min-width: 969px) {
+  .nav-has-sub.sub-cerrado .nav-sub { opacity: 0; visibility: hidden; transform: translateY(8px); }
 }
 
 /* ===== Sección Servicios (hub multiservicio) ===== */
