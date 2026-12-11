@@ -2361,6 +2361,9 @@
   .burger.open { position: fixed; top: 1.25rem; right: 1.5rem; }
   /* survol d'une sous-entrée : fond crème + texte crème = texte invisible */
   .nav-sub a:hover { background: rgba(250, 246, 236, 0.1); }
+  /* le sous-menu suit le panneau sans transition propre : sinon ses liens restaient
+     focalisables 0,2 s après la fermeture, hors de l'écran */
+  .nav-sub { transition: none; }
   /* bannière cookies (z-index 9999) : elle couvrait le bas du panneau ouvert */
   body:has(.nav-links.open) #av-cookie-banner { display: none; }
 }
@@ -2374,7 +2377,10 @@
 /* Échap referme le sous-menu « Servicios » ouvert au survol ou au focus
    (classe posée par site.js, retirée quand la souris ou le focus en sortent). */
 @media (min-width: 969px) {
-  .nav-has-sub.sub-cerrado .nav-sub { opacity: 0; visibility: hidden; transform: translateY(8px); }
+  .nav-has-sub.sub-cerrado .nav-sub { opacity: 0; visibility: hidden; transform: translateY(8px);
+    /* visibilité coupée tout de suite : un Tab pendant le fondu (0,2 s) allait
+       sur une sous-entrée en train de disparaître, puis le focus était perdu */
+    transition: opacity .2s ease, transform .2s ease, visibility 0s; }
 }
 
 /* ===== Sección Servicios (hub multiservicio) ===== */

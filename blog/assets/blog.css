@@ -2016,6 +2016,7 @@ nav.site-nav::before {
   .site-nav .nav-links > li:last-child { margin-bottom: auto; }
   .site-nav .burger.open { position: fixed; top: 1.25rem; right: 1.5rem; }
   .site-nav .nav-sub a:hover { background: rgba(250, 246, 236, 0.1); }
+  .site-nav .nav-sub { transition: none; }
   body:has(.nav-links.open) #av-cookie-banner { display: none; }
   /* barre de progression de lecture (z-index 200) : elle barrait le haut du panneau */
   body:has(.nav-links.open) .av-reading-progress { display: none; }
@@ -2025,7 +2026,8 @@ nav.site-nav::before {
   .site-nav .nav-links a { white-space: nowrap; }
 }
 @media (min-width: 969px) {
-  .site-nav .nav-has-sub.sub-cerrado .nav-sub { opacity: 0; visibility: hidden; transform: translateY(8px); }
+  .site-nav .nav-has-sub.sub-cerrado .nav-sub { opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s; }
 }
 
 /* Ancres (sommaire de l'article, liens #section) et focus clavier dans le contenu :
@@ -2034,8 +2036,8 @@ nav.site-nav::before {
    (.av-reveal, translateY(18px)) remonte d'autant après le saut. Réserve posée sur
    les cibles et non sur <html> (scroll-padding-top) : avec celle-ci, Chrome faisait
    remonter la page chaque fois que le focus arrivait dans le menu collant. */
-main [id], main :focus { scroll-margin-top: 170px; }
-@media (max-width: 968px) { main [id], main :focus { scroll-margin-top: 142px; } }
+main [id], main :focus, .av-footer :focus { scroll-margin-top: 170px; }
+@media (max-width: 968px) { main [id], main :focus, .av-footer :focus { scroll-margin-top: 142px; } }
 
 @media print {
   .topbar, nav.site-nav { display: none !important; }

@@ -108,9 +108,3 @@
   .av-cb-btn.primary { grid-column: 1 / -1; }
   #av-cookie-banner p { font-size: 13px; }
 }
-
-/* Téléphone en paysage (≤ 360 px de haut) : la bannière couvrait tout l'écran,
-   bouton du menu compris ; elle défile désormais dans sa propre hauteur. */
-@media (max-height: 360px) {
-  #av-cookie-banner { max-height: calc(100vh - 120px); overflow-y: auto; }
-}
