@@ -32,7 +32,8 @@
     function zoneOf(a) {
       var cta = a.getAttribute('data-cta');
       if (cta) return cta;
-      if (a.closest('.av-nav')) return 'nav';
+      if (a.closest('.topbar')) return 'topbar';
+      if (a.closest('.site-nav, .av-nav')) return 'nav';
       if (a.closest('.av-cta-final')) return 'cta-final';
       if (a.closest('.av-cta-inline') || a.classList.contains('av-cta-inline')) return 'cta-inline';
       if (a.closest('.av-service-box')) return 'servicio-relacionado';
@@ -133,10 +134,17 @@
     toc.appendChild(ol);
     document.body.appendChild(toc);
 
-    // Show TOC once user scrolls past the article header
+    // Show TOC once user scrolls past the article header, and hide it again
+    // before it would run over the dark footer (TOC fixed at 176px since the
+    // site menu, 10-12-2026)
     var revealAfter = 320;
+    var footer = document.querySelector('.av-footer');
     function checkReveal() {
-      if (window.scrollY > revealAfter) {
+      var show = window.scrollY > revealAfter;
+      if (show && footer) {
+        show = footer.getBoundingClientRect().top > toc.getBoundingClientRect().top + toc.offsetHeight + 16;
+      }
+      if (show) {
         toc.classList.add('is-visible');
       } else {
         toc.classList.remove('is-visible');
@@ -144,6 +152,7 @@
     }
     checkReveal();
     window.addEventListener('scroll', checkReveal, { passive: true });
+    window.addEventListener('resize', checkReveal);
 
     // Highlight current section via IntersectionObserver
     if (!('IntersectionObserver' in window)) return;
@@ -160,7 +169,7 @@
           link.classList.add('is-active');
         }
       });
-    }, { rootMargin: '-90px 0px -70% 0px', threshold: 0 });
+    }, { rootMargin: '-156px 0px -70% 0px', threshold: 0 });
 
     headings.forEach(function (h) { io.observe(h); });
   }

@@ -13,7 +13,7 @@
       burger.classList.remove('open');
       navLinks.classList.remove('open');
       burger.setAttribute('aria-expanded', 'false');
-      burger.focus();
+      burger.focus({ preventScroll: true });
     }
   });
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
@@ -21,6 +21,47 @@
     navLinks.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
   }));
+  // Clavier (10-12-2026). Ouvert au clavier (click sans souris : detail 0), le focus
+  // va au premier lien du panneau ; si le focus sort du menu par Tab, le panneau se
+  // ferme au lieu de couvrir l'élément qui reçoit le focus (un clic hors de tout
+  // élément focalisable, relatedTarget null, ne ferme rien).
+  const navEl = navLinks.closest('nav');
+  burger.addEventListener('click', (e) => {
+    if (e.detail === 0 && navLinks.classList.contains('open')) {
+      const first = navLinks.querySelector('a');
+      if (first) first.focus();
+    }
+  });
+  if (navEl) navEl.addEventListener('focusout', (e) => {
+    // le logo est dans le <nav> mais caché par le panneau : en sortir ferme aussi
+    if (navLinks.classList.contains('open') && e.relatedTarget &&
+        !navLinks.contains(e.relatedTarget) && e.relatedTarget !== burger) {
+      burger.classList.remove('open');
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+  // Échap referme le sous-menu « Servicios » ouvert au survol ou au focus (ordinateur).
+  const navSub = navLinks.querySelector('.nav-has-sub');
+  if (navSub) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !navLinks.classList.contains('open') &&
+          (navSub.matches(':hover') || navSub.contains(document.activeElement))) {
+        // focus sur une sous-entrée : il revient sur « Servicios » avant la fermeture
+        if (navSub.querySelector('.nav-sub').contains(document.activeElement)) {
+          navSub.querySelector('a').focus({ preventScroll: true });
+        }
+        navSub.classList.add('sub-cerrado');
+      }
+    });
+    // la classe ne tombe que quand la souris ET le focus sont sortis
+    navSub.addEventListener('mouseleave', () => {
+      if (!navSub.contains(document.activeElement)) navSub.classList.remove('sub-cerrado');
+    });
+    navSub.addEventListener('focusout', (e) => {
+      if (!navSub.contains(e.relatedTarget) && !navSub.matches(':hover')) navSub.classList.remove('sub-cerrado');
+    });
+  }
 
   // =====================================================
   // Scroll reveal
