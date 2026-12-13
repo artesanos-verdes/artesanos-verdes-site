@@ -2036,8 +2036,8 @@ nav.site-nav::before {
    (.av-reveal, translateY(18px)) remonte d'autant après le saut. Réserve posée sur
    les cibles et non sur <html> (scroll-padding-top) : avec celle-ci, Chrome faisait
    remonter la page chaque fois que le focus arrivait dans le menu collant. */
-main [id], main :focus, .av-footer :focus { scroll-margin-top: 170px; }
-@media (max-width: 968px) { main [id], main :focus, .av-footer :focus { scroll-margin-top: 142px; } }
+main [id], main :focus, .site-footer :focus, .av-footer :focus { scroll-margin-top: 170px; }
+@media (max-width: 968px) { main [id], main :focus, .site-footer :focus, .av-footer :focus { scroll-margin-top: 142px; } }
 
 @media print {
   .topbar, nav.site-nav { display: none !important; }
@@ -2065,3 +2065,99 @@ main.av-article .av-content > p:first-of-type::first-letter {
   margin: 0 0 16px;
 }
 .av-cta-final strong { color: inherit; }
+
+/* ============================================
+   Pied de page du site (13-12-2026) : le même qu'à l'accueil et sur les
+   services. Copie des règles de assets/site.css (FOOTER, logo du pied de page,
+   ≤ 968 px), limitée à footer.site-footer. Toute modification du pied de page
+   dans site.css doit être reportée ici.
+   ============================================ */
+footer.site-footer {
+  --forest: #1a2e1f;
+  --forest-deep: #0a1810;
+  --cream: #f5efe1;
+  --gold: #c8944a;
+  --brand-green: #22a044;
+  --display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --body: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+  background: var(--forest-deep);
+  color: var(--cream);
+  padding: 4rem 2.5rem 2rem;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+.site-footer .footer-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(250, 246, 236, 0.1);
+}
+.site-footer .footer-brand p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  opacity: 0.7;
+  margin-top: 1.5rem;
+  max-width: 320px;
+}
+.site-footer .footer-col h5 {
+  font-family: var(--body);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+.site-footer .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.site-footer .footer-col a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.9rem;
+  opacity: 0.75;
+  transition: opacity 0.3s, color 0.3s;
+}
+.site-footer .footer-col a:hover { color: var(--brand-green); opacity: 1; }
+.site-footer .footer-bottom {
+  max-width: 1400px;
+  margin: 2rem auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.site-footer .footer-bottom .slogan {
+  font-family: var(--display);
+  font-weight: 500;
+  color: var(--gold);
+  opacity: 1;
+}
+/* logo : règles .logo et .logo-img de site.css, puis « footer .logo » */
+.site-footer .logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--forest);
+  background: var(--cream);
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+}
+.site-footer .logo-img { width: 130px; height: auto; flex-shrink: 0; transition: transform 0.3s ease; display: block; }
+.site-footer .logo:hover .logo-img { transform: scale(1.03); }
+@media (max-width: 968px) {
+  .site-footer .logo-img { width: 115px; }
+  .site-footer .footer-main { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 2rem; }
+  footer.site-footer { padding: 3rem 1.5rem 2rem; }
+  .site-footer .footer-bottom { flex-direction: column; text-align: center; }
+}
+@media print {
+  footer.site-footer { display: none !important; }
+}
