@@ -2441,3 +2441,27 @@
   .contact-item-text { min-width: 0; overflow-wrap: anywhere; }
   .topbar .tb-right { flex-wrap: wrap; row-gap: 0.3rem; }
 }
+
+/* ===== Pied de page (13-12-2026) =====
+   5 blocs (marque, Servicios, Empresa, Contacto, Legal) pour une grille de 4
+   colonnes : « Legal » passait seule sous le logo. 5 colonnes au-delà de
+   1200 px ; de 969 à 1200 px, la marque sur toute la largeur puis 4 colonnes
+   (Contacto, avec l'adresse e-mail, est la plus large). */
+@media (min-width: 1201px) {
+  .footer-main { grid-template-columns: 1.3fr 1fr 1fr 1.25fr 0.9fr; }
+}
+@media (min-width: 969px) and (max-width: 1200px) {
+  .footer-main { grid-template-columns: 1fr 1fr 1.3fr 0.9fr; column-gap: 2rem; }
+  .footer-brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 2rem; }
+  .footer-brand p { margin-top: 0; max-width: 560px; }
+}
+/* Ligne du bas : l'opacité 0,6 de .footer-bottom s'appliquait aussi au slogan
+   (or à 60 % : contraste 3,2:1) malgré son opacity: 1. Elle ne porte plus que
+   sur la mention © ; le slogan retrouve sa couleur. */
+.footer-bottom { opacity: 1; }
+.footer-bottom > span:not(.slogan) { opacity: 0.6; }
+/* Bulle WhatsApp flottante (ordinateur) : elle cachait la fin du slogan. */
+@media (min-width: 969px) { .footer-bottom { padding-right: 5rem; } }
+/* Focus clavier dans le pied de page : le lien s'arrête sous le menu collant. */
+footer :focus { scroll-margin-top: 170px; }
+@media (max-width: 968px) { footer :focus { scroll-margin-top: 142px; } }

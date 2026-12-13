@@ -2161,3 +2161,22 @@ footer.site-footer {
 @media print {
   footer.site-footer { display: none !important; }
 }
+
+/* Pied de page : mêmes corrections que site.css (13-12-2026) — grille à 5 blocs,
+   slogan à pleine couleur, place de la bulle WhatsApp. */
+@media (min-width: 1201px) {
+  .site-footer .footer-main { grid-template-columns: 1.3fr 1fr 1fr 1.25fr 0.9fr; }
+}
+@media (min-width: 969px) and (max-width: 1200px) {
+  .site-footer .footer-main { grid-template-columns: 1fr 1fr 1.3fr 0.9fr; column-gap: 2rem; }
+  .site-footer .footer-brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 2rem; }
+  .site-footer .footer-brand p { margin-top: 0; max-width: 560px; }
+}
+.site-footer .footer-bottom { opacity: 1; }
+.site-footer .footer-bottom > span:not(.slogan) { opacity: 0.6; }
+@media (min-width: 969px) { .site-footer .footer-bottom { padding-right: 5rem; } }
+
+/* Sommaire masqué (opacity 0) : hors du parcours clavier tant qu'il n'est pas
+   affiché (sinon Tab passait par 6 à 12 liens invisibles après le pied de page). */
+.av-toc { visibility: hidden; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
+.av-toc.is-visible { visibility: visible; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s; }
