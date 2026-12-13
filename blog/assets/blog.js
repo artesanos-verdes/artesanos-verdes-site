@@ -37,7 +37,7 @@
       if (a.closest('.av-cta-final')) return 'cta-final';
       if (a.closest('.av-cta-inline') || a.classList.contains('av-cta-inline')) return 'cta-inline';
       if (a.closest('.av-service-box')) return 'servicio-relacionado';
-      if (a.closest('.av-footer')) return 'footer';
+      if (a.closest('.site-footer, .av-footer')) return 'footer';
       return 'contenido';
     }
     document.addEventListener('click', function (e) {
@@ -138,7 +138,7 @@
     // before it would run over the dark footer (TOC fixed at 176px since the
     // site menu, 10-12-2026)
     var revealAfter = 320;
-    var footer = document.querySelector('.av-footer');
+    var footer = document.querySelector('.site-footer, .av-footer');
     function checkReveal() {
       var show = window.scrollY > revealAfter;
       if (show && footer) {
