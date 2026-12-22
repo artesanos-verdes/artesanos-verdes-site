@@ -611,7 +611,7 @@
         console.error('Firestore error:', error);
         document.getElementById('loadingState').innerHTML = `
           <h2>Error de conexión</h2>
-          <p style="color:#e4322b;">${error.message}</p>
+          <p style="color:#e4322b;">${escapeHtml(error && error.message)}</p>
           <p style="margin-top:1rem;font-size:0.85rem;">
             Verifica las reglas de seguridad de Firestore.<br>
             Para que el admin pueda leer leads, necesitas actualizar las reglas.
@@ -730,7 +730,7 @@
             ${lead.proyecto ? `<span class="lead-tag ${proyectoClass}">${escapeHtml(proyectoLabels[lead.proyecto] || lead.proyecto)}</span><br>` : ''}
             ${lead.tipo ? `<span class="lead-tag">${escapeHtml(tipoLabels[lead.tipo] || lead.tipo)}</span><br>` : ''}
             ${lead.calefaccion ? `<span class="lead-tag ${calefaccionClass}">${escapeHtml(calefaccionLabels[lead.calefaccion] || lead.calefaccion)}</span><br>` : ''}
-            ${lead.ano ? `<span class="lead-tag ${anoClass}">${anoLabels[lead.ano] || lead.ano}</span>` : ''}
+            ${lead.ano ? `<span class="lead-tag ${anoClass}">${escapeHtml(anoLabels[lead.ano] || lead.ano)}</span>` : ''}
             ${lead.consentPrivacy ? `${lead.ano ? '<br>' : ''}<span class="lead-tag neutral" title="${escapeHtml(consentTitle)}">Consentimiento OK</span>` : ''}
           </td>
           <td class="lead-message">${lead.mensaje ? escapeHtml(lead.mensaje) : '<em style="opacity:0.4;">(sin mensaje)</em>'}</td>
