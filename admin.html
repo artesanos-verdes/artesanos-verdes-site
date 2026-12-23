@@ -811,7 +811,10 @@
   }
 
   function escapeCSV(val) {
-    const s = String(val || '');
+    let s = String(val || '');
+    // Une cellule qui commence par = + - @ serait une formule pour Excel : un
+    // faux lead pourrait en glisser une. Apostrophe devant, sauf un téléphone.
+    if (/^[=+\-@\t\r]/.test(s) && !/^\+?[\d\s().\-\/]+$/.test(s)) s = "'" + s;
     if (s.includes(',') || s.includes('"') || s.includes('\n')) {
       return '"' + s.replace(/"/g, '""') + '"';
     }

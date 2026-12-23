@@ -637,16 +637,19 @@
     const dejaDemande = !!form.querySelector('.form-confirma'); // avant de retirer le panneau
     removeFormErrorPanel(form);
     const d = new FormData(form);
+    // maxlength ne limite pas un texte posé par une extension : on coupe aussi
+    // ici, pour rester sous les maximums des règles Firestore.
+    const saisie = (nom) => (d.get(nom)?.trim() || '').slice(0, LONGUEURS_MAX[nom]);
 
     const leadData = {
-      nombre: d.get('nombre')?.trim() || '',
-      telefono: d.get('telefono')?.trim() || '',
-      email: d.get('email')?.trim() || '',
+      nombre: saisie('nombre'),
+      telefono: saisie('telefono'),
+      email: saisie('email'),
       provincia: d.get('provincia')?.trim() || '',
       tipo: d.get('tipo') || '',
       ano: d.get('ano') || '',
       calefaccion: d.get('calefaccion') || '',
-      mensaje: d.get('mensaje')?.trim() || '',
+      mensaje: saisie('mensaje'),
       proyecto: d.get('proyecto') || '',
       // Preuve de consentement RGPD : sans horodatage ni version de la
       // politique, la case cochee n'est opposable a personne.
@@ -732,7 +735,7 @@
       const { db: _emDb, collection: _emCol, addDoc: _emAdd } = window.__firestore;
 
       const emailData = {
-        nombre: (leadData.nombre || 'Cliente').split(' ')[0],
+        nombre: (leadData.nombre || 'Cliente').split(' ')[0].slice(0, 60),
         telefono: leadData.telefono || '—',
         telefonoClean: (leadData.telefono || '').replace(/[^0-9]/g, ''),
         email: leadData.email || '',
@@ -760,16 +763,21 @@
           && leadData.calefaccion === 'electrica'
       };
       if (leadData.email) {
+        // Sans le message : cet accusé part vers une adresse tapée par le
+        // visiteur, personne ne doit pouvoir y glisser un texte de son choix.
         _emAdd(_emCol(_emDb, 'mail'), {
           to: leadData.email,
-          template: { name: 'lead_confirmation', data: emailData }
+          template: { name: 'lead_confirmation', data: { ...emailData, mensaje: '' } }
         }).catch(err => console.warn('[email] confirmation failed:', err));
       }
       _emAdd(_emCol(_emDb, 'mail'), {
         to: 'contacto@artesanosverdes.com',
         replyTo: leadData.email || 'contacto@artesanosverdes.com',
         template: { name: 'lead_notification', data: emailData }
-      }).catch(err => console.warn('[email] notification failed:', err));
+      }).catch(err => {
+        console.warn('[email] notification failed:', err);
+        track('lead_aviso_error');
+      });
       console.log('[emails queued for', leadData.email || 'lead', ']');
     } catch (emErr) {
       console.warn('[email] trigger failed:', emErr);
