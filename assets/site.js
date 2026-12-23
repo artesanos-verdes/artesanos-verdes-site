@@ -188,6 +188,8 @@
   // - Tracks as "generate_lead" (GA4 conversion event), only once addDoc succeeded
   // - Success: confirmation panel in place of the form (focus moved to it)
   // - Failure: error panel inside the form, data kept, no mailto redirect
+  // - Doubtful submission (robot?): one-click confirmation, never discarded
+  // - Partner CRM (Renovantis): see SOCIO_ACTIVO, off by default
   // =====================================================
 
   // Toast conservé seulement en secours (si un panneau ne peut pas être affiché).
@@ -242,7 +244,11 @@
   // Les panneaux doivent apparaître sous l'en-tête collant (nav sticky, plus
   // haut sur ordinateur que sur mobile) : marge de défilement = sa hauteur
   // réelle + 16 px, mesurée au moment de l'affichage.
+  // Le bandeau cookies, fixé en bas tant qu'on n'y a pas répondu, cacherait
+  // sinon le panneau : même principe pour la marge du bas.
   function margeSousEnTete(panel) {
+    const bandeau = document.getElementById('av-cookie-banner');
+    if (bandeau) panel.style.scrollMarginBottom = (bandeau.offsetHeight + 16) + 'px';
     const nav = document.querySelector('nav');
     if (!nav) return;
     const cs = getComputedStyle(nav);
@@ -366,11 +372,269 @@
     }
   }
 
+  // ----- Libellés lisibles -----
+  // Les gabarits d'e-mail recevaient les valeurs brutes des <select>
+  // ("unifamiliar", "gasoleo"...) et les affichaient telles quelles au
+  // client. On envoie desormais des libelles lisibles. Une valeur absente
+  // devient une chaine vide : le gabarit peut alors masquer la ligne
+  // entiere avec {{#if}} au lieu d'afficher un tiret orphelin.
+  const LIBELLES = {
+    tipo: {
+      unifamiliar: 'Vivienda unifamiliar',
+      piso: 'Piso',
+      comunidad: 'Comunidad de propietarios',
+      terciario: 'Edificio terciario',
+      otro: 'Otro tipo'
+    },
+    proyecto: {
+      desvan: 'Aislamiento de desván',
+      'cubierta-inclinada': 'Aislamiento de cubierta inclinada',
+      aerotermia: 'Aerotermia (bomba de calor)',
+      'aire-aire': 'Bomba de calor aire-aire',
+      fachada: 'Aislamiento de fachada',
+      'calefaccion-central': 'Calefacción central por bomba de calor',
+      'no-se': 'Por definir'
+    },
+    calefaccion: {
+      gas: 'Gas (natural o propano)',
+      gasoleo: 'Gasóleo',
+      electrica: 'Eléctrica',
+      otra: 'Otra'
+    },
+    ano: {
+      'antes-2000': 'Antes de 2006',
+      'despues-2000': 'Después de 2006',
+      'no-se': 'No lo sé'
+    }
+  };
+  const libelle = (champ, valeur) => valeur ? (LIBELLES[champ][valeur] || valeur) : '';
+
+  // ----- Anti-robots : sans service tiers ni cookie -----
+  // Un envoi douteux n'est JAMAIS jeté : on demande une confirmation d'un clic
+  // (un vrai prospect ne doit pas être perdu à cause d'une extension du
+  // navigateur). Signes : champ piège rempli, envoi moins de 3 s après
+  // l'ouverture de la page, lien dans le nom ou le message.
+  const LONGUEURS_MAX = { nombre: 150, telefono: 50, email: 200, mensaje: 4000 };
+  function preparerFormulaire(form) {
+    Object.keys(LONGUEURS_MAX).forEach(nom => {
+      const champ = form.elements[nom];
+      if (champ && !champ.hasAttribute('maxlength')) champ.setAttribute('maxlength', LONGUEURS_MAX[nom]);
+    });
+    if (form.querySelector('.form-trampa')) return;
+    const boite = formNode('div', 'form-trampa');
+    boite.setAttribute('aria-hidden', 'true');
+    boite.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden';
+    const etiquette = formNode('label', null, 'No rellenes este campo');
+    etiquette.htmlFor = 'sitio_web';
+    const piege = document.createElement('input');
+    piege.type = 'text';
+    piege.id = piege.name = 'sitio_web';
+    piege.tabIndex = -1;
+    piege.autocomplete = 'off';
+    boite.appendChild(etiquette);
+    boite.appendChild(piege);
+    form.appendChild(boite);
+  }
+  function motifDoute(form, lead, dejaDemande) {
+    const piege = form.elements.sitio_web;
+    if (piege && piege.value) return 'campo_trampa';
+    // Page restaurée ou rechargée : la saisie est conservée, le délai ne dit rien.
+    const entree = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    if (performance.now() < 3000 && (entree.type || 'navigate') === 'navigate') return 'envio_inmediato';
+    // Deuxième clic sur le bouton principal, la question étant affichée : c'est un oui.
+    if (dejaDemande) return '';
+    if (/https?:\/\/|www\.|\[url|<a\s/i.test(lead.nombre + ' ' + lead.mensaje)) return 'enlace';
+    return '';
+  }
+  function showConfirmPanel(form, motif) {
+    removeFormErrorPanel(form);
+    const panel = formNode('div', 'form-error form-confirma');
+    panel.setAttribute('role', 'alert');
+    panel.appendChild(formNode('p', 'form-error-title', 'Una última comprobación'));
+    const texte = formNode('p', 'form-error-txt', 'Confirma que eres una persona y enviamos tu solicitud. Tus datos siguen en el formulario.');
+    texte.id = 'form-confirma-txt';
+    panel.appendChild(texte);
+    const actions = formNode('div', 'form-panel-acciones');
+    const oui = formNode('button', 'form-panel-btn', 'Soy una persona, enviar');
+    oui.type = 'button';
+    oui.setAttribute('aria-describedby', texte.id);
+    oui.addEventListener('click', () => {
+      form.dataset.humano = '1';
+      if (form.elements.sitio_web) form.elements.sitio_web.value = '';
+      if (typeof form.requestSubmit === 'function') form.requestSubmit();
+      else {
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) btn.click();
+      }
+    });
+    actions.appendChild(oui);
+    panel.appendChild(actions);
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn && submitBtn.parentNode === form) form.insertBefore(panel, submitBtn.nextSibling);
+    else form.appendChild(panel);
+    margeSousEnTete(panel);
+    // Très petit écran avec le bandeau cookies : si le panneau ne tient pas
+    // entre l'en-tête et le bandeau, c'est le bouton qu'il faut voir.
+    oui.style.scrollMarginTop = panel.style.scrollMarginTop;
+    oui.style.scrollMarginBottom = panel.style.scrollMarginBottom;
+    const libre = window.innerHeight - (parseFloat(panel.style.scrollMarginTop) || 100) - (parseFloat(panel.style.scrollMarginBottom) || 0);
+    try { (panel.offsetHeight > libre ? oui : panel).scrollIntoView({ block: 'nearest' }); } catch (e) { /* sans importance */ }
+    try { oui.focus({ preventScroll: true }); } catch (e) { oui.focus(); }
+    track('form_comprobacion', { motivo: motif });
+  }
+
+  // ----- Envoi de la demande au CRM de Renovantis (webhook n8n) -----
+  // ÉTEINT : rien ne part tant que SOCIO_ACTIVO vaut false. À n'allumer
+  // qu'après l'essai avec Renovantis, la mise à jour de la politique de
+  // confidentialité ET la signature du contrat de sous-traitance.
+  // Essai : ouvrir la page avec ?prueba-envio=1 et envoyer UNE demande dont le
+  // nom commence par PRUEBA ; la confirmation affiche le résultat. Tout autre
+  // nom est traité normalement, sans envoi : un lien d'essai qui circulerait
+  // ne transmettrait donc aucun vrai prospect.
+  // Firestore et les e-mails restent la référence : un échec ici ne change
+  // rien pour le visiteur.
+  const SOCIO_ACTIVO = false;
+  const SOCIO_WEBHOOK = 'https://renovantis.app.n8n.cloud/webhook/artesanos-lead';
+  const SOCIO_PRUEBA = new URLSearchParams(window.location.search).get('prueba-envio') === '1';
+  const esPrueba = (lead) => SOCIO_PRUEBA && /^prueba\b/i.test(lead.nombre);
+
+  // Numéro au format international. « 612 34 56 78 », « 0034 612… », « (+34) 612… »
+  // deviennent +34612345678 ; de deux numéros espagnols, on garde le premier.
+  // Un numéro étranger ou illisible est seulement nettoyé, jamais deviné.
+  function telefonoInternacional(valor) {
+    // Un numéro collé depuis un carnet d'adresses contient parfois des
+    // caractères invisibles ; « +33 (0)6 » porte un zéro à retirer.
+    const texto = String(valor || '')
+      .replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '')
+      .replace(/\(\s*0\s*\)/g, ' ').trim();
+    const es = /(?:^|\D)(?:(?:\+|00)?34[\s.\-()/]*)?([6789](?:[\s.\-()/]*\d){8})(?!\d)/.exec(texto);
+    const externo = /(?:\+|(?:^|\D)00)\s*\(?\s*(\d[\d\s.\-()]*)/.exec(texto);
+    if (externo && (!es || externo.index <= es.index)) {
+      const n = externo[1].replace(/\D/g, '').replace(/^0+/, '');
+      if (/^[6789]\d{8}$/.test(n)) return '+34' + n; // « +612345678 » : indicatif oublié
+      if (n && n.slice(0, 2) !== '34') return '+' + n.slice(0, 15);
+    }
+    if (es) return '+34' + es[1].replace(/\D/g, '');
+    const cifras = texto.replace(/\D/g, '');
+    if (/^[6789]\d{8}$/.test(cifras)) return '+34' + cifras;
+    return (/^\+/.test(texto) ? '+' : '') + cifras.slice(0, 15);
+  }
+  // « ISO » ou « PAC », sans autre texte : c'est ce que lisent les
+  // téléopérateurs. Projet indécis, ou pompe à chaleur demandée avec un
+  // chauffage électrique (non traitée) : ISO.
+  function isoOPac(lead) {
+    const pac = ['aerotermia', 'aire-aire', 'calefaccion-central'].includes(lead.proyecto);
+    return pac && lead.calefaccion !== 'electrica' ? 'PAC' : 'ISO';
+  }
+  // Origine de la visite, lue dans l'adresse : aucun stockage ajouté.
+  function campanaDeOrigen() {
+    const q = new URLSearchParams(window.location.search);
+    const utm = ['utm_source', 'utm_campaign'].map(k => (q.get(k) || '').trim().slice(0, 80)).filter(Boolean).join(' · ');
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) return utm ? 'Google Ads · ' + utm : 'Google Ads';
+    if (utm) return utm;
+    return document.body.classList.contains('ads-visitor') ? 'Publicidad' : 'Web';
+  }
+  function leadParaSocio(lead, leadId) {
+    const partes = lead.nombre.split(/\s+/).filter(Boolean);
+    const comunidades = window.location.pathname.indexOf('/comunidades-de-propietarios/') !== -1;
+    const datos = {
+      // Les 8 champs demandés par Renovantis. Le formulaire ne connaît ni la
+      // ville, ni le code postal, ni l'adresse : seule la province.
+      firstname: partes[0] || '-',
+      lastname: partes.slice(1).join(' ') || '-',
+      phone_number: telefonoInternacional(lead.telefono),
+      zip: '',
+      city: !lead.provincia ? '' : (lead.provincia === 'Otra' ? 'Otra provincia' : 'Provincia de ' + lead.provincia),
+      address: '',
+      email: lead.email,
+      commentaire: isoOPac(lead),
+      // En plus : de quoi préparer l'appel et reconnaître un doublon (lead_id).
+      lead_id: leadId,
+      phone_saisi: lead.telefono,
+      reference: String(leadId || '').slice(0, 6).toUpperCase(),
+      province: lead.provincia,
+      projet: libelle('proyecto', lead.proyecto),
+      chauffage: libelle('calefaccion', lead.calefaccion),
+      type_logement: libelle('tipo', lead.tipo) || (comunidades ? LIBELLES.tipo.comunidad : ''),
+      annee: libelle('ano', lead.ano),
+      message: lead.mensaje,
+      campagne: campanaDeOrigen(),
+      page: window.location.pathname,
+      date_demande: lead.consentAt
+    };
+    if (esPrueba(lead)) datos.test = true;
+    return datos;
+  }
+  // Rend une promesse { ok, detalle } (jamais rejetée), ou null si rien n'est
+  // envoyé. Un seul nouvel essai si le réseau ou le serveur a échoué : 4 s plus
+  // tard, ou dès que le visiteur quitte la page (le panneau l'invite à passer
+  // sur WhatsApp). lead_id permet à Renovantis d'écarter un éventuel doublon.
+  function enviarASocio(lead, leadId) {
+    if (!SOCIO_ACTIVO && !esPrueba(lead)) return null;
+    const cuerpo = JSON.stringify(leadParaSocio(lead, leadId));
+    const intentar = (ultimo) => {
+      const control = typeof AbortController === 'function' ? new AbortController() : null;
+      const limite = control ? setTimeout(() => control.abort(), 15000) : 0;
+      return fetch(SOCIO_WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: cuerpo,
+        credentials: 'omit',
+        keepalive: !ultimo || document.visibilityState === 'hidden',
+        signal: control ? control.signal : undefined
+      }).then(r => {
+        if (r.ok) return { ok: true, detalle: 'HTTP ' + r.status };
+        return { ok: false, detalle: 'HTTP ' + r.status, repetir: r.status >= 500 || r.status === 429 };
+      }, () => ({ ok: false, detalle: 'sin respuesta', repetir: true })).then(res => {
+        clearTimeout(limite);
+        if (res.ok || !res.repetir || ultimo) return res;
+        return new Promise(sigue => {
+          let reloj = 0;
+          const fin = () => {
+            clearTimeout(reloj);
+            document.removeEventListener('visibilitychange', alOcultar);
+            sigue();
+          };
+          const alOcultar = () => { if (document.visibilityState === 'hidden') fin(); };
+          reloj = setTimeout(fin, 4000);
+          document.addEventListener('visibilitychange', alOcultar);
+          alOcultar();
+        }).then(() => intentar(true));
+      });
+    };
+    return intentar(false).then(res => {
+      if (!res.ok) track('lead_socio_error', { motivo: res.detalle });
+      return res;
+    }).catch(() => ({ ok: false, detalle: 'error' }));
+  }
+  // Page ouverte avec ?prueba-envio=1 : résultat affiché sous la confirmation.
+  function mostrarPruebaSocio(form, promesa) {
+    const panel = form.parentNode && form.parentNode.querySelector('.form-ok');
+    if (!panel) return;
+    const linea = formNode('p', 'form-ok-prueba', 'Prueba de envío a Renovantis: enviando…');
+    panel.appendChild(linea);
+    promesa.then(res => {
+      linea.textContent = 'Prueba de envío a Renovantis: ' + (res.ok ? 'recibido por su servidor' : 'ERROR') + ' (' + res.detalle + ').';
+    });
+  }
+
+  const formularioContacto = document.getElementById('contactForm');
+  if (formularioContacto) {
+    preparerFormulaire(formularioContacto);
+    if (SOCIO_PRUEBA) {
+      formularioContacto.insertBefore(
+        formNode('p', 'form-aviso', 'Modo prueba: la solicitud solo se envía a Renovantis si el nombre empieza por PRUEBA.'),
+        formularioContacto.firstChild
+      );
+    }
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
     const submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn && submitBtn.disabled) return; // envoi déjà en cours
+    const dejaDemande = !!form.querySelector('.form-confirma'); // avant de retirer le panneau
     removeFormErrorPanel(form);
     const d = new FormData(form);
 
@@ -390,10 +654,16 @@
       consentAt: new Date().toISOString(),
       consentPolicy: '/legal/politica-privacidad/',
       source: 'website_form',
-      url: window.location.href,
+      url: window.location.href.substring(0, 2000),
       userAgent: navigator.userAgent.substring(0, 200),
       language: navigator.language || 'es-ES'
     };
+
+    const doute = form.dataset.humano === '1' ? '' : motifDoute(form, leadData, dejaDemande);
+    if (doute) {
+      showConfirmPanel(form, doute);
+      return;
+    }
 
     // UI loading state
     submitBtn.classList.add('loading');
@@ -445,7 +715,7 @@
       console.log('[lead saved]', leadId);
       // Conversion GA4 / Google Ads : envoyée seulement après l'enregistrement réussi du lead
       // (auparavant envoyée avant, même si l'enregistrement échouait).
-      track('generate_lead', {
+      if (!esPrueba(leadData)) track('generate_lead', {
         form_location: 'contact_form',
         provincia: leadData.provincia,
         tipo_vivienda: leadData.tipo,
@@ -460,42 +730,6 @@
     // ========================================
     try {
       const { db: _emDb, collection: _emCol, addDoc: _emAdd } = window.__firestore;
-
-      // Les gabarits d'e-mail recevaient les valeurs brutes des <select>
-      // ("unifamiliar", "gasoleo"...) et les affichaient telles quelles au
-      // client. On envoie desormais des libelles lisibles. Une valeur absente
-      // devient une chaine vide : le gabarit peut alors masquer la ligne
-      // entiere avec {{#if}} au lieu d'afficher un tiret orphelin.
-      const LIBELLES = {
-        tipo: {
-          unifamiliar: 'Vivienda unifamiliar',
-          piso: 'Piso',
-          comunidad: 'Comunidad de propietarios',
-          terciario: 'Edificio terciario',
-          otro: 'Otro tipo'
-        },
-        proyecto: {
-          desvan: 'Aislamiento de desván',
-          'cubierta-inclinada': 'Aislamiento de cubierta inclinada',
-          aerotermia: 'Aerotermia (bomba de calor)',
-          'aire-aire': 'Bomba de calor aire-aire',
-          fachada: 'Aislamiento de fachada',
-          'calefaccion-central': 'Calefacción central por bomba de calor',
-          'no-se': 'Por definir'
-        },
-        calefaccion: {
-          gas: 'Gas (natural o propano)',
-          gasoleo: 'Gasóleo',
-          electrica: 'Eléctrica',
-          otra: 'Otra'
-        },
-        ano: {
-          'antes-2000': 'Antes de 2006',
-          'despues-2000': 'Después de 2006',
-          'no-se': 'No lo sé'
-        }
-      };
-      const libelle = (champ, valeur) => valeur ? (LIBELLES[champ][valeur] || valeur) : '';
 
       const emailData = {
         nombre: (leadData.nombre || 'Cliente').split(' ')[0],
@@ -542,9 +776,13 @@
     }
     // ========================================
 
+    let envioSocio = null;
+    try { envioSocio = enviarASocio(leadData, leadId); } catch (socioErr) { console.warn('[socio]', socioErr); }
+
     endLoading();
     try {
       showSuccessPanel(form, leadData, leadId);
+      if (esPrueba(leadData) && envioSocio) mostrarPruebaSocio(form, envioSocio);
     } catch (uiErr) {
       showToast(
         '¡Gracias ' + (leadData.nombre.split(' ')[0] || '') + '!',
